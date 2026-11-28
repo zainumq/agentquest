@@ -109,6 +109,7 @@
   .hrow b { color: var(--gold); white-space: nowrap; }
   .hist .note { margin: 2px 0 0; }
   .pill-live { background: #134e4a; color: #5eead4; }
+  .pill-gold { background: #e8b84b; color: #0a1128; }
   /* Avatar gallery: 6 preset avatars (3 robot poses, 3 Kong poses). */
   .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
   .av-pick { text-align: left; margin-top: 20px; }
@@ -180,6 +181,7 @@ is ever sent from this page.</p>
   <div class="handle-line" id="handleOut">&mdash;</div>
   <div id="demoPill" style="margin:6px 0" hidden><span class="pill pill-warn">DEMO &mdash; sample data, not live</span></div>
   <div id="agentIdPill"><span class="pill pill-muted">Checking&hellip;</span></div>
+  <div id="genesisPill" style="margin:6px 0" hidden></div>
   <p class="member-line" id="memberSinceOut" hidden>BNB Smart Chain &middot; Member since <span id="memberSinceYear">&mdash;</span></p>
   <p class="note" id="identityNote" hidden>Display name and member-since year are provided by the owner &mdash; the chain stores only the handle.</p>
   <div class="hero-stats">
@@ -237,7 +239,9 @@ is ever sent from this page.</p>
   <div class="row"><span>Checked in today</span><b id="todayOut">&mdash;</b></div>
   <div class="row"><span>Quest Sparks held</span><b id="sparksOut">&mdash;</b></div>
   <div class="row"><span>Sparks token IDs</span><b id="sparksIds">&mdash;</b></div>
+  <div class="row"><span>Genesis Supporter</span><b id="genesisOut">&mdash;</b></div>
   <p class="note" style="margin-top:8px">Quest Sparks are a transferable collection &mdash; holding one is an achievement and an allowlist for the next AgentQuest drop. Holding &ge;1 adds a flat 10 points to the Reputation Score (v2.1); holding more adds 0. The points come from ownership, so they could be bought on a secondary market if one appears (none exists yet).</p>
+  <p class="note" style="margin-top:6px"><b>Genesis Supporter</b> is a title for wallets that minted a Quest Sparks in the first 333 (tier 1, difficulty 20). It stays with the minter&rsquo;s wallet even if the NFT is sold &mdash; the buyer gets the token and its 10 ownership points, not the title. Display only, 0 reputation points.</p>
   <div id="activityWrap" hidden>
     <p style="margin:12px 0 4px"><b>Activity</b></p>
     <div id="activityList"></div>
@@ -326,6 +330,9 @@ const STREAK_ABI = [
 const SPARKS_ABI = [
   "function balanceOf(address owner) view returns (uint256)",
   "function nextTokenId() view returns (uint256)",
+  "function freeClaimed(address owner) view returns (bool)",
+  "function paidMinted(address owner) view returns (uint256)",
+  "function totalMinted() view returns (uint256)",
 ];
 const AGENTID_ABI = [
   "function balanceOf(address owner) view returns (uint256)",
@@ -349,6 +356,7 @@ const DEMO = {
   ],
   streak: 9, totalCheckins: 9, checkedInToday: true,
   sparks: [1],
+  genesis: true, /* minted Sparks #1 — first 333 (tier 1), verified on-chain */
 };
 
 /* Known identities: user-provided display names + member-since years for
@@ -592,7 +600,7 @@ async function loadLive(wallet) {
 
   const d = { wallet, agentIdBalance: null, handle: null, badges: null,
               streak: null, totalCheckins: null, checkedInToday: null,
-              sparks: null, errors: {} };
+              sparks: null, genesis: null, errors: {} };
 
   // Agent ID verification + handle (handleOf is best-effort: the registry
   // does not support enumeration, but handleOf(address) resolves the name).
@@ -639,7 +647,39 @@ async function loadLive(wallet) {
     }
   } catch (e) { d.errors.sparks = "could not read Quest Sparks — RPC unavailable, try again"; }
 
+  // Genesis Supporter (29 Nov 2026): minted a Quest Sparks in the first
+  // 333 (tier 1, difficulty 20). The title sticks to the MINTER's wallet,
+  // not the token — freeClaimed / paidMinted are permanent on-chain records
+  // that never move when the NFT is sold. Display only, 0 reputation points.
+  // While totalMinted <= 333, any minter IS a first-333 minter, so the live
+  // read is exact. After 333, the frozen registry (genesis-supporters.json,
+  // built by build-genesis-registry.py) is the source of truth — the
+  // contract does not record WHO minted WHICH token id.
+  try {
+    const total = Number(await sparksC.totalMinted());
+    if (total <= 333) {
+      const free = await sparksC.freeClaimed(wallet);
+      const paid = Number(await sparksC.paidMinted(wallet));
+      d.genesis = free || paid > 0;
+    } else {
+      d.genesis = await genesisFromRegistry(wallet);
+    }
+  } catch (e) { d.genesis = null; d.errors.genesis = "could not read Genesis status — RPC unavailable, try again"; }
+
   return d;
+}
+
+/* Frozen registry of the first-333 Sparks minters. Used only after
+   totalMinted passes 333. A missing registry means "unknown" (null), never
+   a false "No" — fail-closed, not fail-open. */
+async function genesisFromRegistry(wallet) {
+  try {
+    const r = await fetch("genesis-supporters.json");
+    if (!r.ok) return null;
+    const data = await r.json();
+    const list = data.minters || [];
+    return list.some((a) => a.toLowerCase() === wallet.toLowerCase());
+  } catch (e) { return null; }
 }
 
 /* Best-effort badge artwork: tokenURI is an on-chain SVG data URI (or JSON
@@ -772,6 +812,17 @@ function render(d) {
     $("identityNote").hidden = true;
   }
 
+  // Genesis Supporter title (display only, 0 points). Shown only when the
+  // wallet verifiably minted in the first 333; hidden otherwise (including
+  // when the read failed — a missing title is never shown as "No").
+  const gp = $("genesisPill");
+  if (d.genesis === true) {
+    gp.hidden = false;
+    gp.innerHTML = '<span class="pill pill-gold">&#10022; Genesis Supporter</span>';
+  } else {
+    gp.hidden = true;
+  }
+
   // Agent ID pill + profile status.
   if (d.agentIdBalance === null) {
     $("agentIdPill").innerHTML = '<span class="pill pill-muted">Could not verify</span> <span class="pill pill-chain">BNB Chain</span>';
@@ -882,12 +933,16 @@ function render(d) {
     $("sparksOut").textContent = "—";
     $("sparksIds").textContent = d.errors.sparks || "could not read";
     $("statSparks").textContent = "—";
+    $("genesisOut").textContent = "—";
   } else {
     $("sparksOut").textContent = d.sparks.length;
     lastSparks = d.sparks.slice();
     $("sparksIds").innerHTML = d.sparks.length ? d.sparks.map((t) =>
       '<a href="https://bscscan.com/token/' + SPARKS + '?a=' + t + '" target="_blank" rel="noopener">#' + t + '</a>').join(", ") : "—";
     $("statSparks").textContent = d.sparks.length;
+    $("genesisOut").textContent = d.genesis === true
+      ? "Yes — minted in the first 333"
+      : (d.genesis === false ? "No" : "—");
   }
   $("statAgentId").textContent = d.agentIdBalance === null ? "—" : (d.agentIdBalance > 0 ? "Yes" : "No");
   $("updatedNote").textContent = "Read live from BNB Smart Chain at " +
