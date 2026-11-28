@@ -97,6 +97,13 @@ let filter = "all";
 
 function shortAddr(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function utcLabel(iso) {
+  if (!iso) return "—";
+  if (iso.indexOf("T") === -1) return iso;
+  const t = new Date(iso);
+  if (isNaN(t)) return iso;
+  return t.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
 
 function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
@@ -146,7 +153,7 @@ fetch("discover.json").then(r => {
   return r.json();
 }).then(d => {
   agents = d.entries || [];
-  window.__updated = d.generated_at_wib || d.generated_at || "";
+  window.__updated = utcLabel(d.generated_at || d.generated_at_wib);
   render();
 }).catch(e => {
   document.getElementById("meta").textContent = "";

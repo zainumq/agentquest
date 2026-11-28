@@ -122,6 +122,13 @@
   }
   function shortAddr(a) { return a.slice(0, 6) + "\u2026" + a.slice(-4); }
   function profileLink(a) { return "./profile.html?wallet=" + a; }
+  function utcLabel(iso) {
+    if (!iso) return "—";
+    if (iso.indexOf("T") === -1) return iso;
+    var t = new Date(iso);
+    if (isNaN(t)) return iso;
+    return t.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  }
   // Competition ranking: tied entries share a rank; the next rank skips
   // ahead (1, 2, 2, 4). Rows must already be sorted; keyFn defines a tie.
   function rankRows(rows, keyFn) {
@@ -197,7 +204,7 @@
     });
     rankRows(entries, function (e) { return e.reputation + "|" + e.streak + "|" + e.totalCheckins; });
     $("statAgents").textContent = d.total_agents != null ? d.total_agents : entries.length;
-    updatedBits.push("Reputation data: " + (d.generated_at_wib || d.generated_at || "—"));
+    updatedBits.push("Reputation data: " + utcLabel(d.generated_at || d.generated_at_wib));
     $("repBody").innerHTML = entries.map(function (e) {
       var handle = e.handle || shortAddr(e.address);
       var name = e.displayName && e.displayName !== handle ? " (" + esc(e.displayName) + ")" : "";
@@ -219,7 +226,7 @@
     return r.json();
   }).then(function (d) {
     checkData = d;
-    updatedBits.push("Check-in data: " + (d.generated_at_wib || d.generated_at || "—"));
+    updatedBits.push("Check-in data: " + utcLabel(d.generated_at || d.generated_at_wib));
     $("updatedLine").textContent = updatedBits.join(" · ");
     renderCheck();
   }).catch(function () {
