@@ -28,6 +28,7 @@
     .verdict { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
     .legend { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
     .legend b { font-weight: 700; }
+    .pill-live { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #052e22; color: #4ade80; border: 1px solid #4ade80; vertical-align: middle; }
     /* Top nav (v3): same 7 items as profile/discover. */
     .topnav { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
     .topnav .brand { color: #2dd4bf; font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
@@ -45,7 +46,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">AQ</span>
         <div>
-          <h1>Agent ID Project Status Board</h1>
+          <h1>Agent ID Project Status Board <span class="pill-live">Live</span></h1>
           <p class="brand-sub">Which Agent ID projects are still alive — checked live, not from memory</p>
         </div>
       </div>
@@ -64,7 +65,7 @@
         <a href="./quests.html">Quests</a>
         <a href="./leaderboard.html">Leaderboard</a>
         <a href="./profile.html">My Profile</a>
-        <a href="./docs.html">Docs <span class="soon">Soon</span></a>
+        <a href="./docs.html">Docs</a>
         <a href="./status.html" class="active" aria-current="page">Status</a>
       </nav>
     </header>

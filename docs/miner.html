@@ -21,10 +21,11 @@
   #result { display: none; }
   #result .nonce { font-size: 20px; color: #2dd4bf; word-break: break-all; }
   .note { color: #8ea2d8; font-size: 12px; }
+  .pill-live { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #052e22; color: #4ade80; border: 1px solid #4ade80; vertical-align: middle; }
 </style>
 </head>
 <body>
-<h1>⛏️ Quest Sparks — PoW Miner</h1>
+<h1>⛏️ Quest Sparks — PoW Miner <span class="pill-live">Live</span></h1>
 <p>Sebelum mint, cari <b>nonce</b> yang memenuhi proof-of-work: <code>keccak256(abi.encodePacked(alamat wallet kamu, nonce))</code> harus punya <b id="diffLabel">20</b> bit nol di depan. Difficulty naik otomatis +1 tiap 333 mint (maks 26) — halaman ini membaca difficulty saat ini langsung dari kontrak, dan membacanya ulang setiap kali kamu grind. Nonce terikat ke alamat wallet — tidak bisa dicuri orang lain, dan hanya bisa dipakai sekali.</p>
 
 <label for="addr">Alamat wallet kamu (0x…)</label>
