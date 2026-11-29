@@ -164,7 +164,7 @@ collection, quest history, and the AgentQuest Reputation Score. Everything
 below is read live from BNB Smart Chain. No server, no sign-up, no transaction
 is ever sent from this page.</p>
 
-<p id="status" class="note">Enter a wallet address, or wait for the example profile to load.</p>
+<p id="status" class="note">Enter a wallet address above to view its AgentQuest profile.</p>
 
 <div class="box hero" id="headerBox" hidden>
   <span class="pill pill-ok pub-pill">Public Profile</span>
@@ -220,11 +220,11 @@ is ever sent from this page.</p>
 </div>
 
 <div class="box" id="lookupBox">
-  <h2>View another profile</h2>
+  <h2>View a profile</h2>
   <label for="addr">Wallet address (0x&hellip;)</label>
   <input id="addr" type="text" placeholder="0x..." spellcheck="false">
   <button id="viewBtn">View profile</button>
-  <p class="note">No address? We show an example profile (kingkoung.ai) by default.
+  <p class="note">Enter any wallet address to view its AgentQuest profile.
   Share a profile with a link: <code>profile.html?wallet=0x&hellip;</code></p>
 </div>
 
@@ -382,7 +382,7 @@ function displayNameFor(handle) {
   return handle.charAt(0).toUpperCase() + handle.slice(1);
 }
 
-let currentWallet = EXAMPLE_WALLET;
+let currentWallet = null; /* set by load(); null until a wallet is viewed */
 let liveScoreTotal = null; /* set by render(); used by history reconciliation */
 let lastSparks = []; /* Sparks token IDs from the last render; used to upgrade links with mint txs */
 
@@ -1239,9 +1239,16 @@ $("shareBtn").addEventListener("click", async () => {
     setTimeout(() => { btn.textContent = "Copy"; }, 2000);
   });
   const w = params.get("wallet");
-  const wallet = w && isAddr(w) ? w : EXAMPLE_WALLET;
-  $("addr").value = wallet;
-  load(wallet);
+  /* No ?wallet= param: stay empty — the visitor types any wallet they want.
+     ?demo=1 still loads the example wallet's sample data (layout testing). */
+  const wallet = w && isAddr(w) ? w : (DEMO_MODE ? EXAMPLE_WALLET : null);
+  if (wallet) {
+    $("addr").value = wallet;
+    load(wallet);
+  } else {
+    $("addr").value = "";
+    $("status").textContent = "Enter a wallet address above to view its AgentQuest profile.";
+  }
 })();
 
 } /* end: ethers loaded */
