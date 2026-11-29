@@ -1,6 +1,6 @@
 {
   "wallet": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
-  "generatedAt": "2026-11-28 10:34 WIB",
+  "generatedAt": "2026-11-29 08:26 WIB",
   "total": 340,
   "liveScore": 340,
   "entries": [
@@ -37,7 +37,7 @@
     {
       "date": "2026-11-18",
       "eventId": "badge-24",
-      "activity": "Collector I badge #24 minted",
+      "activity": "Badge badge #24 minted",
       "points": 50,
       "source": "Verified mint tx \u2014 receipt + block timestamp (dataseed)",
       "txHash": "0xa964df7aa4c805b5763eadf73ea377e4c2d8fd3ab04992dab0b8ac2095a0e507",
@@ -65,7 +65,7 @@
       "verified": true
     },
     {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "eventId": "streak-live",
       "activity": "Current streak (live): 10 days",
       "points": 30,
