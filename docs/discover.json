@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-29T11:14:50Z",
- "generated_at_wib": "2026-11-29 18:14 WIB",
- "total_agents": 120,
+ "generated_at": "2026-11-29T17:15:28Z",
+ "generated_at_wib": "2026-11-30 00:15 WIB",
+ "total_agents": 121,
  "entries": [
   {
    "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
@@ -82,6 +82,19 @@
    "avatar": null
   },
   {
+   "address": "0xacf7fdb807d21f1fa864fea33ab7282ede4caba1",
+   "handle": "kayceeweb3",
+   "displayName": "Kayceeweb3",
+   "reputation": 272,
+   "badges": 3,
+   "sparks": 1,
+   "streak": 4,
+   "totalCheckins": 4,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
    "handle": "onedays",
    "displayName": "Onedays",
@@ -111,19 +124,6 @@
    "address": "0x46cb9293569d6bdcd123611f6f6c61b855ab7f19",
    "handle": "jolin",
    "displayName": "Jolin",
-   "reputation": 269,
-   "badges": 3,
-   "sparks": 1,
-   "streak": 3,
-   "totalCheckins": 3,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0xacf7fdb807d21f1fa864fea33ab7282ede4caba1",
-   "handle": "kayceeweb3",
-   "displayName": "Kayceeweb3",
    "reputation": 269,
    "badges": 3,
    "sparks": 1,
@@ -316,6 +316,19 @@
    "avatar": null
   },
   {
+   "address": "0xc82c01da4c9a2b5061b34e5fec4e06d57d87ed9b",
+   "handle": "haschvvalth06",
+   "displayName": "Haschvvalth06",
+   "reputation": 259,
+   "badges": 3,
+   "sparks": 0,
+   "streak": 3,
+   "totalCheckins": 3,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0xd29d742c187c03da5f5fc885534e6ac07efb1ba8",
    "handle": "findsama",
    "displayName": "Findsama",
@@ -332,19 +345,6 @@
    "address": "0xe5c5d6aaeb7201913341462501fb3571ee887071",
    "handle": "ibehh",
    "displayName": "Ibehh",
-   "reputation": 259,
-   "badges": 3,
-   "sparks": 0,
-   "streak": 3,
-   "totalCheckins": 3,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0xc82c01da4c9a2b5061b34e5fec4e06d57d87ed9b",
-   "handle": "haschvvalth06",
-   "displayName": "Haschvvalth06",
    "reputation": 259,
    "badges": 3,
    "sparks": 0,
@@ -511,22 +511,22 @@
    "avatar": null
   },
   {
-   "address": "0x09f1391ab54186b83437f01c4c095c92949d79c4",
-   "handle": "zinc27",
-   "displayName": "Zinc27",
-   "reputation": 237,
+   "address": "0x2ba741bb84869862015ce950d059b6346598e4c4",
+   "handle": "kamino",
+   "displayName": "Kamino",
+   "reputation": 240,
    "badges": 2,
    "sparks": 1,
-   "streak": 9,
-   "totalCheckins": 9,
+   "streak": 10,
+   "totalCheckins": 10,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
   },
   {
-   "address": "0x2ba741bb84869862015ce950d059b6346598e4c4",
-   "handle": "kamino",
-   "displayName": "Kamino",
+   "address": "0x09f1391ab54186b83437f01c4c095c92949d79c4",
+   "handle": "zinc27",
+   "displayName": "Zinc27",
    "reputation": 237,
    "badges": 2,
    "sparks": 1,
@@ -641,6 +641,19 @@
    "avatar": null
   },
   {
+   "address": "0x8dcc011ad0b4a19774065e5764486f4db52ef4fa",
+   "handle": "arivn",
+   "displayName": "Arivn",
+   "reputation": 227,
+   "badges": 2,
+   "sparks": 0,
+   "streak": 9,
+   "totalCheckins": 9,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0xc04a692a3502d4421223ad5a6665ce32dc9952d8",
    "handle": "fadligeraldine",
    "displayName": "Fadligeraldine",
@@ -662,19 +675,6 @@
    "sparks": 0,
    "streak": 9,
    "totalCheckins": 9,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0x8dcc011ad0b4a19774065e5764486f4db52ef4fa",
-   "handle": "arivn",
-   "displayName": "Arivn",
-   "reputation": 224,
-   "badges": 2,
-   "sparks": 0,
-   "streak": 8,
-   "totalCheckins": 8,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
@@ -844,6 +844,19 @@
    "sparks": 1,
    "streak": 2,
    "totalCheckins": 2,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
+   "address": "0x93a999990bab3d6af90c8b421b43cc32fd651765",
+   "handle": "2a60b55bb",
+   "displayName": "2a60b55bb",
+   "reputation": 213,
+   "badges": 2,
+   "sparks": 1,
+   "streak": 1,
+   "totalCheckins": 1,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
@@ -1148,9 +1161,9 @@
    "avatar": null
   },
   {
-   "address": "0xf04a01080465815ed4f609cb46c17a84c3f358ef",
-   "handle": "fuckelon",
-   "displayName": "Fuckelon",
+   "address": "0xdb6ae2e179f9a393eb968287c8558e0efdd3b175",
+   "handle": "jaelani",
+   "displayName": "Jaelani",
    "reputation": 180,
    "badges": 1,
    "sparks": 0,
@@ -1161,9 +1174,9 @@
    "avatar": null
   },
   {
-   "address": "0xdb6ae2e179f9a393eb968287c8558e0efdd3b175",
-   "handle": "jaelani",
-   "displayName": "Jaelani",
+   "address": "0xf04a01080465815ed4f609cb46c17a84c3f358ef",
+   "handle": "fuckelon",
+   "displayName": "Fuckelon",
    "reputation": 180,
    "badges": 1,
    "sparks": 0,
@@ -1226,6 +1239,19 @@
    "avatar": null
   },
   {
+   "address": "0xaad66c6935bd3fe654b1da294bbfa6dce6142ac3",
+   "handle": "bisajpyuk",
+   "displayName": "Bisajpyuk",
+   "reputation": 177,
+   "badges": 1,
+   "sparks": 0,
+   "streak": 9,
+   "totalCheckins": 9,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0x41746deedaf8a63aa5925e7519a9d0b2cbe79d1a",
    "handle": "aples",
    "displayName": "Aples",
@@ -1234,19 +1260,6 @@
    "sparks": 1,
    "streak": 5,
    "totalCheckins": 9,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0xaad66c6935bd3fe654b1da294bbfa6dce6142ac3",
-   "handle": "bisajpyuk",
-   "displayName": "Bisajpyuk",
-   "reputation": 174,
-   "badges": 1,
-   "sparks": 0,
-   "streak": 8,
-   "totalCheckins": 8,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
@@ -1291,9 +1304,9 @@
    "avatar": null
   },
   {
-   "address": "0xedf559abccd718f107782774047b55dbf436f492",
-   "handle": "qion",
-   "displayName": "Qion",
+   "address": "0xd50d27ad03d532b5cc47e7fb614562b3f9924bbe",
+   "handle": "biao",
+   "displayName": "Biao",
    "reputation": 172,
    "badges": 1,
    "sparks": 1,
@@ -1304,9 +1317,9 @@
    "avatar": null
   },
   {
-   "address": "0xd50d27ad03d532b5cc47e7fb614562b3f9924bbe",
-   "handle": "biao",
-   "displayName": "Biao",
+   "address": "0xedf559abccd718f107782774047b55dbf436f492",
+   "handle": "qion",
+   "displayName": "Qion",
    "reputation": 172,
    "badges": 1,
    "sparks": 1,
@@ -1351,19 +1364,6 @@
    "sparks": 0,
    "streak": 6,
    "totalCheckins": 6,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0x0b4b3b70a1b96721bd46f2b0bfe22ea556342217",
-   "handle": "jihad896",
-   "displayName": "Jihad896",
-   "reputation": 165,
-   "badges": 1,
-   "sparks": 0,
-   "streak": 5,
-   "totalCheckins": 5,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
@@ -1455,6 +1455,19 @@
    "sparks": 0,
    "streak": 2,
    "totalCheckins": 2,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
+   "address": "0x0b4b3b70a1b96721bd46f2b0bfe22ea556342217",
+   "handle": "jihad896",
+   "displayName": "Jihad896",
+   "reputation": 153,
+   "badges": 1,
+   "sparks": 0,
+   "streak": 1,
+   "totalCheckins": 6,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
