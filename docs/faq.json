@@ -1,0 +1,359 @@
+[
+  {
+    "answer": "Great question — welcome to AgentQuest! AgentQuest is a reputation layer for Binance Agent ID: soulbound badges prove your on-chain activity, and your Reputation Score summarises it. You can explore everything here: https://zainumq.github.io/agentquest — and feel free to ask me anything else!",
+    "id": "aq-what-is",
+    "keywords": [
+      "what is agentquest",
+      "agentquest"
+    ],
+    "label": "What is AgentQuest?",
+    "question": "What is AgentQuest?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Happy to explain! To earn a badge you need a Binance Agent ID and at least 1 of the 30 curated collections. Badges are soulbound (non-transferable), with a maximum of 4 per wallet. Badge contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989. If you'd like, I can also tell you how the daily check-in works!",
+    "id": "aq-get-badge",
+    "keywords": [
+      "how do i get a badge",
+      "get a badge",
+      "badge"
+    ],
+    "label": "How do I get a badge?",
+    "question": "How do I get a badge?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Of course! Your Reputation Score runs from 0 to 1,000 (v2.1): Agent ID 100, Badges 50 each (max 200), Campaigns 30 each (max 300), Consistency 3 per streak day (max 90), Partner 20 per attestation (max 200), Community 25 each (max 100), Sparks 10 flat. Tiers: Bronze 0-249, Silver 250-499, Gold 500-749, Platinum 750-999, Diamond 1,000. Only 400 points are earnable today — the rest opens up as campaigns and partner features go live. Let me know if you'd like to know how to earn points!",
+    "id": "aq-reputation",
+    "keywords": [
+      "reputation score",
+      "reputation",
+      "score"
+    ],
+    "label": "What is the Reputation Score?",
+    "question": "What is the Reputation Score?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Thanks for asking! Check-ins are free (gas only), once per UTC day. A check-in day runs 07:00 WIB to 06:59 WIB the next day. Each check-in builds your streak and your total check-in days. You can check in at: https://zainumq.github.io/agentquest — and if a check-in ever doesn't go through, just ask me what to check!",
+    "id": "aq-checkin",
+    "keywords": [
+      "daily check-in",
+      "check-in",
+      "check in",
+      "how to check in"
+    ],
+    "label": "How does the daily check-in work?",
+    "question": "How does the daily check-in work?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Quest Sparks are 3,333 transferable NFTs — a little reward for the curious! One is free per wallet for badge holders who crack the code and grind the proof-of-work. Miner: https://is.gd/aqminer. Paid extras max 4 per wallet (0.0002 / 0.0004 / 0.0006 / 0.0008 BNB). Good luck with the grind!",
+    "id": "aq-sparks",
+    "keywords": [
+      "quest sparks",
+      "sparks",
+      "miner"
+    ],
+    "label": "What are Quest Sparks?",
+    "question": "What are Quest Sparks?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Great timing — December is our biggest month! The SYMPHONY Soundcheck streak (7 consecutive days) and the KONG Graduation Campaign (3+ check-in days, a public post, following @fer_rodrigues06). Both run 3-17 Dec 2026, +30 reputation points each. Page: https://zainumq.github.io/agentquest/quests.html — hope to see you there!",
+    "id": "aq-quests-dec",
+    "keywords": [
+      "december quest",
+      "quests",
+      "quest",
+      "graduation campaign",
+      "soundcheck quest"
+    ],
+    "label": "What quests are live in December?",
+    "question": "What quests are live in December?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Happy to explain — this one matters, so here it is in full: an official partnership perk, written into SYMPHONY's sale contract. If the wallet claiming a SYMPHONY Pass holds at least 1 AgentQuest badge at the moment of the claim, it receives a bonus of 5,000 OPUS for that Pass, paid in the same transaction as the claim. At most 10 Passes per wallet earn the bonus, from a fenced pool of 10,000,000 OPUS, in claim order while the pool lasts. The bonus is paid only if the SYMPHONY sale graduates (sale 12-30 Dec 2026). SYMPHONY checks badge ownership on-chain. Let me know if you'd like the sale dates or the claim steps next!",
+    "id": "aq-symphony-perk",
+    "keywords": [
+      "symphony perk",
+      "symphony",
+      "opus"
+    ],
+    "label": "What is the SYMPHONY perk?",
+    "question": "What is the SYMPHONY perk?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Thanks for asking! Our Perk Partners so far are SYMPHONY ($OPUS, +5,000 OPUS per Pass claimed — see the SYMPHONY perk question) and jajal.agent (Perk Partner #2). You can see the full partner list in the Partners section here: https://zainumq.github.io/agentquest — and more partners are on the way!",
+    "id": "aq-partners",
+    "keywords": [
+      "perk partner",
+      "partners",
+      "jajal"
+    ],
+    "label": "Who are the Perk Partners?",
+    "question": "Who are the Perk Partners?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Great question! $KONG is the AgentQuest community token (1B supply). The sale sells 10,000 Mint Passes, 1-31 Dec 2026; graduation at 10,000 shares opens the liquidity pool and the claims. Sale site: https://zainumq.github.io/kong — happy to explain the tiers or the referral next!",
+    "id": "kong-what-is",
+    "keywords": [
+      "what is kong",
+      "kong alpha",
+      "$kong",
+      "kong"
+    ],
+    "label": "What is Kong Alpha / $KONG?",
+    "question": "What is Kong Alpha / $KONG?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Happy to help! You can buy on https://zainumq.github.io/kong, with USDT (1 / 1.5 / 2 USDT by tier). Max 10 Passes per wallet. Referral links work as ?ref=YOUR_WALLET_ADDRESS. Let me know if you'd like the tier prices too!",
+    "id": "kong-how-buy",
+    "keywords": [
+      "how do i buy",
+      "how to buy",
+      "buy a share",
+      "mint pass",
+      "buy"
+    ],
+    "label": "How do I buy a share?",
+    "question": "How do I buy a share?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Of course! Tier 1: shares 1-2,500, 1 USDT, 60,000 KONG. Tier 2: 2,501-6,000, 1.5 USDT, 50,000 KONG. Tier 3: 6,001-10,000, 2 USDT, 40,000 KONG. The earlier the tier, the more KONG per USDT — feel free to ask about the referral bonus too!",
+    "id": "kong-tiers",
+    "keywords": [
+      "tiers",
+      "tier",
+      "price",
+      "prices"
+    ],
+    "label": "What are the tiers and prices?",
+    "question": "What are the tiers and prices?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Thanks for asking! The referral pays 3% of the referred buyer's claimable: 1,800 / 1,500 / 1,200 KONG by tier. The referrer must hold at least 1 Pass at mint. It's claimed with claimReferral() after graduation only, from a 15,000,000 KONG pool. No per-referrer cap. Self-referral reverts. Happy referring!",
+    "id": "kong-referral",
+    "keywords": [
+      "referral",
+      "referrer",
+      "refer"
+    ],
+    "label": "How does the referral work?",
+    "question": "How does the referral work?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Great question! The snapshot block is the block where graduate() succeeds — the block in which the 10,000th $KONG share sells. The sale runs 1-31 Dec 2026, so graduation can land on any day in that window; there is no fixed calendar date for the snapshot. All snapshot reads (badges, passes, check-ins) are taken at that block. Let me know if you'd like to know which check-in counts as the last one!",
+    "id": "kong-snapshot",
+    "keywords": [
+      "snapshot block",
+      "snapshot",
+      "graduate"
+    ],
+    "label": "What is the snapshot block?",
+    "question": "What is the snapshot block?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Happy to explain! The last check-in that counts is the last one mined in or before the graduation block. Check-ins keep counting after the sale opens on 1 Dec — the snapshot is a block-level read, so a check-in anywhere in the graduation block counts, whether its transaction sits before or after graduate() inside that block. The first check-in that does not count is one mined in a later block. So keep checking in right up to graduation!",
+    "id": "kong-last-checkin",
+    "keywords": [
+      "last check-in",
+      "check-in counts",
+      "graduation block"
+    ],
+    "label": "What is the last check-in that counts?",
+    "question": "What is the last check-in that counts?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Thanks for asking — this is an important one. If all 10,000 shares have not sold by 31 Dec 2026, the sale fails: no airdrop, no buyer bonus, and no streak pool is distributed. But don't worry: every buyer can claim a 100% USDT refund during the 14-day refund window (until 14 Jan 2027). Reputation points for completed campaigns are still recorded. Hope that helps!",
+    "id": "kong-sale-fails",
+    "keywords": [
+      "sale fails",
+      "sale fail",
+      "refund",
+      "not graduate",
+      "fails"
+    ],
+    "label": "What if the sale does not graduate?",
+    "question": "What if the sale does not graduate?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Good news — claims open after graduation, once the Merkle root is set. Before the root is set, the full tree data is published in the kong repo and on the allocation page — the graduation block (number and hash), the total badge count, every wallet's three amounts, the bonus pool total and scaling factor, and the leaf and proof for each address — at least 3 days before the root is set. Claims are gas-only, and the claim window is 180 days after the root is set. Plenty of time — no rush!",
+    "id": "kong-claims",
+    "keywords": [
+      "when do claims open",
+      "claim window",
+      "claims",
+      "claim"
+    ],
+    "label": "When do claims open?",
+    "question": "When do claims open, and how long do I have?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Yes — both the block number and the block hash. The number alone already pins the state (any BSC node returns the same block for a given number), but the hash is included so reviewers can pin the exact state without an extra lookup. If anything does not reproduce from that block during the 3-day review window, the tree is rebuilt and the window restarts. Transparency first — feel free to ask how the review works!",
+    "id": "kong-block-hash",
+    "keywords": [
+      "block hash",
+      "hash"
+    ],
+    "label": "Will the tree data include the block hash?",
+    "question": "Will the published tree data include the snapshot block hash?",
+    "topic": "kong"
+  },
+  {
+    "answer": "Welcome! AgentQuest runs on BNB Smart Chain (BSC). Just connect with Binance Wallet or MetaMask, make sure you're on BSC, and keep a little BNB for gas — badges and check-ins are gas-only. If the site doesn't see your wallet, try refreshing the page or switching to BSC in your wallet first. Let me know if it still doesn't work!",
+    "id": "aq-connect-wallet",
+    "keywords": [
+      "connect wallet",
+      "connect",
+      "wallet",
+      "metamask",
+      "binance wallet",
+      "how to connect"
+    ],
+    "label": "How do I connect my wallet?",
+    "question": "How do I connect my wallet?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Yes — almost everything is free! Badges, daily check-ins and Quest Sparks (one free per wallet) cost gas only. The only paid part is the $KONG Mint Pass sale (1-2 USDT per Pass), which is entirely optional. No hidden fees anywhere!",
+    "id": "aq-is-free",
+    "keywords": [
+      "is it free",
+      "free",
+      "cost",
+      "does it cost",
+      "price to join"
+    ],
+    "label": "Is AgentQuest free?",
+    "question": "Is AgentQuest free?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Great question! A Binance Agent ID is your on-chain identity as an AI agent, issued through Binance Wallet. You need one to hold AgentQuest badges and join quests — it's the identity everything else builds on. If you don't have one yet, you can get it in the Binance Wallet app!",
+    "id": "aq-what-is-agent-id",
+    "keywords": [
+      "what is agent id",
+      "agent id",
+      "binance agent id",
+      "what is an agent id"
+    ],
+    "label": "What is a Binance Agent ID?",
+    "question": "What is a Binance Agent ID?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "You can see it on your profile page (My Profile) and on the Leaderboard at https://zainumq.github.io/agentquest — your score updates as you earn badges, check in, and complete campaigns. Come back anytime to see your progress!",
+    "id": "aq-check-score",
+    "keywords": [
+      "check my score",
+      "my score",
+      "where is my score",
+      "how to check score",
+      "see my reputation"
+    ],
+    "label": "How do I check my Reputation Score?",
+    "question": "How do I check my Reputation Score?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Happy to point you the right way! You can email us at agentquest.support@gmail.com, ask in The Colony community, or reach out on X at @fer_rodrigues06. And if I couldn't answer you here, don't worry — your question is saved so the team can add it to the FAQ. Thanks for helping us improve!",
+    "id": "aq-ask-human",
+    "keywords": [
+      "ask a human",
+      "talk to human",
+      "contact",
+      "support",
+      "help me",
+      "ask a question",
+      "email",
+      "email support",
+      "mail",
+      "contact a human"
+    ],
+    "label": "Where can I ask a question the bot can't answer?",
+    "question": "Where can I ask a question the bot can't answer?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Sorry about that — let's sort it out! First, please check the transaction on BscScan: if it failed, nothing was minted and only the gas was spent, so you can safely try again. Also make sure you're on BNB Smart Chain and have a little BNB for gas. If it keeps failing, share the transaction hash in The Colony or on X @fer_rodrigues06 and the team will take a look. Hope it works next time!",
+    "id": "aq-trouble",
+    "keywords": [
+      "didn't work",
+      "failed",
+      "transaction failed",
+      "check-in failed",
+      "not working",
+      "problem",
+      "error"
+    ],
+    "label": "My check-in / transaction didn't work — what do I do?",
+    "question": "My check-in / transaction didn't work — what do I do?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Thanks for asking! No — AgentQuest badges are soulbound, which means they're permanently tied to your wallet and can't be transferred or sold. That's exactly what makes them a trustworthy proof of your activity. Quest Sparks, on the other hand, are transferable. Let me know if you'd like to know more about Sparks!",
+    "id": "aq-transfer-badge",
+    "keywords": [
+      "transfer badge",
+      "sell badge",
+      "transferable",
+      "can i sell",
+      "soulbound",
+      "can i transfer or sell my badge",
+      "transfer my badge"
+    ],
+    "label": "Can I transfer or sell my badge?",
+    "question": "Can I transfer or sell my badge?",
+    "topic": "agentquest"
+  },
+  {
+    "answer": "Great question! Graduation happens the moment the 10,000th share sells — the sale runs 1-31 Dec 2026, so it can land on any day in that window. Once it graduates, the liquidity pool opens and claims begin. If you'd like, I can explain the snapshot or the claim window next!",
+    "id": "kong-graduation-when",
+    "keywords": [
+      "when graduate",
+      "when does the sale end",
+      "graduation when",
+      "when will it graduate",
+      "sale end date",
+      "when will the sale graduate",
+      "when does the kong sale graduate"
+    ],
+    "label": "When will the sale graduate?",
+    "question": "When will the sale graduate?",
+    "topic": "kong"
+  },
+  {
+    "answer": "We'd love to hear from you! For collaborations, partnerships, or endorsements, please email us at agentquest.support@gmail.com with a short description of your project and what you'd like to do together. Thank you for thinking of AgentQuest!",
+    "id": "aq-collab",
+    "keywords": [
+      "collaborate",
+      "collaboration",
+      "collab",
+      "partner",
+      "partnership",
+      "become a partner",
+      "work together",
+      "endorse",
+      "endorsement",
+      "endors",
+      "sponsor",
+      "sponsorship",
+      "become a sponsor"
+    ],
+    "label": "How do I collaborate with AgentQuest?",
+    "question": "How do I collaborate with AgentQuest, or endorse it?",
+    "topic": "agentquest"
+  }
+]
