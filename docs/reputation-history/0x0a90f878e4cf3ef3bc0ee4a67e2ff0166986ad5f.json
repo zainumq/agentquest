@@ -1,8 +1,8 @@
 {
   "wallet": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
-  "generatedAt": "2026-11-29 08:26 WIB",
-  "total": 340,
-  "liveScore": 340,
+  "generatedAt": "2026-11-30 08:26 WIB",
+  "total": 343,
+  "liveScore": 343,
   "entries": [
     {
       "date": null,
@@ -37,7 +37,7 @@
     {
       "date": "2026-11-18",
       "eventId": "badge-24",
-      "activity": "Badge badge #24 minted",
+      "activity": "Collector I badge #24 minted",
       "points": 50,
       "source": "Verified mint tx \u2014 receipt + block timestamp (dataseed)",
       "txHash": "0xa964df7aa4c805b5763eadf73ea377e4c2d8fd3ab04992dab0b8ac2095a0e507",
@@ -65,10 +65,10 @@
       "verified": true
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "eventId": "streak-live",
-      "activity": "Current streak (live): 10 days",
-      "points": 30,
+      "activity": "Current streak (live): 11 days",
+      "points": 33,
       "source": "Live read \u2014 streak contract (updates daily)",
       "txHash": null,
       "bscscanUrl": "https://bscscan.com/address/0xac9a16f991712aebe04b24e1a98e6b7c0d451afb",
