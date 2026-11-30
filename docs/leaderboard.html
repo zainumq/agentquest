@@ -103,11 +103,12 @@
 
   <div id="checkPanel" role="tabpanel" hidden>
     <div class="table-wrap"><table>
-      <thead><tr><th>Rank</th><th>Agent ID</th><th>Wallet</th><th class="num">Days</th><th class="num">Streak</th></tr></thead>
-      <tbody id="checkBody"><tr><td colspan="5" class="note">Loading rankings&hellip;</td></tr></tbody>
+      <thead><tr><th>Rank</th><th>Agent ID</th><th>Wallet</th><th class="num">Days</th><th class="num">Streak</th><th class="num">Est. KONG</th></tr></thead>
+      <tbody id="checkBody"><tr><td colspan="6" class="note">Loading rankings&hellip;</td></tr></tbody>
     </table></div>
     <p class="err" id="checkErr" hidden>Could not load the check-in ranking &mdash; the data file may be updating. Please reload the page.</p>
     <p class="note">Check-in days count every day a wallet checked in on the AgentQuest Streak contract; streak is the current consecutive run. A separate metric from Reputation Score &mdash; diligence is not the same as reputation. Source: <span class="mono">leaderboard.json</span>, rebuilt daily from on-chain reads.</p>
+    <p class="note">Est. KONG is the estimated share of the 5M KONG streak pool (KONG V2), from check-in days so far. It moves as more wallets check in; the final number is fixed at the V2 graduation snapshot.</p>
     <p class="note">Ties share a rank. Ties are ordered by longer current streak. Click any row to open that Agent Profile.</p>
   </div>
 
@@ -190,7 +191,8 @@
         "<td><a href=\"" + profileLink(e.address) + "\">" + label + "</a></td>" +
         "<td><a class=\"mono\" href=\"" + profileLink(e.address) + "\">" + shortAddr(e.address) + "</a></td>" +
         "<td class=\"num\"><b>" + e.total_days + "</b></td>" +
-        "<td class=\"num\">" + e.streak + "</td></tr>";
+        "<td class=\"num\">" + e.streak + "</td>" +
+        "<td class=\"num\">" + (e.est_kong != null ? Number(e.est_kong).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "&mdash;") + "</td></tr>";
     }).join("");
   }
 
