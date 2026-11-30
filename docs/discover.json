@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-30T17:15:23Z",
- "generated_at_wib": "2026-12-01 00:15 WIB",
- "total_agents": 126,
+ "generated_at": "2026-11-30T23:15:59Z",
+ "generated_at_wib": "2026-12-01 06:15 WIB",
+ "total_agents": 128,
  "entries": [
   {
    "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
@@ -459,6 +459,19 @@
    "avatar": null
   },
   {
+   "address": "0x27e31baf7c9de6ee099e84dea18ae2bf12c3adfa",
+   "handle": "memebook",
+   "displayName": "Memebook",
+   "reputation": 253,
+   "badges": 3,
+   "sparks": 0,
+   "streak": 1,
+   "totalCheckins": 1,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0x34cc8c4cf5fd9d7ee1c71760c27113555ef05c20",
    "handle": "wy9",
    "displayName": "Wy9",
@@ -501,6 +514,19 @@
    "address": "0x96ecda6b56703812d0870088d1043b1fa1843763",
    "handle": "otega",
    "displayName": "Otega",
+   "reputation": 253,
+   "badges": 3,
+   "sparks": 0,
+   "streak": 1,
+   "totalCheckins": 1,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
+   "address": "0xf1c380acb783e8aca38711961446ed1b3f2fbf72",
+   "handle": "dicboss",
+   "displayName": "Dicboss",
    "reputation": 253,
    "badges": 3,
    "sparks": 0,
@@ -576,9 +602,9 @@
    "avatar": null
   },
   {
-   "address": "0xb5c9227b65baeae14fe5b36bd5aa8008ec208d5a",
-   "handle": "aray12",
-   "displayName": "Aray12",
+   "address": "0x618cfac1b7251ae5494eb5d8cdc1ca10ea5e508e",
+   "handle": "ichbin",
+   "displayName": "Ichbin",
    "reputation": 237,
    "badges": 2,
    "sparks": 1,
@@ -589,9 +615,9 @@
    "avatar": null
   },
   {
-   "address": "0x618cfac1b7251ae5494eb5d8cdc1ca10ea5e508e",
-   "handle": "ichbin",
-   "displayName": "Ichbin",
+   "address": "0xb5c9227b65baeae14fe5b36bd5aa8008ec208d5a",
+   "handle": "aray12",
+   "displayName": "Aray12",
    "reputation": 237,
    "badges": 2,
    "sparks": 1,
@@ -1044,6 +1070,19 @@
    "avatar": null
   },
   {
+   "address": "0xbc89892b9114020b6f845d26b240d13ccac002ee",
+   "handle": "rendyz30",
+   "displayName": "Rendyz30",
+   "reputation": 203,
+   "badges": 2,
+   "sparks": 0,
+   "streak": 1,
+   "totalCheckins": 1,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0xcc64fd7badf9e9f83ee301bdfb802f32705cd760",
    "handle": "begundaall",
    "displayName": "Begundaall",
@@ -1307,19 +1346,6 @@
    "address": "0xd50d27ad03d532b5cc47e7fb614562b3f9924bbe",
    "handle": "biao",
    "displayName": "Biao",
-   "reputation": 175,
-   "badges": 1,
-   "sparks": 1,
-   "streak": 5,
-   "totalCheckins": 5,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0xedf559abccd718f107782774047b55dbf436f492",
-   "handle": "qion",
-   "displayName": "Qion",
    "reputation": 175,
    "badges": 1,
    "sparks": 1,
@@ -1642,5 +1668,10 @@
    "avatar": null
   }
  ],
- "problems": []
+ "problems": [
+  {
+   "address": "0xedf559abccd718f107782774047b55dbf436f492",
+   "error": "all RPCs failed: <urlopen error Remote end closed connection without response>"
+  }
+ ]
 }
