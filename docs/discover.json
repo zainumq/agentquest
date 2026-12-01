@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T17:15:01Z",
- "generated_at_wib": "2026-12-02 00:15 WIB",
- "total_agents": 131,
+ "generated_at": "2026-12-01T23:15:04Z",
+ "generated_at_wib": "2026-12-02 06:15 WIB",
+ "total_agents": 132,
  "entries": [
   {
    "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
@@ -875,6 +875,19 @@
    "avatar": null
   },
   {
+   "address": "0xbc89892b9114020b6f845d26b240d13ccac002ee",
+   "handle": "rendyz30",
+   "displayName": "Rendyz30",
+   "reputation": 216,
+   "badges": 2,
+   "sparks": 1,
+   "streak": 2,
+   "totalCheckins": 2,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
    "address": "0x0f4ddee591b1fce8ddd016e163cd671844565d1d",
    "handle": "sabbiragent",
    "displayName": "Sabbiragent",
@@ -883,6 +896,19 @@
    "sparks": 1,
    "streak": 1,
    "totalCheckins": 9,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
+   "address": "0x2e617506f4f0522f5b704db9c7c851a1c9c0bf61",
+   "handle": "madaraa",
+   "displayName": "Madaraa",
+   "reputation": 213,
+   "badges": 2,
+   "sparks": 1,
+   "streak": 1,
+   "totalCheckins": 1,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
@@ -1021,19 +1047,6 @@
    "address": "0xcf16ec6189bef12d02a963149432d528c248887b",
    "handle": "hanzzzgitaris",
    "displayName": "Hanzzzgitaris",
-   "reputation": 206,
-   "badges": 2,
-   "sparks": 0,
-   "streak": 2,
-   "totalCheckins": 2,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
-   "address": "0xbc89892b9114020b6f845d26b240d13ccac002ee",
-   "handle": "rendyz30",
-   "displayName": "Rendyz30",
    "reputation": 206,
    "badges": 2,
    "sparks": 0,
