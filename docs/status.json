@@ -938,8 +938,8 @@
    "name": "AgentQuest",
    "note": "Soulbound achievement badges",
    "contract": "0x26ad277193ff31bd086a47bf7b1d25a93573c989",
-   "display": "1,293 badges minted",
-   "checked_at": "2026-12-01 07:24 WIB",
+   "display": "1,301 badges minted",
+   "checked_at": "2026-12-01 16:52 WIB",
    "live_note": null
   },
   {
@@ -947,8 +947,8 @@
    "name": "Quest Sparks",
    "note": "Animated on-chain NFT, free 1/wallet for badge holders",
    "contract": "0x20ef401acddb836e3576aade51f620f6a99631cb",
-   "display": "214 / 3,333 minted",
-   "checked_at": "2026-12-01 07:24 WIB",
+   "display": "219 / 3,333 minted",
+   "checked_at": "2026-12-01 16:52 WIB",
    "live_note": null
   },
   {
