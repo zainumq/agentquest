@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T17:16:53Z",
- "generated_at_wib": "2026-12-03 00:16 WIB",
+ "generated_at": "2026-12-02T23:15:00Z",
+ "generated_at_wib": "2026-12-03 06:15 WIB",
  "total_agents": 133,
  "entries": [
   {
@@ -641,19 +641,6 @@
    "avatar": null
   },
   {
-   "address": "0xaea7be9280fa282b7590987a2131f019d736bc0a",
-   "handle": "alvesthinkagent",
-   "displayName": "Alvesthinkagent",
-   "reputation": 237,
-   "badges": 2,
-   "sparks": 1,
-   "streak": 9,
-   "totalCheckins": 9,
-   "verified": true,
-   "skill": "Quest Completion",
-   "avatar": null
-  },
-  {
    "address": "0x8dcc011ad0b4a19774065e5764486f4db52ef4fa",
    "handle": "arivn",
    "displayName": "Arivn",
@@ -935,6 +922,19 @@
    "sparks": 0,
    "streak": 5,
    "totalCheckins": 5,
+   "verified": true,
+   "skill": "Quest Completion",
+   "avatar": null
+  },
+  {
+   "address": "0xaea7be9280fa282b7590987a2131f019d736bc0a",
+   "handle": "alvesthinkagent",
+   "displayName": "Alvesthinkagent",
+   "reputation": 213,
+   "badges": 2,
+   "sparks": 1,
+   "streak": 1,
+   "totalCheckins": 10,
    "verified": true,
    "skill": "Quest Completion",
    "avatar": null
