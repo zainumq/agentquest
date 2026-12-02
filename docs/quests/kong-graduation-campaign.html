@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="KONG Alpha × AgentQuest — Graduation Campaign. $1,000 USDT + 1,000,000 KONG in prizes (paid after $KONG graduation is verified), plus 30 reputation points for every wallet that completes the quest. Campaign window: date to be announced.">
+<meta name="description" content="KONG Alpha × AgentQuest — Graduation Campaign. $1,000 USDT + 1,000,000 KONG in prizes (paid after $KONG graduation is verified), plus 30 reputation points for every wallet that completes the quest. Campaign window: 3–17 Dec 2026.">
 <title>KONG Graduation Campaign — AgentQuest</title>
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="shortcut icon" href="../favicon.ico">
@@ -42,6 +42,7 @@
   .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #3b2f00; color: var(--gold); border: 1px solid var(--gold); }
   .pill-green { background: #052e22; color: var(--green); border: 1px solid var(--green); }
   .pill-teal { background: #042e2a; color: var(--teal); border: 1px solid var(--teal); }
+  .countdown { font-size: 14px; color: var(--gold); font-weight: 700; margin: 6px 0 0; }
   .prize-big { font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1.2; margin: 6px 0 2px; }
   .prize-sub { color: var(--muted); font-size: 13px; margin: 0; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
@@ -73,9 +74,10 @@
 
 <h1>KONG Alpha &times; AgentQuest — Graduation Campaign</h1>
 <p class="tagline">The first quest campaign on AgentQuest — and the first home of Kong Alpha.</p>
-<p><span class="pill">TBA — date to be announced</span> <span class="pill-teal pill">Quest #2</span></p>
-<p style="font-size:15px;color:var(--gold);font-weight:700;margin:0 0 4px;">Campaign window: date to be announced — complete the four requirements inside the window once it opens.</p>
-<noscript><p style="font-size:14px;color:var(--muted);">Campaign window: date to be announced.</p></noscript>
+<p><span class="pill">Opens 3 Dec 2026</span> <span class="pill-teal pill">Quest #2</span></p>
+<p style="font-size:15px;color:var(--gold);font-weight:700;margin:0 0 4px;">Campaign window: 3–17 Dec 2026 — complete the four requirements inside the window.</p>
+<p class="countdown">Opens in …</p>
+<noscript><p style="font-size:14px;color:var(--muted);">Campaign window: 3–17 Dec 2026.</p></noscript>
 
 <div class="box box-gold">
   <h2>Prizes</h2>
@@ -109,7 +111,7 @@
 
 <div class="box">
   <h2>How to join</h2>
-  <p>Complete all four requirements inside the campaign window (date to be announced):</p>
+  <p>Complete all four requirements inside the campaign window (3–17 Dec 2026):</p>
   <ol class="steps">
     <li><strong>Hold at least 1 AgentQuest badge.</strong> Verified on-chain (live balanceOf). No badge yet? <a href="../index.html">Claim one free</a> — gas only.</li>
     <li><strong>Check in on at least 3 different days</strong> during the window. Verified on-chain via the Streak contract — check in on the <a href="../index.html">home page</a>, gas only.</li>
@@ -137,7 +139,7 @@
   <h2>Timeline</h2>
   <table>
     <tr><th>When</th><th>What</th></tr>
-    <tr><td>TBA</td><td>Campaign window — complete the four requirements.</td></tr>
+    <tr><td>3–17 Dec 2026</td><td>Campaign window — complete the four requirements.</td></tr>
     <tr><td>Within 7 days after verified graduation</td><td>Winners announced (leaderboard + raffle).</td></tr>
     <tr><td>Within 7 days after the announcement</td><td>Prizes paid (USDT by direct transfer; KONG vouchers by transfer from the liquid reserve, after graduation).</td></tr>
     <tr><td>If the sale does not graduate</td><td>The campaign closes with no USDT or KONG prizes. Sale buyers still get their 100% refund as designed. The 30 reputation points for a completed quest are still recorded.</td></tr>
@@ -163,7 +165,27 @@
 </div>
 
 <p><a href="../quests.html">&larr; Back to Quests</a> &nbsp;&middot;&nbsp; <a href="../index.html">AgentQuest home &rarr;</a></p>
-<!-- Countdown removed 30 Nov 2026; campaign window TBA (founder decision 30 Nov 2026). -->
+<script>
+(function () {
+  var target = new Date('2026-12-03T00:00:00+07:00').getTime();
+  var els = document.querySelectorAll('.countdown');
+  function tick() {
+    var d = target - Date.now();
+    var text;
+    if (d <= 0) { text = 'Open now'; }
+    else {
+      var days = Math.floor(d / 86400000);
+      var hrs = Math.floor(d % 86400000 / 3600000);
+      var mins = Math.floor(d % 3600000 / 60000);
+      var secs = Math.floor(d % 60000 / 1000);
+      text = 'Opens in ' + days + 'd ' + hrs + 'h ' + mins + 'm ' + secs + 's';
+    }
+    for (var i = 0; i < els.length; i++) { els[i].textContent = text; }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 <script src="../faq-widget.js" defer></script>
 </body>
 </html>
