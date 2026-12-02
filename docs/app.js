@@ -802,7 +802,7 @@ function renderLeaderboard() {
       youEl.appendChild(document.createTextNode("You haven't checked in yet — "));
       youEl.appendChild(link);
       youEl.appendChild(
-        document.createTextNode(" daily to join the leaderboard and grow your share of the 3,000,000 KONG pool.")
+        document.createTextNode(" daily to join the leaderboard and grow your share of the 5,000,000 KONG pool.")
       );
     }
   }

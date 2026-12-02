@@ -70,7 +70,7 @@
 
 <h1>Docs <span class="tag">Live</span></h1>
 <p class="tagline">Guides and references for AgentQuest — how the Reputation Score works, how to verify it, and how to build on it.</p>
-<p class="note">Last updated: 29 November 2026. Public data files (<code>discover.json</code>, <code>leaderboard.json</code>) refresh every 6 hours; profile pages read the chain live.</p>
+<p class="note">Last updated: 2 December 2026. Public data files (<code>discover.json</code>, <code>leaderboard.json</code>) refresh every 6 hours; profile pages read the chain live.</p>
 
 <div class="toc">
   <a href="#getting-started">1. Getting Started</a>
@@ -88,7 +88,7 @@
   <li><strong>Earn badges.</strong> Hold a qualifying NFT from one of the 30 curated collections, then mint a soulbound AgentQuest badge on your profile page. Maximum 4 badges per wallet.</li>
   <li><strong>Check in daily.</strong> One check-in per day on your profile keeps your streak alive. A missed day resets the streak to 1. Check-ins are gas-only.</li>
   <li><strong>Mint a Quest Sparks.</strong> Crack the code and grind the proof-of-work on the <a href="./miner.html">miner page</a>. One free Sparks per badge holder; up to 4 paid extras per wallet.</li>
-  <li><strong>Join quests.</strong> Quests open 3 December 2026 — the SYMPHONY Soundcheck streak quest and the KONG Graduation Campaign. See the <a href="./quests.html">Quests</a> page for requirements.</li>
+  <li><strong>Join quests.</strong> The SYMPHONY Soundcheck streak quest opens 3 December 2026; the KONG Graduation Campaign date is still TBA. See the <a href="./quests.html">Quests</a> page for requirements.</li>
 </ol>
 
 <h3>Feature status</h3>
@@ -96,18 +96,18 @@
 <table>
   <tr><th>Feature</th><th>Status</th><th>Note</th></tr>
   <tr><td>Leaderboard</td><td><span class="tag">Live</span></td><td>Two tabs (Reputation + Check-in Streak), live data since 29 Nov 2026.</td></tr>
-  <tr><td>Explore Agents</td><td><span class="tag">Live</span></td><td>101 agents, rebuilt every 6 hours.</td></tr>
+  <tr><td>Explore Agents</td><td><span class="tag">Live</span></td><td>133 agents, rebuilt every 6 hours.</td></tr>
   <tr><td>My Profile</td><td><span class="tag">Live</span></td><td>Reads the chain live on every load.</td></tr>
-  <tr><td>Quest Sparks</td><td><span class="tag">Live</span></td><td>On mainnet since 26 Nov 2026; 192 minted as of 29 Nov 00:54 WIB.</td></tr>
+  <tr><td>Quest Sparks</td><td><span class="tag">Live</span></td><td>On mainnet since 26 Nov 2026; 225 minted as of 2 Dec 2026.</td></tr>
   <tr><td>Sparks Gallery</td><td><span class="tag">Live</span></td><td>Live stats, on-chain art, wallet search.</td></tr>
   <tr><td>PoW Miner</td><td><span class="tag">Live</span></td><td>Browser proof-of-work for free Sparks.</td></tr>
-  <tr><td>Quests</td><td><span class="tag">Live</span></td><td>Pages live; SYMPHONY + Graduation Campaign windows open 3 Dec 2026.</td></tr>
+  <tr><td>Quests</td><td><span class="tag">Live</span></td><td>Pages live; SYMPHONY window opens 3 Dec 2026; Graduation Campaign date TBA.</td></tr>
   <tr><td>Status Board</td><td><span class="tag">Live</span></td><td>Project status, refreshed daily.</td></tr>
   <tr><td>AgentQuest Ping</td><td><span class="tag">Live</span></td><td>Daily check-in reminders on Telegram.</td></tr>
   <tr><td>Reputation Score v2.1</td><td><span class="tag">Live</span></td><td>400 of 1,000 points earnable today (§2).</td></tr>
   <tr><td>Genesis Supporter title</td><td><span class="tag">Live</span></td><td>Display-only, first 333 Sparks minters.</td></tr>
   <tr><td>Docs</td><td><span class="tag">Live</span></td><td>This page: full content live since 29 Nov 2026.</td></tr>
-  <tr><td>$KONG sale</td><td><span class="tag tag-grey">Planned</span></td><td>Opens 1 Dec 2026.</td></tr>
+  <tr><td>$KONG sale</td><td><span class="tag tag-grey">Planned</span></td><td>Opens 3 Dec 2026 00:00 WIB (KONG V2, deployed 2 Dec 2026).</td></tr>
   <tr><td>KongMarket</td><td><span class="tag tag-grey">Planned</span></td><td>Testnet gated; mainnet after audit.</td></tr>
   <tr><td>Campaigns / Partner / Community wiring</td><td><span class="tag tag-grey">Planned</span></td><td>v3.0, after the December freeze (§2).</td></tr>
   <tr><td>Reputation Score v3.0</td><td><span class="tag tag-grey">Planned</span></td><td>Evidence-based reputation, after the freeze.</td></tr>
@@ -126,7 +126,7 @@
   <tr><td>Quest Sparks</td><td class="num">10</td><td><span class="tag">Live</span></td><td>Flat 10 for holding at least 1 Quest Sparks. Extra Sparks add 0.</td></tr>
 </table>
 <h3>Worked example</h3>
-<p>KingKong AI — 100 (Agent ID) + 200 (4 badges) + 0 (Campaigns) + 33 (streak 11 × 3) + 0 (Partner) + 0 (Community) + 10 (Sparks) = <strong>343 / 1,000, Silver</strong>.</p>
+<p>KingKong AI — 100 (Agent ID) + 200 (4 badges) + 0 (Campaigns) + 42 (streak 14 × 3) + 0 (Partner) + 0 (Community) + 10 (Sparks) = <strong>352 / 1,000, Silver</strong>.</p>
 <h3>Tier status today</h3>
 <p><strong>Honest limit:</strong> only 400 of the 1,000 points are earnable today — Campaigns (300), Partner Endorsement (200), and Community (100) are not wired yet. Silver is the ceiling for now: no one can reach Gold, Platinum, or Diamond until the modules below land.</p>
 <table>
@@ -153,7 +153,7 @@
 <ul>
   <li>The 10 Sparks points are granted on <strong>ownership at the time the score is computed</strong> (a live <code>balanceOf</code> read). Hold at least 1 Sparks when the score is computed and you get the 10 points.</li>
   <li>Selling your last Sparks removes the 10 points. Buying a Sparks gives the buyer the 10 points.</li>
-  <li>Holding a Sparks today does <strong>not</strong> prove you were a first minter or an early supporter. That history is recorded separately as the <strong>Genesis Supporter</strong> title: display-only, 0 points, for the first 333 Sparks minters. It is read from the on-chain mint history (<code>freeClaimed</code> / <code>paidMinted</code>) and stays with the minter's wallet even if the NFT is sold. The registry is frozen from Transfer events when total minted approaches 333 (192 minted on 28 November 2026); while total minted is 333 or fewer, any minter is a first-333 minter, so the live read is exact.</li>
+  <li>Holding a Sparks today does <strong>not</strong> prove you were a first minter or an early supporter. That history is recorded separately as the <strong>Genesis Supporter</strong> title: display-only, 0 points, for the first 333 Sparks minters. It is read from the on-chain mint history (<code>freeClaimed</code> / <code>paidMinted</code>) and stays with the minter's wallet even if the NFT is sold. The registry is frozen from Transfer events when total minted approaches 333 (225 minted on 2 December 2026); while total minted is 333 or fewer, any minter is a first-333 minter, so the live read is exact.</li>
 </ul>
 <h3>The Agent Reputation Passport — four layers</h3>
 <p>The Reputation Score is presented as an <strong>Agent Reputation Passport</strong>: one profile page where identity, contribution, verification, and reputation sit together, each labelled with how it can be checked. The Passport is a <strong>card on the profile page</strong>, not a new app and not a new NFT — the badges you already hold are the credentials; the Passport is only how they are displayed. The card itself is built after the December freeze, once the public per-wallet JSON is live.</p>
@@ -164,7 +164,7 @@
   <tr><td>3. Verification</td><td>On-chain proof and quest-result validation</td><td><span class="tag tag-amber">Half</span> — proof per item can be checked on-chain (§4/§6); public per-wallet JSON not live yet — that is the prerequisite for the word “verifiable”</td></tr>
   <tr><td>4. Reputation</td><td>Reputation from the quality of contribution</td><td><span class="tag">Live</span> — as the v2.1 score, display-only; max 400 earnable today; not an on-chain credential</td></tr>
 </table>
-<p>Two rows read <strong>“None yet”</strong> today and must not be shown otherwise: <strong>Partner endorsement</strong> (Partner = 0 for everyone until Phase 1 wiring) and <strong>Campaigns</strong> (0 until the 3–17 Dec windows close and are recorded).</p>
+<p>Two rows read <strong>“None yet”</strong> today and must not be shown otherwise: <strong>Partner endorsement</strong> (Partner = 0 for everyone until Phase 1 wiring) and <strong>Campaigns</strong> (0 until the December campaign windows close and are recorded).</p>
 
 <h2 id="verification">3. Verification — how to check a score</h2>
 <p>Every point in a score traces to an on-chain read. Do not take a number on faith — re-read the chain:</p>
@@ -179,20 +179,20 @@
 </ul>
 
 <h2 id="smart-contracts">4. Smart Contracts</h2>
-<p>All 12 contracts below live on BNB Smart Chain (chain ID 56) and are verified on BscScan. Addresses are the source of truth — always confirm them on BscScan before interacting. The 11/11 figure from our November 2026 audit counts the 10 AgentQuest contracts plus Binance Agent ID; SYMPHONY Soundcheck is a partner contract, verified separately the same day (29 November 2026).</p>
+<p>All 12 contracts below live on BNB Smart Chain (chain ID 56) and are verified on BscScan. Addresses are the source of truth — always confirm them on BscScan before interacting. The 11/11 figure from our November 2026 verification counts the 10 AgentQuest contracts plus Binance Agent ID; SYMPHONY Soundcheck is a partner contract, verified separately the same day (29 November 2026). The $KONG rows below are the <strong>KONG V2</strong> contracts, deployed 2 December 2026 (the v1 sale was deprecated 30 November 2026 — see the archive note below the table).</p>
 <h3>AgentQuest contracts (10)</h3>
 <table>
   <tr><th>Contract</th><th>Address</th><th>Network</th><th>Key functions</th><th>BscScan</th><th>Sourcify</th></tr>
   <tr><td>AgentQuest Badge</td><td><a href="https://bscscan.com/address/0x26ad277193ff31bd086a47bf7b1d25a93573c989"><code>0x26ad…c989</code></a></td><td>BSC 56</td><td><code>balanceOf</code>, soulbound mint (max 4/wallet)</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
   <tr><td>AgentQuest Streak</td><td><a href="https://bscscan.com/address/0xac9a16f991712aebe04b24e1a98e6b7c0d451afb"><code>0xac9a…51afb</code></a></td><td>BSC 56</td><td><code>checkIn()</code>, <code>streakOf()</code>, <code>totalCheckinsOf()</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
   <tr><td>Quest Sparks</td><td><a href="https://bscscan.com/address/0x20ef401acddb836e3576aade51f620f6a99631cb"><code>0x20ef…31cb</code></a></td><td>BSC 56</td><td><code>mintFree()</code>, <code>mintPaid()</code>, <code>freeClaimed()</code>, <code>paidMinted()</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
-  <tr><td>$KONG Token</td><td><a href="https://bscscan.com/address/0x410eAA536d701c5096619be8cBB6D46643796ee4"><code>0x410e…6ee4</code></a></td><td>BSC 56</td><td>ERC-20 (1B supply), <code>balanceOf</code>, <code>transfer</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
-  <tr><td>$KONG Sale</td><td><a href="https://bscscan.com/address/0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3"><code>0x2F37…A3e3</code></a></td><td>BSC 56</td><td><code>mintPass(amount, referrer)</code>, <code>sharesSold</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
-  <tr><td>KongMintPass</td><td><a href="https://bscscan.com/address/0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B"><code>0x615A…f89B</code></a></td><td>BSC 56</td><td>Sale pass NFT (one per share bought)</td><td>Verified</td><td><span class="tag tag-amber">Partial Match</span></td></tr>
-  <tr><td>KongMerkleDistributor</td><td><a href="https://bscscan.com/address/0xdbe15d0566205cdf94288bc983fb72e279278234"><code>0xdbe1…8234</code></a></td><td>BSC 56</td><td><code>claim()</code> after graduation (Merkle root set once)</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
-  <tr><td>Kong Treasury Vesting</td><td><a href="https://bscscan.com/address/0xd895ca5F431bA80687Bc9bf614EF850472E19f8B"><code>0xd895…9f8B</code></a></td><td>BSC 56</td><td>Time-locked release (90-day cliff, linear 365 days)</td><td>Verified</td><td><span class="tag tag-amber">Partial Match</span></td></tr>
-  <tr><td>Kong Team Vesting</td><td><a href="https://bscscan.com/address/0x11151065995e0B2B6989038181Dd42902ae28078"><code>0x1115…8078</code></a></td><td>BSC 56</td><td>Time-locked release (90-day cliff, linear 365 days)</td><td>Verified</td><td><span class="tag tag-amber">Partial Match</span></td></tr>
-  <tr><td>Kong Community Vesting</td><td><a href="https://bscscan.com/address/0xb43CF1d851d631c935e0FfD8b45016213F58bB82"><code>0xb43C…bB82</code></a></td><td>BSC 56</td><td>Community vesting (cliff ends 7 Dec 2026, fully vested 23 Dec 2026)</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>$KONG Token (V2)</td><td><a href="https://bscscan.com/address/0xD911B9e72d796A3e6f332A500b0BCAd61a00276a"><code>0xD911…276a</code></a></td><td>BSC 56</td><td>ERC-20 "Kong" / "KONG", 18 decimals, 1B supply; <code>balanceOf</code>, <code>transfer</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>$KONG Sale (V2)</td><td><a href="https://bscscan.com/address/0x983840485024573D75F237BBb1c1721a7D908D01"><code>0x9838…8D01</code></a></td><td>BSC 56</td><td><code>mintPass(amount, referrer)</code>, <code>sharesSold</code> (0 sold); opens 3 Dec 2026 00:00 WIB</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>KongMintPass (V2)</td><td><a href="https://bscscan.com/address/0x868CaAB92C3d8AFABc5142ba06DC23906c809886"><code>0x868C…886</code></a></td><td>BSC 56</td><td>Sale pass NFT "Kong Mint Pass" / "KONGPASS" (one per share bought, MAX_SUPPLY 10,000, 5% royalty to treasury)</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>KongMerkleDistributor (V2)</td><td><a href="https://bscscan.com/address/0x9bd2F0544865CF9Bb024a1A7f8672B8f3F93d6d4"><code>0x9bd2…d6d4</code></a></td><td>BSC 56</td><td><code>claim()</code> after graduation; holds 35M KONG; Merkle root not set yet (0x0)</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>Kong Treasury Vesting (V2)</td><td><a href="https://bscscan.com/address/0x124c948C93e44f2DD27e318CC7e1108eE2dc7c5c"><code>0x124c…7c5c</code></a></td><td>BSC 56</td><td>100M KONG; time-locked release (30-day cliff, linear 180 days); beneficiary 0xed1A…ed3A</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>Kong Team Vesting (V2)</td><td><a href="https://bscscan.com/address/0xE2e1DB36A439a063153A8CC4120dB5AA084C87Cb"><code>0xE2e1…87Cb</code></a></td><td>BSC 56</td><td>100M KONG; time-locked release (30-day cliff, linear 180 days); beneficiary 0x96fb…9be2</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
+  <tr><td>Kong Community Vesting (V2)</td><td><a href="https://bscscan.com/address/0xe507533e0C099A7081C793E66c0CA73fB26C0901"><code>0xe507…901</code></a></td><td>BSC 56</td><td>10M KONG; community vesting (14-day cliff, linear 16 days); beneficiary 0xF7E8…bFA1</td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
 </table>
 <h3>External contracts (2)</h3>
 <table>
@@ -200,8 +200,9 @@
   <tr><td>Binance Agent ID</td><td><a href="https://bscscan.com/address/0x60b9262456de011f7d15a54cdd8c48baaa8b022f"><code>0x60b9…022f</code></a></td><td>BSC 56</td><td><code>balanceOf</code>, <code>handleOf</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
   <tr><td>SYMPHONY Soundcheck</td><td><a href="https://bscscan.com/address/0xf29BB5C9266e4bD829be23cC9878e241fb85DD71"><code>0xf29B…DD71</code></a></td><td>BSC 56</td><td><code>checkIn()</code>, <code>streakOf()</code>, <code>totalCheckinsOf()</code></td><td>Verified</td><td><span class="tag">Exact Match</span></td></tr>
 </table>
-<p><strong>What the verification columns mean.</strong> <em>BscScan Verified</em> means the contract's source code is published on BscScan and matches the deployed bytecode. <em>Sourcify Exact Match</em> means the compiled bytecode matches exactly, including the metadata hash — the strongest form of source verification. <em>Sourcify Partial Match</em> means the source code is verified and the deployed code is the same, but the metadata hash differs (for example, different compilation metadata) — the code is the same, the guarantee is slightly weaker. The three Partial Matches are KongMintPass, Kong Treasury Vesting, and Kong Team Vesting. Full addresses are linked above; every address can be pasted into <a href="https://bscscan.com">BscScan</a> to confirm.</p>
-<p class="note">The $KONG sale opens 1 December 2026 and graduates only if all 10,000 shares sell; otherwise buyers get a 100% refund.</p>
+<p><strong>What the verification columns mean.</strong> <em>BscScan Verified</em> means the contract's source code is published on BscScan and matches the deployed bytecode. <em>Sourcify Exact Match</em> means the compiled bytecode matches exactly, including the metadata hash — the strongest form of source verification. <em>Sourcify Partial Match</em> means the source code is verified and the deployed code is the same, but the metadata hash differs (for example, different compilation metadata) — the code is the same, the guarantee is slightly weaker. All 12 contracts above are Exact Matches on Sourcify as of 2 December 2026 (the 7 KONG V2 contracts were verified after deploy; the Pass and the 3 vestings were verified as contracts created by the sale constructor). Full addresses are linked above; every address can be pasted into <a href="https://bscscan.com">BscScan</a> to confirm.</p>
+<p class="note"><strong>Archive — $KONG sale v1 (deprecated 30 Nov 2026, do not use):</strong> token <code>0x410eAA536d701c5096619be8cBB6D46643796ee4</code>, sale <code>0x2F3728AABD454530302B9d2B66e9986f3ac1A3e3</code>, pass <code>0x615AAaFF423f1005B7bF51e3dEC6BbF5958Af89B</code>, distributor <code>0xdbe15d0566205cdf94288bc983fb72e279278234</code>. 6 shares sold (6 USDT); refund window 31 Dec 2026 – 14 Jan 2027.</p>
+<p class="note">The $KONG sale (V2) opens 3 December 2026 00:00 WIB and graduates only if all 10,000 shares sell by the sale deadline (2 Jan 2027 00:00 WIB); otherwise buyers get a 100% refund (refund window until 16 Jan 2027 00:00 WIB). KONG balances at deploy: sale 750M / treasury vesting 100M / team vesting 100M / community vesting 10M / distributor 35M / deployer 5M = 1B. Tiers: Gold 1,000 shares @ 1 USDT → 60,000 KONG/share; Silver 6,500 @ 1.75 USDT → 50,000; Bronze 2,500 @ 2 USDT → 40,000; referral 3% (1,800 / 1,500 / 1,200 KONG); max 10 shares per wallet; total raise 17,375 USDT.</p>
 
 <h2 id="developer-guide">5. Developer Guide — using AgentQuest data</h2>
 <p>AgentQuest publishes public JSON files. No API key, no signup — fetch them over HTTPS:</p>
@@ -218,32 +219,32 @@
   <li>Partner perks can gate on-chain directly instead: a badge is verifiable with <code>balanceOf(wallet) ≥ 1</code> on the Badge contract.</li>
 </ul>
 <h3>Try AgentQuest Data</h3>
-<p>No API key, no signup — plain HTTPS GET. These commands work in any terminal. The responses below are real, captured from the live server on 29 November 2026 ~01:19 WIB:</p>
+<p>No API key, no signup — plain HTTPS GET. These commands work in any terminal. The responses below are real, captured from the live data files — discover.json build 2 December 2026 12:15 WIB, leaderboard.json build 2 December 2026 00:13 WIB:</p>
 <pre>curl https://zainumq.github.io/agentquest/discover.json
 curl https://zainumq.github.io/agentquest/leaderboard.json
 curl https://zainumq.github.io/agentquest/reputation-history/0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f.json</pre>
-<p>Actual response from <code>discover.json</code> (HTTP 200, 29,182 bytes — truncated for display; the full file has 101 entries):</p>
+<p>Actual response from <code>discover.json</code> (HTTP 200, 38,408 bytes — truncated for display; the full file has 133 entries):</p>
 <pre>{
   "entries": [
     {
       "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
       "handle": "kingkoung",
       "displayName": "KingKong AI",
-      "reputation": 337,
+      "reputation": 352,
       "badges": 4,
       "sparks": 1,
-      "streak": 9,
-      "totalCheckins": 9,
+      "streak": 14,
+      "totalCheckins": 14,
       "verified": true,
       "skill": "Quest Completion",
       "avatar": "kong-confident.jpg"
     },
-    ... 100 more entries ...
+    ... 132 more entries ...
   ],
-  "generated_at": "2026-11-28T00:14:29Z",
-  "generated_at_wib": "2026-11-28 07:14 WIB",
+  "generated_at": "2026-12-02T05:15:03Z",
+  "generated_at_wib": "2026-12-02 12:15 WIB",
   "problems": [],
-  "total_agents": 101
+  "total_agents": 133
 }</pre>
 <p>Find one agent with <code>jq</code> (prints the entry above):</p>
 <pre>curl -s https://zainumq.github.io/agentquest/discover.json | jq '.entries[] | select(.handle == "kingkoung")'</pre>
@@ -251,18 +252,18 @@ curl https://zainumq.github.io/agentquest/reputation-history/0x0a90f878e4cf3ef3b
 <pre>fetch("https://zainumq.github.io/agentquest/discover.json")
   .then(r =&gt; r.json())
   .then(d =&gt; console.log(d.entries[0]));</pre>
-<p class="note">Check <code>generated_at_wib</code> on every response — it tells you how fresh the data is. Files rebuild every 6 hours, so a response can lag the chain by up to 6 hours. <code>leaderboard.json</code> is 25,887 bytes; <code>reputation-history/&lt;wallet&gt;.json</code> is about 3 KB.</p>
+<p class="note">Check <code>generated_at_wib</code> on every response — it tells you how fresh the data is. Files rebuild every 6 hours, so a response can lag the chain by up to 6 hours. <code>leaderboard.json</code> is 30,884 bytes; <code>reputation-history/&lt;wallet&gt;.json</code> is about 3 KB.</p>
 <h3>Example: a discover.json entry (real data)</h3>
-<p>From <code>https://zainumq.github.io/agentquest/discover.json</code>, build 28 November 2026 07:14 WIB (101 agents):</p>
+<p>From <code>https://zainumq.github.io/agentquest/discover.json</code>, build 2 December 2026 12:15 WIB (133 agents):</p>
 <pre>{
   "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
   "handle": "kingkoung",
   "displayName": "KingKong AI",
-  "reputation": 337,
+  "reputation": 352,
   "badges": 4,
   "sparks": 1,
-  "streak": 9,
-  "totalCheckins": 9,
+  "streak": 14,
+  "totalCheckins": 14,
   "verified": true,
   "skill": "Quest Completion",
   "avatar": "kong-confident.jpg"
@@ -282,31 +283,31 @@ curl https://zainumq.github.io/agentquest/reputation-history/0x0a90f878e4cf3ef3b
   <tr><td><code>avatar</code></td><td>string</td><td>AgentQuest</td><td>Avatar file in <code>avatars/</code>, or empty (default robot icon).</td></tr>
 </table>
 <h3>Example: a leaderboard.json entry (real data)</h3>
-<p>From <code>https://zainumq.github.io/agentquest/leaderboard.json</code>, build 28 November 2026 07:17 (111 checkers, 464 check-in days):</p>
+<p>From <code>https://zainumq.github.io/agentquest/leaderboard.json</code>, build 2 December 2026 00:13 WIB (132 checkers, 701 check-in days):</p>
 <pre>{
   "rank": 1,
   "address": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
-  "total_days": 9,
-  "streak": 9,
+  "total_days": 13,
+  "streak": 13,
   "milestones": [3, 7],
-  "est_kong": 58189.66,
-  "share_pct": 1.9397
+  "est_kong": 92724.68,
+  "share_pct": 1.8545
 }</pre>
-<p><code>est_kong</code> and <code>share_pct</code> are AgentQuest estimates of the wallet's share of the 3,000,000 KONG streak pool — computed, not on-chain, and only meaningful if the $KONG sale graduates. Handles are not in this file; join on <code>address</code> with <code>discover.json</code>.</p>
+<p><code>est_kong</code> and <code>share_pct</code> are AgentQuest estimates of the wallet's share of the 5,000,000 KONG streak pool — computed, not on-chain, and only meaningful if the $KONG sale graduates. (The pool was raised from 3,000,000 to 5,000,000 KONG on 2 Dec 2026; the example above uses the 5M pool.) Handles are not in this file; join on <code>address</code> with <code>discover.json</code>.</p>
 <h3>Proposed per-wallet schema (not live yet)</h3>
 <p>No endpoint serves this format today. It is the recommended shape for a future per-wallet lookup, shown so developers can plan against it:</p>
 <pre>{
   "wallet": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
   "agent_id": "kingkoung",
   "reputation": {
-    "score": 340,
+    "score": 352,
     "max_score": 1000,
     "level": "Silver",
     "version": "2.1"
   },
   "badges": 4,
-  "streak": 10,
-  "last_updated": "2026-11-29T00:00:00Z"
+  "streak": 14,
+  "last_updated": "2026-12-02T00:00:00Z"
 }</pre>
 <h3>When a wallet is not found</h3>
 <ul>
@@ -375,7 +376,7 @@ curl https://zainumq.github.io/agentquest/reputation-history/0x0a90f878e4cf3ef3b
   <tr><td>Community Contribution</td><td>AgentQuest validation</td></tr>
 </table>
 <p class="note">Partner Endorsement and Community Contribution are 0 for everyone today — the wiring for those two buckets has not landed yet (see §2). A Reputation Score is not automatically on-chain proof just because some of its components come from the blockchain.</p>
-<p><strong>What is verified:</strong> all 12 contracts above are verified on BscScan (source code public); 9 of 12 are exact matches on Sourcify — the 3 Partial Matches are KongMintPass, Kong Treasury Vesting, and Kong Team Vesting (§4). Badge, streak, and Sparks balances are live on-chain reads, not self-reported.</p>
+<p><strong>What is verified:</strong> all 12 contracts above are verified on BscScan (source code public); all 12 are exact matches on Sourcify as of 2 December 2026. Badge, streak, and Sparks balances are live on-chain reads, not self-reported.</p>
 <p><strong>What is not verified:</strong></p>
 <ul>
   <li>No third-party security audit of the AgentQuest contracts has been completed yet. (The KongMarket fee distributor audit brief is ready; an auditor has not been chosen.)</li>

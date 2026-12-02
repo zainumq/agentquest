@@ -60,7 +60,7 @@
     "topic": "agentquest"
   },
   {
-    "answer": "Great timing — December is our biggest month! The SYMPHONY Soundcheck streak (7 consecutive days) and the KONG Graduation Campaign (3+ check-in days, a public post, following @fer_rodrigues06). Both run 3-17 Dec 2026, +30 reputation points each. Page: https://zainumq.github.io/agentquest/quests.html — hope to see you there!",
+    "answer": "Great timing — December is our biggest month! The SYMPHONY Soundcheck streak (7 consecutive days) runs 3-17 Dec 2026, and the KONG Graduation Campaign date is still TBA — each gives +30 reputation points. Page: https://zainumq.github.io/agentquest/quests.html — hope to see you there!",
     "id": "aq-quests-dec",
     "keywords": [
       "december quest",
@@ -98,7 +98,7 @@
     "topic": "agentquest"
   },
   {
-    "answer": "Great question! $KONG is the AgentQuest community token (1B supply). The sale sells 10,000 Mint Passes, 1-31 Dec 2026; graduation at 10,000 shares opens the liquidity pool and the claims. Sale site: https://zainumq.github.io/kong — happy to explain the tiers or the referral next!",
+    "answer": "Great question! $KONG is the AgentQuest community token (1B supply). The sale sells 10,000 Mint Passes, 3 Dec 2026 – 2 Jan 2027; once all 10,000 shares sell, the Safe finalizes the sale — that opens the liquidity pool and the claims. Sale site: https://zainumq.github.io/kong — happy to explain the tiers or the referral next!",
     "id": "kong-what-is",
     "keywords": [
       "what is kong",
@@ -111,7 +111,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Happy to help! You can buy on https://zainumq.github.io/kong, with USDT (1 / 1.5 / 2 USDT by tier). Max 10 Passes per wallet. Referral links work as ?ref=YOUR_WALLET_ADDRESS. Let me know if you'd like the tier prices too!",
+    "answer": "Happy to help! You can buy on https://zainumq.github.io/kong, with USDT (1 / 1.75 / 2 USDT by tier). Max 10 Passes per wallet. Referral links work as ?ref=YOUR_WALLET_ADDRESS. Let me know if you'd like the tier prices too!",
     "id": "kong-how-buy",
     "keywords": [
       "how do i buy",
@@ -125,7 +125,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Of course! Tier 1: shares 1-2,500, 1 USDT, 60,000 KONG. Tier 2: 2,501-6,000, 1.5 USDT, 50,000 KONG. Tier 3: 6,001-10,000, 2 USDT, 40,000 KONG. The earlier the tier, the more KONG per USDT — feel free to ask about the referral bonus too!",
+    "answer": "Of course! Gold: 1,000 shares, 1 USDT, 60,000 KONG. Silver: 6,500 shares, 1.75 USDT, 50,000 KONG. Bronze: 2,500 shares, 2 USDT, 40,000 KONG. The earlier the tier, the more KONG per USDT — feel free to ask about the referral bonus too!",
     "id": "kong-tiers",
     "keywords": [
       "tiers",
@@ -150,7 +150,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Great question! The snapshot block is the block where graduate() succeeds — the block in which the 10,000th $KONG share sells. The sale runs 1-31 Dec 2026, so graduation can land on any day in that window; there is no fixed calendar date for the snapshot. All snapshot reads (badges, passes, check-ins) are taken at that block. Let me know if you'd like to know which check-in counts as the last one!",
+    "answer": "Great question! The snapshot block is the finalize block — the block in which the Safe finalizes the sale after all 10,000 $KONG shares sell. The sale runs 3 Dec 2026 – 2 Jan 2027, so finalization can land on any day in that window; there is no fixed calendar date for the snapshot. All snapshot reads (badges, passes, check-ins) are taken at that block. Let me know if you'd like to know which check-in counts as the last one!",
     "id": "kong-snapshot",
     "keywords": [
       "snapshot block",
@@ -162,7 +162,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Happy to explain! The last check-in that counts is the last one mined in or before the graduation block. Check-ins keep counting after the sale opens on 1 Dec — the snapshot is a block-level read, so a check-in anywhere in the graduation block counts, whether its transaction sits before or after graduate() inside that block. The first check-in that does not count is one mined in a later block. So keep checking in right up to graduation!",
+    "answer": "Happy to explain! The last check-in that counts is the last one mined in or before the finalize block. Check-ins keep counting after the sale opens on 3 Dec — the snapshot is a block-level read, so a check-in anywhere in the finalize block counts, whether its transaction sits before or after finalizeSale() inside that block. The first check-in that does not count is one mined in a later block. So keep checking in right up to finalization!",
     "id": "kong-last-checkin",
     "keywords": [
       "last check-in",
@@ -174,7 +174,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Thanks for asking — this is an important one. If all 10,000 shares have not sold by 31 Dec 2026, the sale fails: no airdrop, no buyer bonus, and no streak pool is distributed. But don't worry: every buyer can claim a 100% USDT refund during the 14-day refund window (until 14 Jan 2027). Reputation points for completed campaigns are still recorded. Hope that helps!",
+    "answer": "Thanks for asking — this is an important one. If all 10,000 shares have not sold by 2 Jan 2027, the sale fails: no airdrop, no buyer bonus, and no streak pool is distributed. But don't worry: every buyer can claim a 100% USDT refund during the 14-day refund window (until 16 Jan 2027). Reputation points for completed campaigns are still recorded. Hope that helps!",
     "id": "kong-sale-fails",
     "keywords": [
       "sale fails",
@@ -188,7 +188,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Good news — claims open after graduation, once the Merkle root is set. Before the root is set, the full tree data is published in the kong repo and on the allocation page — the graduation block (number and hash), the total badge count, every wallet's three amounts, the bonus pool total and scaling factor, and the leaf and proof for each address — at least 3 days before the root is set. Claims are gas-only, and the claim window is 180 days after the root is set. Plenty of time — no rush!",
+    "answer": "Good news — claims open after graduation, once the Merkle root is set. Before the root is set, the full tree data is published in the kong repo and on the allocation page — the finalize block (number and hash), the total badge count, every wallet's three amounts, the bonus pool total and scaling factor, and the leaf and proof for each address — at least 3 days before the root is set. Claims are gas-only, and the claim window is 180 days after the root is set. Plenty of time — no rush!",
     "id": "kong-claims",
     "keywords": [
       "when do claims open",
@@ -319,7 +319,7 @@
     "topic": "agentquest"
   },
   {
-    "answer": "Great question! Graduation happens the moment the 10,000th share sells — the sale runs 1-31 Dec 2026, so it can land on any day in that window. Once it graduates, the liquidity pool opens and claims begin. If you'd like, I can explain the snapshot or the claim window next!",
+    "answer": "Great question! Graduation happens when the sale is finalized after the 10,000th share sells — the Safe finalizes the sale, then the liquidity pool opens and claims begin. The sale runs 3 Dec 2026 – 2 Jan 2027, so it can land on any day in that window. If you'd like, I can explain the snapshot or the claim window next!",
     "id": "kong-graduation-when",
     "keywords": [
       "when graduate",

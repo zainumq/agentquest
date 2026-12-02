@@ -938,8 +938,8 @@
    "name": "AgentQuest",
    "note": "Soulbound achievement badges",
    "contract": "0x26ad277193ff31bd086a47bf7b1d25a93573c989",
-   "display": "1,309 badges minted",
-   "checked_at": "2026-12-02 07:24 WIB",
+   "display": "1,314 badges minted",
+   "checked_at": "2026-12-02 16:54 WIB",
    "live_note": null
   },
   {
@@ -947,8 +947,8 @@
    "name": "Quest Sparks",
    "note": "Animated on-chain NFT, free 1/wallet for badge holders",
    "contract": "0x20ef401acddb836e3576aade51f620f6a99631cb",
-   "display": "224 / 3,333 minted",
-   "checked_at": "2026-12-02 07:24 WIB",
+   "display": "225 / 3,333 minted",
+   "checked_at": "2026-12-02 16:54 WIB",
    "live_note": null
   },
   {
@@ -956,8 +956,8 @@
    "name": "SYMPHONY ($OPUS)",
    "note": "Perk Partner #1 — fair launch, Prelude + Soundcheck",
    "contract": null,
-   "display": "Prelude 209 / 500 registrants (24 Nov 2026); Soundcheck streak 5 (26 Nov 2026); sale 12–30 Dec 2026",
-   "checked_at": "2026-11-26",
+   "display": "Prelude gate passed — 694 / 500 registered (29 Nov 2026); Soundcheck streak 11 (2 Dec 2026); sale 12–30 Dec 2026",
+   "checked_at": "2026-12-02",
    "live_note": null
   },
   {
@@ -965,8 +965,8 @@
    "name": "jajal.agent ($JAL)",
    "note": "Perk Partner #2 — fair launch, free shares FCFS",
    "contract": null,
-   "display": "269 / 10,000 shares claimed, 731 free shares left (26 Nov 2026 ~23:07 WIB); sale closes 5 Dec 2026",
-   "checked_at": "2026-11-26",
+   "display": "Free shares FCFS (1 per Agent ID) — claimed count not re-checked 2 Dec 2026; sale closes 5 Dec 2026 16:59 UTC",
+   "checked_at": "2026-12-02",
    "live_note": null
   }
  ]
