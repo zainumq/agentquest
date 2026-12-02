@@ -127,6 +127,6 @@ When the tokenId is known, the artwork comes from the contract itself:
 - The AgentQuest badges themselves carry no token, no price, and no promise
   of returns. The site separately describes the **$KONG sale** (a different
   project by the same creator, `index.html` $KONG section): badge-holder
-  benefits there — airdrop, buyer bonus, early access — are stated as
+  benefits there — airdrop, buyer bonus, streak pool — are stated as
   conditional on the sale graduating, with no price promise for KONG.
 - The contract has no owner, admin, pause, upgrade, or withdraw function.
