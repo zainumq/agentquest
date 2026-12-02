@@ -41,6 +41,9 @@
   .pill-expired { color: var(--violet); border-color: var(--violet); }
   .pill-muted { color: var(--muted); }
   .pill-live { background: #052e22; color: #4ade80; border: 1px solid #4ade80; }
+  .pill-gold { color: var(--gold); border-color: var(--gold); }
+  .featured-card { border: 1px solid var(--gold); background: linear-gradient(180deg, rgba(245,197,66,.10), rgba(245,197,66,.03)); grid-column: 1 / -1; }
+  .featured-card h3 { color: var(--gold); }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
   @media (min-width: 640px) { .card-grid { grid-template-columns: 1fr 1fr; } }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
@@ -98,6 +101,22 @@
 <div class="banner"><strong>BETA — Not financial advice.</strong> Alpha Radar shares information only. <strong>Score is not a safety guarantee</strong> — a high Quality Score does not mean a contract is safe. <strong>Verified &ne; safe.</strong> Always DYOR — check the contract yourself before any transaction. No mint or wallet action happens on this page.</div>
 <p class="section-note">Data checked: <strong>03 Dec 2026 00:38 WIB</strong> (block 137039373, methodology 1.0-rev2). Counts below are a snapshot from that check — they move as people mint. Live entries expire 24h after their check (earliest: 04 Dec 2026 00:38 WIB). Page generated: 03 Dec 2026 01:04 WIB.</p>
 <p class="section-note">10 live verified &middot; 2 watch &middot; 0 expired &middot; 0 on HOLD &middot; 2 ended &middot; 14 total. Categories: Free Mint: 13 &middot; Testnet: 0 &middot; Airdrop: 0 &middot; Campaign: 1 &middot; AI Agent: 0.</p>
+
+<section aria-label="Featured">
+  <div class="section-head"><h2>Featured</h2><span class="pill pill-gold">Pinned</span></div>
+  <div class="card-grid" style="margin-top:1rem"><article class="card featured-card">
+    <div class="opp-top"><h3>KONG V2 Sale</h3><span><span class="pill pill-gold">Featured</span> <span class="pill pill-warn">Paid sale</span></span></div>
+    <p class="card-note">The $KONG sale by AgentQuest — 10,000 shares. This is a paid sale, shown in a featured slot. It is <strong>not</strong> a Radar opportunity: it carries no Quality Score, no VERIFIED status, and is not counted in the feed totals below.</p>
+    <ul class="facts">
+      <li><strong>Gold</strong> — 1 USDT &rarr; 60,000 KONG</li>
+      <li><strong>Silver</strong> — 1.75 USDT &rarr; 50,000 KONG</li>
+      <li><strong>Bronze</strong> — 2 USDT &rarr; 40,000 KONG</li>
+      <li>100% USDT refund if the sale doesn&rsquo;t finalize</li>
+      <li>Sale closes 1 Jan 2027 17:00 UTC</li>
+    </ul>
+    <p class="card-note"><a href="https://is.gd/kongv2">is.gd/kongv2</a></p>
+  </article></div>
+</section>
 
 <section aria-label="Live opportunities">
   <div class="section-head"><h2>Live opportunities</h2><span class="pill pill-ok">10 verified live</span></div>
@@ -398,7 +417,7 @@
   <div class="section-head"><h2>How Radar works</h2><span class="pill pill-muted">Methodology 1.0-rev2</span></div>
   <p class="section-note">Quality Score 0–100 across six dimensions (source verification 25, proven free lane 25, cost clarity 15, quota &amp; window 15, site/metadata 10, history &amp; governance 10). “Verified” needs total &ge; 70 AND source &ge; 70 AND free lane = 100 AND cost clarity &ge; 60, with no veto and no active HOLD. Risk Status (LOW / MEDIUM / HIGH / CRITICAL) is separate from the score. A HOLD overrides any score. Scores expire 24 hours after their last check.</p>
   <p class="section-note">What this site does NOT measure: this site has no analytics, no cookies and no tracker, so it does not measure visitors or returning visitors directly. The 7-day KPIs are proxies, not direct Radar measurements: (1) GitHub repository traffic — views + uniques of the AgentQuest repo on github.com via the GitHub traffic API (14-day window, fetched daily into the daily report); this is repository traffic, NOT visits to this Radar page, which the API cannot isolate; (2) is.gd redirect clicks — clicks on each opportunity&rsquo;s short link; a click is a link click, NOT a visitor; (3) AgentQuest check-ins — the share of badge holders who checked in on &ge; 2 different days in a 7-day window (leaderboard data); this is a proxy for AgentQuest activity, NOT Radar retention. None of the three counts Radar visitors or Radar retention directly. The growth dashboard uses the same three proxies (repo traffic, short-link clicks, on-chain activity) — likewise proxies, not direct Radar visitor counts.</p>
-  <p class="section-note">Radar is AgentQuest’s flagship acquisition product: free and low-cost Web3 opportunities, verified on-chain, with risks shown. It supports the $KONG sale’s growth without advertising the token — $KONG is not listed as a Radar opportunity (it is a paid sale, not a free opportunity).</p>
+  <p class="section-note">Radar is AgentQuest’s flagship acquisition product: free and low-cost Web3 opportunities, verified on-chain, with risks shown. It supports the $KONG sale’s growth through one clearly labelled Featured slot above the feed — $KONG is not listed as a Radar opportunity (it is a paid sale, not a free opportunity).</p>
 </section>
 
 <div class="banner-note">Static page — no backend, no wallet connection, no mint button. Data snapshot: 03 Dec 2026 00:38 WIB (see each card for its check time and expiry). Quality Scores use methodology 1.0-rev2 with Risk Status shown separately. Feed data: <a href="./radar.json">radar.json</a>. This page carries one small inline script (no external assets, no tracker) that flips a VERIFIED pill to EXPIRED on load once that entry&rsquo;s expiry has passed — a stale saved copy cannot keep showing VERIFIED.</div>
