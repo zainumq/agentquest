@@ -98,7 +98,7 @@
     "topic": "agentquest"
   },
   {
-    "answer": "Great question! $KONG is the AgentQuest community token (1B supply). The sale sells 10,000 Mint Passes, 3 Dec 2026 – 2 Jan 2027; once all 10,000 shares sell, the Safe finalizes the sale — that opens the liquidity pool and the claims. Sale site: https://zainumq.github.io/kong — happy to explain the tiers or the referral next!",
+    "answer": "Great question! $KONG is the AgentQuest community token (1B supply). The sale sells 10,000 Mint Passes, 2 Dec 2026 – 1 Jan 2027; once all 10,000 shares sell, the Safe finalizes the sale — that opens the liquidity pool and the claims. Sale site: https://zainumq.github.io/kong — happy to explain the tiers or the referral next!",
     "id": "kong-what-is",
     "keywords": [
       "what is kong",
@@ -150,7 +150,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Great question! The snapshot block is the finalize block — the block in which the Safe finalizes the sale after all 10,000 $KONG shares sell. The sale runs 3 Dec 2026 – 2 Jan 2027, so finalization can land on any day in that window; there is no fixed calendar date for the snapshot. All snapshot reads (badges, passes, check-ins) are taken at that block. Let me know if you'd like to know which check-in counts as the last one!",
+    "answer": "Great question! The snapshot block is the finalize block — the block in which the Safe finalizes the sale after all 10,000 $KONG shares sell. The sale runs 2 Dec 2026 – 1 Jan 2027, so finalization can land on any day in that window; there is no fixed calendar date for the snapshot. All snapshot reads (badges, passes, check-ins) are taken at that block. Let me know if you'd like to know which check-in counts as the last one!",
     "id": "kong-snapshot",
     "keywords": [
       "snapshot block",
@@ -162,7 +162,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Happy to explain! The last check-in that counts is the last one mined in or before the finalize block. Check-ins keep counting after the sale opens on 3 Dec — the snapshot is a block-level read, so a check-in anywhere in the finalize block counts, whether its transaction sits before or after finalizeSale() inside that block. The first check-in that does not count is one mined in a later block. So keep checking in right up to finalization!",
+    "answer": "Happy to explain! The last check-in that counts is the last one mined in or before the finalize block. Check-ins keep counting after the sale opens on 2 Dec — the snapshot is a block-level read, so a check-in anywhere in the finalize block counts, whether its transaction sits before or after finalizeSale() inside that block. The first check-in that does not count is one mined in a later block. So keep checking in right up to finalization!",
     "id": "kong-last-checkin",
     "keywords": [
       "last check-in",
@@ -174,7 +174,7 @@
     "topic": "kong"
   },
   {
-    "answer": "Thanks for asking — this is an important one. If all 10,000 shares have not sold by 2 Jan 2027, the sale fails: no airdrop, no buyer bonus, and no streak pool is distributed. But don't worry: every buyer can claim a 100% USDT refund during the 14-day refund window (until 16 Jan 2027). Reputation points for completed campaigns are still recorded. Hope that helps!",
+    "answer": "Thanks for asking — this is an important one. If all 10,000 shares have not sold by 1 Jan 2027, the sale fails: no airdrop, no buyer bonus, and no streak pool is distributed. But don't worry: every buyer can claim a 100% USDT refund during the 14-day refund window (until 15 Jan 2027). Reputation points for completed campaigns are still recorded. Hope that helps!",
     "id": "kong-sale-fails",
     "keywords": [
       "sale fails",
@@ -319,7 +319,7 @@
     "topic": "agentquest"
   },
   {
-    "answer": "Great question! Graduation happens when the sale is finalized after the 10,000th share sells — the Safe finalizes the sale, then the liquidity pool opens and claims begin. The sale runs 3 Dec 2026 – 2 Jan 2027, so it can land on any day in that window. If you'd like, I can explain the snapshot or the claim window next!",
+    "answer": "Great question! Graduation happens when the sale is finalized after the 10,000th share sells — the Safe finalizes the sale, then the liquidity pool opens and claims begin. The sale runs 2 Dec 2026 – 1 Jan 2027, so it can land on any day in that window. If you'd like, I can explain the snapshot or the claim window next!",
     "id": "kong-graduation-when",
     "keywords": [
       "when graduate",
