@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T00:13:55+07:00",
-  "generated_at_wib": "02 Dec 2026 00:13",
+  "generated_at": "2026-12-02T06:13:58+07:00",
+  "generated_at_wib": "02 Dec 2026 06:13",
   "contract": "0xac9a16f991712aebe04b24e1a98e6b7c0d451afb",
   "pool_kong": 5000000,
-  "total_checkers": 132,
-  "total_days": 701,
+  "total_checkers": 133,
+  "total_days": 702,
   "entries": [
     {
       "rank": 1,
@@ -15,8 +15,8 @@
         3,
         7
       ],
-      "est_kong": 92724.68,
-      "share_pct": 1.8545
+      "est_kong": 92592.59,
+      "share_pct": 1.8519
     },
     {
       "rank": 2,
@@ -27,8 +27,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 3,
@@ -39,8 +39,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 4,
@@ -51,8 +51,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 5,
@@ -63,8 +63,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 6,
@@ -75,8 +75,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 7,
@@ -87,8 +87,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 8,
@@ -99,8 +99,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 9,
@@ -111,8 +111,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 10,
@@ -123,8 +123,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 11,
@@ -135,8 +135,8 @@
         3,
         7
       ],
-      "est_kong": 85592.01,
-      "share_pct": 1.7118
+      "est_kong": 85470.09,
+      "share_pct": 1.7094
     },
     {
       "rank": 12,
@@ -147,8 +147,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 13,
@@ -159,8 +159,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 14,
@@ -171,8 +171,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 15,
@@ -183,8 +183,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 16,
@@ -195,8 +195,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 17,
@@ -207,8 +207,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 18,
@@ -219,8 +219,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 19,
@@ -231,8 +231,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 20,
@@ -243,8 +243,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 21,
@@ -255,8 +255,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 22,
@@ -267,8 +267,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 23,
@@ -279,8 +279,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 24,
@@ -291,8 +291,8 @@
         3,
         7
       ],
-      "est_kong": 78459.34,
-      "share_pct": 1.5692
+      "est_kong": 78347.58,
+      "share_pct": 1.567
     },
     {
       "rank": 25,
@@ -303,8 +303,8 @@
         3,
         7
       ],
-      "est_kong": 71326.68,
-      "share_pct": 1.4265
+      "est_kong": 71225.07,
+      "share_pct": 1.4245
     },
     {
       "rank": 26,
@@ -315,8 +315,8 @@
         3,
         7
       ],
-      "est_kong": 71326.68,
-      "share_pct": 1.4265
+      "est_kong": 71225.07,
+      "share_pct": 1.4245
     },
     {
       "rank": 27,
@@ -327,8 +327,8 @@
         3,
         7
       ],
-      "est_kong": 71326.68,
-      "share_pct": 1.4265
+      "est_kong": 71225.07,
+      "share_pct": 1.4245
     },
     {
       "rank": 28,
@@ -338,8 +338,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 71326.68,
-      "share_pct": 1.4265
+      "est_kong": 71225.07,
+      "share_pct": 1.4245
     },
     {
       "rank": 29,
@@ -350,8 +350,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 30,
@@ -362,8 +362,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 31,
@@ -374,8 +374,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 32,
@@ -386,8 +386,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 33,
@@ -398,8 +398,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 34,
@@ -410,8 +410,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 35,
@@ -422,8 +422,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 36,
@@ -434,8 +434,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 37,
@@ -445,8 +445,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 38,
@@ -457,8 +457,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 39,
@@ -469,8 +469,8 @@
         3,
         7
       ],
-      "est_kong": 64194.01,
-      "share_pct": 1.2839
+      "est_kong": 64102.56,
+      "share_pct": 1.2821
     },
     {
       "rank": 40,
@@ -481,8 +481,8 @@
         3,
         7
       ],
-      "est_kong": 57061.34,
-      "share_pct": 1.1412
+      "est_kong": 56980.06,
+      "share_pct": 1.1396
     },
     {
       "rank": 41,
@@ -493,8 +493,8 @@
         3,
         7
       ],
-      "est_kong": 57061.34,
-      "share_pct": 1.1412
+      "est_kong": 56980.06,
+      "share_pct": 1.1396
     },
     {
       "rank": 42,
@@ -505,8 +505,8 @@
         3,
         7
       ],
-      "est_kong": 57061.34,
-      "share_pct": 1.1412
+      "est_kong": 56980.06,
+      "share_pct": 1.1396
     },
     {
       "rank": 43,
@@ -516,8 +516,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 57061.34,
-      "share_pct": 1.1412
+      "est_kong": 56980.06,
+      "share_pct": 1.1396
     },
     {
       "rank": 44,
@@ -527,8 +527,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 57061.34,
-      "share_pct": 1.1412
+      "est_kong": 56980.06,
+      "share_pct": 1.1396
     },
     {
       "rank": 45,
@@ -539,8 +539,8 @@
         3,
         7
       ],
-      "est_kong": 49928.67,
-      "share_pct": 0.9986
+      "est_kong": 49857.55,
+      "share_pct": 0.9972
     },
     {
       "rank": 46,
@@ -551,8 +551,8 @@
         3,
         7
       ],
-      "est_kong": 49928.67,
-      "share_pct": 0.9986
+      "est_kong": 49857.55,
+      "share_pct": 0.9972
     },
     {
       "rank": 47,
@@ -562,8 +562,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 49928.67,
-      "share_pct": 0.9986
+      "est_kong": 49857.55,
+      "share_pct": 0.9972
     },
     {
       "rank": 48,
@@ -573,8 +573,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 49,
@@ -584,8 +584,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 50,
@@ -595,8 +595,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 51,
@@ -606,8 +606,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 52,
@@ -617,8 +617,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 53,
@@ -628,8 +628,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 54,
@@ -639,8 +639,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 42796.01,
-      "share_pct": 0.8559
+      "est_kong": 42735.04,
+      "share_pct": 0.8547
     },
     {
       "rank": 55,
@@ -650,8 +650,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 35663.34,
-      "share_pct": 0.7133
+      "est_kong": 35612.54,
+      "share_pct": 0.7123
     },
     {
       "rank": 56,
@@ -661,8 +661,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 35663.34,
-      "share_pct": 0.7133
+      "est_kong": 35612.54,
+      "share_pct": 0.7123
     },
     {
       "rank": 57,
@@ -672,8 +672,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 35663.34,
-      "share_pct": 0.7133
+      "est_kong": 35612.54,
+      "share_pct": 0.7123
     },
     {
       "rank": 58,
@@ -683,8 +683,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 35663.34,
-      "share_pct": 0.7133
+      "est_kong": 35612.54,
+      "share_pct": 0.7123
     },
     {
       "rank": 59,
@@ -694,8 +694,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 60,
@@ -705,8 +705,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 61,
@@ -716,8 +716,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 62,
@@ -727,8 +727,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 63,
@@ -738,8 +738,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 64,
@@ -749,8 +749,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 65,
@@ -760,8 +760,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 66,
@@ -771,8 +771,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 67,
@@ -782,8 +782,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 68,
@@ -793,8 +793,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 69,
@@ -804,8 +804,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 70,
@@ -815,8 +815,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 71,
@@ -826,8 +826,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 72,
@@ -837,8 +837,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 73,
@@ -848,8 +848,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 28530.67,
-      "share_pct": 0.5706
+      "est_kong": 28490.03,
+      "share_pct": 0.5698
     },
     {
       "rank": 74,
@@ -859,8 +859,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 75,
@@ -870,8 +870,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 76,
@@ -881,8 +881,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 77,
@@ -892,8 +892,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 78,
@@ -903,8 +903,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 79,
@@ -914,8 +914,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 80,
@@ -925,8 +925,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 81,
@@ -936,8 +936,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 82,
@@ -947,8 +947,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 83,
@@ -958,8 +958,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 84,
@@ -969,8 +969,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 85,
@@ -980,8 +980,8 @@
       "milestones": [
         3
       ],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 86,
@@ -989,8 +989,8 @@
       "total_days": 3,
       "streak": 1,
       "milestones": [],
-      "est_kong": 21398.0,
-      "share_pct": 0.428
+      "est_kong": 21367.52,
+      "share_pct": 0.4274
     },
     {
       "rank": 87,
@@ -998,8 +998,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 88,
@@ -1007,8 +1007,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 89,
@@ -1016,8 +1016,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 90,
@@ -1025,8 +1025,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 91,
@@ -1034,8 +1034,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 92,
@@ -1043,8 +1043,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 93,
@@ -1052,8 +1052,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 94,
@@ -1061,8 +1061,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 95,
@@ -1070,8 +1070,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 96,
@@ -1079,8 +1079,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 97,
@@ -1088,8 +1088,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 98,
@@ -1097,8 +1097,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 99,
@@ -1106,8 +1106,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 100,
@@ -1115,8 +1115,8 @@
       "total_days": 2,
       "streak": 2,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 101,
@@ -1124,8 +1124,8 @@
       "total_days": 2,
       "streak": 1,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 102,
@@ -1133,8 +1133,8 @@
       "total_days": 2,
       "streak": 1,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 103,
@@ -1142,8 +1142,8 @@
       "total_days": 2,
       "streak": 1,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 104,
@@ -1151,8 +1151,8 @@
       "total_days": 2,
       "streak": 1,
       "milestones": [],
-      "est_kong": 14265.34,
-      "share_pct": 0.2853
+      "est_kong": 14245.01,
+      "share_pct": 0.2849
     },
     {
       "rank": 105,
@@ -1160,8 +1160,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 106,
@@ -1169,8 +1169,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 107,
@@ -1178,8 +1178,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 108,
@@ -1187,8 +1187,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 109,
@@ -1196,8 +1196,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 110,
@@ -1205,8 +1205,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 111,
@@ -1214,8 +1214,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 112,
@@ -1223,8 +1223,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 113,
@@ -1232,8 +1232,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 114,
@@ -1241,8 +1241,8 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 115,
@@ -1250,169 +1250,178 @@
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
       "rank": 116,
+      "address": "0x6b03a401dcb7328f721f7015ce95484a2573d931",
+      "total_days": 1,
+      "streak": 1,
+      "milestones": [],
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
+    },
+    {
+      "rank": 117,
       "address": "0x6b2e2f68d691fa7599f3ece6f12fe9b44c36742a",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 117,
+      "rank": 118,
       "address": "0x876b037936f65befe65ef96b73d9d356085b82ef",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 118,
+      "rank": 119,
       "address": "0x8a8d750491958d8e8326f82ecfab147d532f4ad6",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 119,
+      "rank": 120,
       "address": "0x941839c866865068b1ebe2b6996aafadb163a6f8",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 120,
+      "rank": 121,
       "address": "0x94e2dd6fb7efb88892bab68d61f0ef7811bc3a31",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 121,
+      "rank": 122,
       "address": "0x96ecda6b56703812d0870088d1043b1fa1843763",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 122,
+      "rank": 123,
       "address": "0x98c6ee8ddf9951a349c21ec87885096fa3565aea",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 123,
+      "rank": 124,
       "address": "0xab7d36aed6e987158e7cbc50ca5b5b9cf1e79b41",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 124,
+      "rank": 125,
       "address": "0xad205ac5da542c6390357d25ec213562c62f26f7",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 125,
+      "rank": 126,
       "address": "0xc44c2126275e3f2098b8fc44dc55d29800364d92",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 126,
+      "rank": 127,
       "address": "0xc725c4a52032780ed7b751f37db2b72f0f30abc2",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 127,
+      "rank": 128,
       "address": "0xcc64fd7badf9e9f83ee301bdfb802f32705cd760",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 128,
+      "rank": 129,
       "address": "0xcd3408fd02c52442fea834b268978f0141c81782",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 129,
+      "rank": 130,
       "address": "0xcdf123d3f958b760ac4f0310560df2343c3346e6",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 130,
+      "rank": 131,
       "address": "0xd2be0ad70b754bc765406744aeac994bcc4ce5df",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 131,
+      "rank": 132,
       "address": "0xe43f552e2cf83645c37a40f784c4f5028cceb6dc",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     },
     {
-      "rank": 132,
+      "rank": 133,
       "address": "0xf1c380acb783e8aca38711961446ed1b3f2fbf72",
       "total_days": 1,
       "streak": 1,
       "milestones": [],
-      "est_kong": 7132.67,
-      "share_pct": 0.1427
+      "est_kong": 7122.51,
+      "share_pct": 0.1425
     }
   ],
   "discovery": {
     "method": "holder-superset scan (AgentQuest holders) + live totalCheckins reads",
-    "holders_scanned": 656,
+    "holders_scanned": 657,
     "holder_refresh": {
-      "state_next_token_id": 1309,
-      "live_next_token_id": 1309,
+      "state_next_token_id": 1310,
+      "live_next_token_id": 1310,
       "refreshed_token_ids": 0,
       "failed_ownerof": []
     },
