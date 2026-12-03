@@ -2,18 +2,18 @@
   "feed": "Alpha Radar",
   "by": "AgentQuest",
   "methodology_version": "1.0-rev2",
-  "generated_at_wib": "03 Dec 2026 17:00 WIB",
+  "generated_at_wib": "03 Dec 2026 17:36 WIB",
   "verify_file": "verify-feed-20261203.json",
   "data_checked_at_wib": "03 Dec 2026 16:55 WIB",
   "data_checked_block": 137169556,
   "live_expires_at_wib": "04 Dec 2026 16:55 WIB",
   "counts": {
-    "live_verified": 11,
+    "live_verified": 12,
     "watch": 1,
     "expired": 0,
     "hold": 0,
     "ended": 2,
-    "total": 14
+    "total": 15
   },
   "categories": [
     "Free Mint",
@@ -1202,6 +1202,195 @@
       },
       "short_link": "https://is.gd/oUcsaW",
       "short_link_target": "https://orvyn-pass.vercel.app"
+    },
+    {
+      "alpha_id": "#032",
+      "name": "SYMPHONY",
+      "slug": "symphony",
+      "tagline": "Free registration + daily check-in for Agent ID holders — the SYMPHONY Soundcheck season.",
+      "category": "Campaign",
+      "status": "VERIFIED",
+      "score": {
+        "total": 87,
+        "raw_total": 86.5,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sourcify exact_match (creation + runtime)."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 80,
+            "weight": 15,
+            "contribution": 12.0,
+            "reason": "priceFor holder segar = 0; paid lane ada tapi harganya eksplisit dan terpisah."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 70,
+            "weight": 15,
+            "contribution": 10.5,
+            "reason": "Sisa kuota tidak bisa dibaca; mint masih buka."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 100,
+            "weight": 10,
+            "contribution": 10.0,
+            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 40,
+            "weight": 10,
+            "contribution": 4.0,
+            "reason": "Tata kelola: Owner ada, fungsi admin terbatas non-dana (pause / close mint). Traksi: Tidak ada data traksi (hanya satu titik waktu)."
+          }
+        },
+        "label": "Terverifikasi",
+        "label_reasons": [
+          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
+        ],
+        "risk_status": "MEDIUM",
+        "risk_indicators": [
+          "paid_lane_present",
+          "owner_can_pause_or_close"
+        ],
+        "vetoes": [],
+        "confidence": "MEDIUM",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Free: gas only · Paid: 0.1 USDT",
+        "free_lane": {
+          "function": "register() + checkIn()",
+          "cost": "Gas only"
+        },
+        "free_function": "register() + checkIn()",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": true,
+          "price_usdt": 0.1,
+          "note": "repairStreak() 0,1 USDT — jangan disentuh. Sale 12 Des BERBAYAR, kontrak belum di-deploy — bukan sinyal Radar, jangan dipromosikan"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "Registrasi 1x per wallet",
+          "Check-in 1x per hari"
+        ]
+      },
+      "quota": {
+        "minted": null,
+        "cap": null,
+        "remaining_pct": null
+      },
+      "max_per_wallet": 1,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Register di Prelude sebelum 10 Des 2026 13:57 WIB",
+        "Check in harian di Soundcheck (season berakhir 26 Des 2026 23:54 WIB)",
+        "Selesai"
+      ],
+      "window": {
+        "end_wib": "10 Des 2026 13:57 WIB",
+        "end_unix": 1796885824,
+        "source": "on-chain registrationEnd (PreludeRegistry)"
+      },
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "Official site (verified)",
+          "url": "https://symphony-opus.pages.dev"
+        },
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0xf29BB5C9266e4bD829be23cC9878e241fb85DD71"
+        }
+      ],
+      "official_website": "https://symphony-opus.pages.dev",
+      "official_source_verified": true,
+      "contract": {
+        "address": "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+        "bscscan_url": "https://bscscan.com/address/0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+        "sourcify_status": "exact_match",
+        "name": "Soundcheck",
+        "symbol": "SOUNDCHECK"
+      },
+      "last_verified_at": "03 Dec 2026 17:35 WIB",
+      "expires_at_wib": "04 Dec 2026 17:35 WIB",
+      "expires_at_iso": "2026-12-04T17:35:00+07:00",
+      "last_verified_block": 137169556,
+      "status_note": null,
+      "risks": [
+        {
+          "text": "Registrasi Prelude tutup 10 Des 13:57 WIB on-chain — komentar Harno bilang 12 Des; jangan andalkan tanggal 12 Des.",
+          "severity": "caution",
+          "source": "verify live 3 Des (registrationEnd)"
+        },
+        {
+          "text": "Paid lane: repairStreak() 0,1 USDT — do not use; only register() + checkIn() are free.",
+          "severity": "caution",
+          "source": "source Soundcheck + verify 3 Des"
+        },
+        {
+          "text": "Sale 12 Des BERBAYAR, kontrak belum di-deploy — bukan sinyal Radar, tidak dipromosikan.",
+          "severity": "info",
+          "source": "config.js situs resmi + komentar Harno"
+        },
+        {
+          "text": "Entri dua kontrak (PreludeRegistry + Soundcheck); kontrak utama entri = Soundcheck, Prelude sebagai jalur kedua.",
+          "severity": "info",
+          "source": "verify 3 Des"
+        }
+      ],
+      "utility_notes": "SYMPHONY = Perk Partner #1 AgentQuest (+5.000 OPUS/Pass). Soundcheck adalah Platform Quest AgentQuest (halaman kampanye live). OPUS claim 68.100/Pass (flattened) — info saja, bukan janji.",
+      "our_mint": {
+        "token_id": 13,
+        "traits": "Prelude Pass, Soundcheck streak 12",
+        "prelude_pass_token_id": 13,
+        "soundcheck_streak": 12,
+        "note": "Uncle pegang Prelude Pass #13 dan streak Soundcheck 12 (check-in 3 Des) — bukti jalur gratis dipakai sendiri, gas-only."
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "3 Des 2026 ~17:35 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed dari verifikasi SYMPHONY 3 Des (Sourcify exact_match 22 Nov + sim live 2/2 RPC + counter live).",
+          "source_file": "alpha-radar/mvp/evidence/verify-symphony-20261203.md; staging-symphony/symphony-feed-entry-draft-20261203.json"
+        },
+        {
+          "at_wib": "03 Dec 2026 16:55 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261203.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/Ltnvbo",
+      "short_link_target": "https://symphony-opus.pages.dev"
     },
     {
       "alpha_id": "#027",
