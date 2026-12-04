@@ -35,13 +35,13 @@
   // Partner Perk TIDAK dicantumkan; jatah 0,1%-nya jatuh ke +100 XP.
   // TIDAK ADA hadiah Reputasi di tabel ini.
   var PRIZES = [
-    { name: "+10 XP",            detail: "XP langsung masuk profil.", min: 0,    max: 4999, xp: 10,  seg: [0, 180],     color: "#f5c542" },
-    { name: "+25 XP",            detail: "XP langsung masuk profil.", min: 5000, max: 7499, xp: 25,  seg: [180, 270],   color: "#d4a017" },
-    { name: "Tiket Mystery Box", detail: "Kredit preview — belum bisa dipakai membuka Box sampai Mystery Box aktif.", min: 7500, max: 8999, xp: 0, seg: [270, 324], color: "#2dd4bf" },
-    { name: "+50 XP",            detail: "XP langsung masuk profil.", min: 9000, max: 9749, xp: 50,  seg: [324, 351],   color: "#e8b923" },
-    { name: "Special Badge \u201CLucky Spinner\u201D", detail: "Tampil di profil (display-only di MVP).", min: 9750, max: 9939, xp: 0, seg: [351, 357.84], color: "#a78bfa", badge: true },
-    { name: "Sparks Express",    detail: "SIMULASI — di MVP sungguhan server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only — butuh BNB untuk gas.", min: 9940, max: 9989, xp: 0, seg: [357.84, 359.64], color: "#38bdf8", sparks: true },
-    { name: "+100 XP",           detail: "Jatah Partner Perk (belum ada partner terkonfirmasi).", min: 9990, max: 9999, xp: 100, seg: [359.64, 360], color: "#f97316" }
+    { name: "+10 XP",            detail: "XP goes straight to your profile.", min: 0,    max: 4999, xp: 10,  seg: [0, 180],     color: "#f5c542" },
+    { name: "+25 XP",            detail: "XP goes straight to your profile.", min: 5000, max: 7499, xp: 25,  seg: [180, 270],   color: "#d4a017" },
+    { name: "Mystery Box Ticket", detail: "Preview credit — cannot be used to open a Box until Mystery Box is active.", min: 7500, max: 8999, xp: 0, seg: [270, 324], color: "#2dd4bf" },
+    { name: "+50 XP",            detail: "XP goes straight to your profile.", min: 9000, max: 9749, xp: 50,  seg: [324, 351],   color: "#e8b923" },
+    { name: "Special Badge \u201CLucky Spinner\u201D", detail: "Shown on your profile (display-only in the MVP).", min: 9750, max: 9939, xp: 0, seg: [351, 357.84], color: "#a78bfa", badge: true },
+    { name: "Sparks Express",    detail: "SIMULATION — in the real MVP the server grinds a PoW nonce for your address (max 1 winner/day), then you mint Sparks gas-only — needs BNB for gas.", min: 9940, max: 9989, xp: 0, seg: [357.84, 359.64], color: "#38bdf8", sparks: true },
+    { name: "+100 XP",           detail: "Partner Perk allotment (no confirmed partner yet).", min: 9990, max: 9999, xp: 100, seg: [359.64, 360], color: "#f97316" }
   ];
 
   // Level Evolution — proposal §4. XP game HANYA menaikkan level
@@ -61,24 +61,24 @@
 
   function prizeForRoll(roll) {
     if (typeof roll !== "number" || roll < 0 || roll > 9999 || roll % 1 !== 0) {
-      throw new Error("roll harus bilangan bulat 0..9999, dapat: " + roll);
+      throw new Error("roll must be an integer 0..9999, got: " + roll);
     }
     for (var i = 0; i < PRIZES.length; i++) {
       if (roll >= PRIZES[i].min && roll <= PRIZES[i].max) return PRIZES[i];
     }
-    throw new Error("tidak ada hadiah untuk roll " + roll + " (tabel berlubang)");
+    throw new Error("no prize for roll " + roll + " (gap in the table)");
   }
 
   function rollFromHash(hashHex) {
     if (typeof hashHex !== "string" || !/^[0-9a-fA-F]{8,}$/.test(hashHex)) {
-      throw new Error("hashHex harus string hex minimal 8 karakter");
+      throw new Error("hashHex must be a hex string of at least 8 characters");
     }
     return parseInt(hashHex.slice(0, 8), 16) % 10000;
   }
 
   function levelFor(xp) {
     if (typeof xp !== "number" || xp < 0) {
-      throw new Error("xp harus bilangan >= 0, dapat: " + xp);
+      throw new Error("xp must be a number >= 0, got: " + xp);
     }
     var cur = LEVELS[0], next = null;
     for (var i = 0; i < LEVELS.length; i++) {
@@ -97,7 +97,7 @@
   function canSpin(lastSpinISO, nowMs) {
     if (!lastSpinISO) return { allowed: true, nextSpinMs: null };
     var last = new Date(lastSpinISO).getTime();
-    if (isNaN(last)) throw new Error("lastSpinISO tidak valid: " + lastSpinISO);
+    if (isNaN(last)) throw new Error("lastSpinISO is not valid: " + lastSpinISO);
     var next = last + COOLDOWN_MS;
     if (nowMs >= next) return { allowed: true, nextSpinMs: null };
     return { allowed: false, nextSpinMs: next };
@@ -110,10 +110,10 @@
    */
   function checkGate(identity) {
     if (!identity || typeof identity.agentId !== "string" || identity.agentId.trim() === "") {
-      return { allowed: false, reason: "TIDAK ADA AGENT ID — hubungkan Binance Agent ID dulu." };
+      return { allowed: false, reason: "NO AGENT ID — connect your Binance Agent ID first." };
     }
     if (typeof identity.badgeCount !== "number" || identity.badgeCount < 1) {
-      return { allowed: false, reason: "TIDAK ADA BADGE — butuh minimal 1 badge AgentQuest (mint gratis)." };
+      return { allowed: false, reason: "NO BADGE — at least 1 AgentQuest badge is required (free mint)." };
     }
     return { allowed: true, reason: null };
   }
