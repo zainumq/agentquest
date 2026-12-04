@@ -2,18 +2,18 @@
   "feed": "Alpha Radar",
   "by": "AgentQuest",
   "methodology_version": "1.0-rev2",
-  "generated_at_wib": "05 Dec 2026 03:55 WIB",
-  "verify_file": "verify-feed-20261205.json",
+  "generated_at_wib": "05 Dec 2026 05:22 WIB",
+  "verify_file": "verify-feed-20261205b.json",
   "data_checked_at_wib": "05 Dec 2026 03:48 WIB",
   "data_checked_block": 137445687,
   "live_expires_at_wib": "06 Dec 2026 03:48 WIB",
   "counts": {
-    "live_verified": 11,
+    "live_verified": 12,
     "watch": 2,
     "expired": 0,
     "hold": 0,
     "ended": 2,
-    "total": 15
+    "total": 16
   },
   "categories": [
     "Free Mint",
@@ -187,7 +187,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -195,6 +195,200 @@
       },
       "short_link": "https://is.gd/nxKXTd",
       "short_link_target": "https://nonceagent.xyz"
+    },
+    {
+      "alpha_id": "#033",
+      "name": "Forecast League",
+      "slug": "forecast-league",
+      "tagline": "Free prediction-league passes, daily stamps + up/down rounds for Agent ID holders — gas only, no token, no prize.",
+      "category": "Campaign",
+      "status": "VERIFIED",
+      "score": {
+        "total": 100,
+        "raw_total": 99.5,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sourcify exact_match (creation + runtime)."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "Fungsi gratis nonpayable dan tidak ada paid lane sama sekali."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "66.0% kuota tersisa (>= 50%)."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 100,
+            "weight": 10,
+            "contribution": 10.0,
+            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 95,
+            "weight": 10,
+            "contribution": 9.5,
+            "reason": "Tata kelola: Tanpa owner / admin / pause (dibaca dari source). Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+          }
+        },
+        "label": "Terverifikasi",
+        "label_reasons": [
+          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
+        ],
+        "risk_status": "LOW",
+        "risk_indicators": [],
+        "vetoes": [],
+        "confidence": "HIGH",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Gas only (free lane)",
+        "free_lane": {
+          "function": "mint()",
+          "cost": "Gas only"
+        },
+        "free_function": "mint()",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": false,
+          "note": "Semua fungsi nonpayable — TIDAK ADA paid lane sama sekali"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "1 pass per wallet per jenis",
+          "Stamp 1x per hari UTC",
+          "Ronde 1 tiket per 6 jam"
+        ]
+      },
+      "quota": {
+        "minted": 679,
+        "cap": 2000,
+        "remaining_pct": 66.05
+      },
+      "max_per_wallet": 1,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Mint a Finals Pass (mint() — 1 per wallet, closes 8 Dec 2026 15:00 WIB)",
+        "Stamp daily (mint() on the Daily Stamp, 1 per UTC day)",
+        "Play rounds: mint() on the BTC/ETH/BNB round contracts every 6 hours",
+        "Selesai"
+      ],
+      "window": {
+        "start_wib": "26 Nov 2026 19:00 WIB",
+        "end_wib": "8 Des 2026 15:00 WIB",
+        "end_unix": 1796716800,
+        "source": "on-chain CLOSES_AT (Finals Pass)"
+      },
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "Official site (verified)",
+          "url": "https://mycyi1994-hash.github.io/forecast-league/"
+        },
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5"
+        }
+      ],
+      "official_website": "https://mycyi1994-hash.github.io/forecast-league/",
+      "official_source_verified": true,
+      "contract": {
+        "address": "0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5",
+        "bscscan_url": "https://bscscan.com/address/0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5",
+        "sourcify_status": "exact_match",
+        "name": "Forecast League Finals Pass",
+        "symbol": "FLPASS"
+      },
+      "last_verified_at": "05 Dec 2026 05:16 WIB",
+      "expires_at_wib": "06 Dec 2026 05:16 WIB",
+      "expires_at_iso": "2026-12-06T05:16:00+07:00",
+      "last_verified_block": 137445687,
+      "status_note": null,
+      "risks": [
+        {
+          "text": "Kontrak baru, tanpa audit pihak ketiga (diakui builder sendiri).",
+          "severity": "caution",
+          "source": "pengajuan builder + evidence 4 Des"
+        },
+        {
+          "text": "Tanpa token, tanpa hadiah, tanpa reward apa pun — pass/tiket = partisipasi + catatan on-chain saja. BUKAN airdrop.",
+          "severity": "caution",
+          "source": "pengajuan builder + evidence 4 Des"
+        },
+        {
+          "text": "Tanpa doxxing tim.",
+          "severity": "info",
+          "source": "pengajuan builder"
+        },
+        {
+          "text": "Pass tutup 8 Des 2026 15:00 WIB on-chain (CLOSES_AT) — setelah itu mint pass tidak bisa.",
+          "severity": "caution",
+          "source": "baca segar 5 Des 05:16 WIB (CLOSES_AT 1796716800)"
+        },
+        {
+          "text": "Entri tujuh kontrak; kontrak utama = Finals Pass. Kontrak tambahan di mints.json (Player card, House, kontrak claim 1h/6h/1d) TIDAK diverifikasi — bukan bagian entri ini.",
+          "severity": "info",
+          "source": "evidence 4 Des"
+        },
+        {
+          "text": "Tugas gated (mint/ronde harian): TIDAK dieksekusi otomatis tanpa 'yes' eksplisit founder.",
+          "severity": "info",
+          "source": "aturan 20 Nov"
+        }
+      ],
+      "utility_notes": "Liga prediksi gratis untuk holder Agent ID: 3 pass bernomor (2.000 tiap jenis), stamp harian, ronde naik/turun BTC/ETH/BNB tiap 6 jam (Chainlink settlement). Tanpa token, tanpa prize/reward — nilai pass/tiket = partisipasi + catatan on-chain saja.",
+      "our_mint": {
+        "note": "Founder pegang Finals 1, Season Two 1, Early 1, Daily Stamp 6, Round BTC 1, Round ETH 1, Round BNB 0 (balanceOf 2/2 RPC, 4 Des 2026)."
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "5 Des 2026 05:16 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed dari verifikasi Forecast League 4–5 Des (Sourcify exact_match 7/7 + sim live 2/2 RPC + counter live).",
+          "source_file": "alpha-radar/mvp/evidence/verify-forecast-league-20261204.md; mvp/verify-forecast-league-20261205.py"
+        },
+        {
+          "at_wib": "05 Dec 2026 03:48 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261205b.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/RZHqt3",
+      "short_link_target": "https://mycyi1994-hash.github.io/forecast-league/"
     },
     {
       "alpha_id": "#018",
@@ -361,7 +555,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -507,7 +701,7 @@
         {
           "text": "Growing: 213 minted (30 Nov) -> 218 (05 Dec 2026 03:48 WIB).",
           "severity": "info",
-          "source": "fresh verify mvp/verify-feed-20261205.json"
+          "source": "fresh verify mvp/verify-feed-20261205b.json"
         }
       ],
       "utility_notes": "Burn any 2 Eggs to hatch 1 Chick: highest parent class wins — Mythic egg hatches a dragon.",
@@ -536,7 +730,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -695,7 +889,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -856,7 +1050,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1031,7 +1225,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1194,7 +1388,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1390,7 +1584,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1564,7 +1758,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1732,7 +1926,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -1898,7 +2092,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -2071,7 +2265,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -2256,7 +2450,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -2435,7 +2629,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
@@ -2612,7 +2806,7 @@
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261205.json"
+          "source_file": "mvp/verify-feed-20261205b.json"
         }
       ],
       "hold": {
