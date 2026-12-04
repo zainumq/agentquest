@@ -37,10 +37,10 @@
   var PRIZES = [
     { name: "+10 XP",            detail: "XP langsung masuk profil.", min: 0,    max: 4999, xp: 10,  seg: [0, 180],     color: "#f5c542" },
     { name: "+25 XP",            detail: "XP langsung masuk profil.", min: 5000, max: 7499, xp: 25,  seg: [180, 270],   color: "#d4a017" },
-    { name: "Tiket Mystery Box", detail: "Tersimpan. Box baru bisa dibuka setelah Mystery Box rilis.", min: 7500, max: 8999, xp: 0, seg: [270, 324], color: "#2dd4bf" },
+    { name: "Tiket Mystery Box", detail: "Kredit preview — belum bisa dipakai membuka Box sampai Mystery Box aktif.", min: 7500, max: 8999, xp: 0, seg: [270, 324], color: "#2dd4bf" },
     { name: "+50 XP",            detail: "XP langsung masuk profil.", min: 9000, max: 9749, xp: 50,  seg: [324, 351],   color: "#e8b923" },
     { name: "Special Badge \u201CLucky Spinner\u201D", detail: "Tampil di profil (display-only di MVP).", min: 9750, max: 9939, xp: 0, seg: [351, 357.84], color: "#a78bfa", badge: true },
-    { name: "Sparks Express",    detail: "SIMULASI — di MVP sungguhan server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only.", min: 9940, max: 9989, xp: 0, seg: [357.84, 359.64], color: "#38bdf8", sparks: true },
+    { name: "Sparks Express",    detail: "SIMULASI — di MVP sungguhan server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only — butuh BNB untuk gas.", min: 9940, max: 9989, xp: 0, seg: [357.84, 359.64], color: "#38bdf8", sparks: true },
     { name: "+100 XP",           detail: "Jatah Partner Perk (belum ada partner terkonfirmasi).", min: 9990, max: 9999, xp: 100, seg: [359.64, 360], color: "#f97316" }
   ];
 
@@ -51,7 +51,7 @@
     { level: 2,  xp: 100,   title: "Rising Agent" },
     { level: 3,  xp: 250,   title: "Active Agent" },
     { level: 4,  xp: 500,   title: "Seasoned Agent" },
-    { level: 5,  xp: 1000,  title: "Trusted Agent" },
+    { level: 5,  xp: 1000,  title: "Established Agent" },
     { level: 6,  xp: 2000,  title: "Veteran Agent" },
     { level: 7,  xp: 3500,  title: "Elite Agent" },
     { level: 8,  xp: 5500,  title: "Master Agent" },

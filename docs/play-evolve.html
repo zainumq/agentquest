@@ -58,6 +58,9 @@
   }
   .tag-blue { color: var(--accent-hover); border-color: var(--accent); }
   .tag-gold { color: var(--gold); border-color: var(--gold); }
+  .tag-demo { color: var(--amber); border-color: var(--amber); }
+  .activity .tag { margin-left: 0; flex: none; align-self: center; }
+  .src-real { color: var(--green); border-color: var(--green); }
 
   /* Identitas & XP — BIRU */
   .id-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
@@ -205,7 +208,7 @@
 <body>
 <div class="wrap">
 
-  <div class="banner banner-warn"><span><b>BETA</b> — demo, belum terhubung wallet sungguhan. Semua angka di halaman ini contoh dan tersimpan lokal di browser kamu.</span></div>
+  <div class="banner banner-warn"><span><b>MODE DEMO</b> — halaman ini masih simulasi. Tidak ada wallet sungguhan yang terkoneksi; semua angka contoh dan tersimpan lokal di browser kamu.</span></div>
 
   <!-- 1. Header -->
   <header class="topnav">
@@ -221,7 +224,7 @@
       <a href="./status.html">Status</a>
       <a href="./play-evolve.html" class="active" aria-current="page">Play &amp; Evolve</a>
     </nav>
-    <span class="wallet-chip" id="walletChip"><span class="dot"></span><span id="walletChipText">Belum terhubung</span></span>
+    <span class="wallet-chip" id="walletChip"><span class="dot"></span><span id="walletChipText">Belum terhubung</span></span><span class="tag tag-demo" id="demoTag">Mode Demo</span>
   </header>
 
   <h1 class="page-title">Play &amp; Evolve</h1>
@@ -229,17 +232,17 @@
 
   <!-- 2. Agent Level & XP progress -->
   <section class="card" aria-label="Agent Level dan XP">
-    <h2>Agent Level <span class="tag tag-blue">XP game</span></h2>
-    <p class="sub">Identitas Agent ID kamu — XP di sini hanya untuk perkembangan game.</p>
+    <h2>Agent Level <span class="tag tag-blue">XP game</span> <span class="tag tag-demo">Profil Demo</span></h2>
+    <p class="sub">Profil demo — bukan wallet yang benar-benar terkoneksi. XP di sini hanya untuk perkembangan game.</p>
     <div id="profileEmpty">
-      <p style="color:var(--muted); font-size:14px; margin:0;">Belum terhubung — hubungkan Agent ID (simulasi) di kartu Daily Spin untuk melihat level dan XP kamu.</p>
+      <p style="color:var(--muted); font-size:14px; margin:0;">Belum terhubung — hubungkan Agent ID (simulasi) di kartu Daily Spin untuk melihat level dan XP demo kamu. Koneksi di halaman ini masih simulasi; wallet connect sungguhan belum tersedia.</p>
     </div>
     <div id="profileMain" hidden>
       <div class="id-row">
         <div class="avatar" aria-hidden="true">K</div>
         <div class="id-main">
           <div class="handle" id="agentHandle">kingkoung</div>
-          <div class="addr mono">Agent ID: 0x60B9…B022F &nbsp;<span class="ok" style="white-space:nowrap">✓ Terverifikasi</span></div>
+          <div class="addr mono">Agent ID: 0x60B9…B022F &nbsp;<span class="ok" style="white-space:nowrap">✓ Gate demo lolos</span></div>
           <div class="level-line"><span id="levelText">Level 3 — <b>Active Agent</b></span><span id="xpText">470 XP</span></div>
           <div class="progress"><div class="progress-bar" id="xpBar" style="width:88%"></div></div>
           <div class="xp-meta">
@@ -284,6 +287,7 @@
             <option value="no-agent">Skenario: tanpa Agent ID</option>
           </select>
           <button class="btn btn-primary" type="button" id="connectBtn">Hubungkan Agent ID (Simulasi)</button>
+          <p class="btn-note">Koneksi di halaman ini masih simulasi — wallet connect sungguhan belum tersedia. Profil yang tampil adalah profil demo.</p>
           <ul class="verify-list" id="verifyList" hidden></ul>
           <p class="gate-msg" id="gateMsg" hidden></p>
           <p style="margin-top:12px;"><button class="btn btn-primary" type="button" id="spinBtn" disabled>Spin Gratis</button></p>
@@ -296,12 +300,13 @@
         <div id="resultExtra" style="margin-top:6px; font-size:13px; color:var(--muted);"></div>
       </div>
       <div class="verify-box" id="verifyBox" hidden>
+        <p style="margin:0 0 8px; font-weight:700;">Verifikasi demo (simulasi)</p>
         <div class="row"><span class="k">Seed</span><span class="mono" id="vSeed"></span></div>
         <div class="row"><span class="k">Hash</span><span class="mono" id="vHash"></span></div>
         <div class="row"><span class="k">Roll</span><span class="mono" id="vRoll"></span></div>
         <div class="row"><span class="k">Agent</span><span class="mono" id="vAgent"></span></div>
         <div class="row"><span class="k">Tanggal</span><span class="mono" id="vDate"></span></div>
-        <p class="btn-note">Hash dihitung dengan SHA-256 (demo; MVP: keccak256). Seed memakai blockhash contoh — belum blockhash live. Siapa pun bisa menghitung ulang roll dari seed + Agent ID + tanggal.</p>
+        <p class="btn-note">Seed adalah contoh blockhash. Hash dihitung dengan SHA-256 (bukan keccak256). Verifikasi ini demonstratif — verifikasi live nantinya memakai keccak256 + blockhash nyata. Siapa pun bisa menghitung ulang roll demo dari seed + Agent ID + tanggal.</p>
       </div>
       <table class="odds">
         <thead><tr><th>Hadiah</th><th>Peluang</th></tr></thead>
@@ -315,12 +320,12 @@
           <tr><td><span class="swatch" style="background:#e2e8f0"></span>+100 XP</td><td>0,1%</td></tr>
         </tbody>
       </table>
-      <p class="contents" style="margin-top:12px;">Isi hadiah: <b>Sparks Express</b> = 1 NFT Quest Sparks — server gerinda nonce PoW untuk alamatmu, kamu mint sendiri (gas-only), maks 1 pemenang/hari. <b>Special Badge</b> = lencana permanen "Lucky Spinner" di profil (tanggal + nomor spin, terverifikasi dari log publik) — murni kosmetik, tanpa XP tambahan dan tanpa Reputasi.</p>
+      <p class="contents" style="margin-top:12px;">Isi hadiah: <b>Sparks Express</b> = 1 NFT Quest Sparks — server gerinda nonce PoW untuk alamatmu, kamu mint sendiri ke wallet-mu dengan 1 transaksi gas-only — butuh BNB untuk gas (hadiahnya gratis, gas-nya tidak), maks 1 pemenang/hari. <b>Special Badge</b> = lencana permanen "Lucky Spinner" di profil (tanggal + nomor spin, dapat dicek siapa pun dari log publik di MVP) — murni kosmetik, tanpa XP tambahan dan tanpa Reputasi.</p>
       <button class="btn btn-small" type="button" id="resetBtn">Reset demo</button>
     </section>
 
     <section class="card" aria-label="Mystery Box">
-      <h2>Mystery Box <span class="tag">Segera</span></h2>
+      <h2>Mystery Box <span class="tag tag-demo">PREVIEW — belum aktif</span></h2>
       <p class="sub">Kotak hadiah dari aktivitas — check-in, quest, dan tiket spin.</p>
       <div class="box-row">
         <svg class="box-icon" viewBox="0 0 64 64" role="img" aria-label="Logo Mystery Box">
@@ -331,13 +336,13 @@
           <circle cx="38" cy="16" r="6" fill="none" stroke="#f5c542" stroke-width="2.5"/>
         </svg>
         <div>
-          <p><b>2 kotak tersedia</b></p>
+          <p><b>2 kotak tersedia (contoh preview)</b></p>
           <p style="color:var(--muted); font-size:13px;">Didapat dari check-in 7 hari dan tiket Daily Spin.</p>
         </div>
       </div>
       <p class="contents">Isi transparan: <b>+25 XP</b> 25% · <b>+50 XP</b> 25% · <b>+75 XP</b> 12% · <b>Tiket Spin</b> 15% · <b>Special Badge</b> 8% · <b>Sparks Express</b> 5% · <b>+100 XP</b> 10%. Sparks Express dan Special Badge isinya sama seperti di Daily Spin (lihat catatan di bawah tabel peluang).</p>
       <button class="btn" type="button" disabled>Buka Kotak</button>
-      <p class="btn-note">Segera — belum aktif di demo. Tidak ada jalur beli.</p>
+      <p class="btn-note">PREVIEW — Mystery Box belum aktif. Tiket yang kamu dapat dari spin adalah kredit preview: belum bisa dipakai membuka Box sampai Box aktif. Tidak ada jalur beli.</p>
     </section>
   </div>
 
@@ -350,7 +355,7 @@
       <li data-level="2"><span class="lvl">LEVEL 2</span><span class="name">Rising Agent</span><span class="xp">100 XP</span></li>
       <li data-level="3"><span class="lvl">LEVEL 3</span><span class="name">Active Agent</span><span class="xp">250 XP</span></li>
       <li data-level="4"><span class="lvl">LEVEL 4</span><span class="name">Seasoned Agent</span><span class="xp">500 XP</span></li>
-      <li data-level="5"><span class="lvl">LEVEL 5</span><span class="name">Trusted Agent</span><span class="xp">1.000 XP</span></li>
+      <li data-level="5"><span class="lvl">LEVEL 5</span><span class="name">Established Agent</span><span class="xp">1.000 XP</span></li>
       <li data-level="6"><span class="lvl">LEVEL 6</span><span class="name">Veteran Agent</span><span class="xp">2.000 XP</span></li>
       <li data-level="7"><span class="lvl">LEVEL 7</span><span class="name">Elite Agent</span><span class="xp">3.500 XP</span></li>
       <li data-level="8"><span class="lvl">LEVEL 8</span><span class="name">Master Agent</span><span class="xp">5.500 XP</span></li>
@@ -363,13 +368,13 @@
   <!-- 6. Recent Game Activity -->
   <section class="card" aria-label="Recent Game Activity">
     <h2>Recent Game Activity</h2>
-    <p class="sub">Aktivitas game terbaru kamu — tercatat di log publik.</p>
+    <p class="sub">Aktivitas game terbaru kamu. <b>SIMULASI</b> = data contoh dari demo (bukan aktivitas on-chain). <b>AKTUAL</b> = aktivitas nyata yang tercatat di log publik / on-chain. Saat ini semua entri di halaman ini SIMULASI.</p>
     <ul class="activity" id="activityList">
-      <li><span class="date">3 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+25 XP</span><span class="check">✓</span></li>
+      <li><span class="date">3 Des 2026</span><span class="what">Daily Spin<small>Log demo · seed contoh</small></span><span class="xp">+25 XP</span><span class="check">✓</span></li>
       <li><span class="date">3 Des 2026</span><span class="what">Check-in harian<small>Streak 15 hari</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
-      <li><span class="date">2 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
+      <li><span class="date">2 Des 2026</span><span class="what">Daily Spin<small>Log demo · seed contoh</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
       <li><span class="date">2 Des 2026</span><span class="what">Quest selesai — Show Your Badge<small>Bounty make.fun</small></span><span class="xp">+50 XP</span><span class="check">✓</span></li>
-      <li><span class="date">1 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
+      <li><span class="date">1 Des 2026</span><span class="what">Daily Spin<small>Log demo · seed contoh</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
     </ul>
   </section>
 
@@ -409,11 +414,11 @@
   var DEFAULTS = {
     xp: 470, streak: 6, tickets: 1, badges: [], lastSpinISO: null,
     activity: [
-      { date: "3 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+25 XP" },
-      { date: "3 Des 2026", what: "Check-in harian", sub: "Streak 15 hari", xp: "+10 XP" },
-      { date: "2 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+10 XP" },
-      { date: "2 Des 2026", what: "Quest selesai — Show Your Badge", sub: "Bounty make.fun", xp: "+50 XP" },
-      { date: "1 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+10 XP" }
+      { date: "3 Des 2026", what: "Daily Spin", sub: "Log demo · seed contoh", xp: "+25 XP", src: "SIMULASI" },
+      { date: "3 Des 2026", what: "Check-in harian", sub: "Streak 15 hari", xp: "+10 XP", src: "SIMULASI" },
+      { date: "2 Des 2026", what: "Daily Spin", sub: "Log demo · seed contoh", xp: "+10 XP", src: "SIMULASI" },
+      { date: "2 Des 2026", what: "Quest selesai — Show Your Badge", sub: "Bounty make.fun", xp: "+50 XP", src: "SIMULASI" },
+      { date: "1 Des 2026", what: "Daily Spin", sub: "Log demo · seed contoh", xp: "+10 XP", src: "SIMULASI" }
     ]
   };
 
@@ -474,7 +479,7 @@
     // Aktivitas
     $("activityList").innerHTML = state.activity.slice(0, 8).map(function (a) {
       return "<li><span class=\"date\">" + a.date + "</span><span class=\"what\">" + a.what +
-        "<small>" + a.sub + "</small></span><span class=\"xp\">" + a.xp + "</span><span class=\"check\">✓</span></li>";
+        "<small>" + a.sub + "</small></span><span class=\"tag " + ((a.src === "AKTUAL") ? "src-real" : "") + "\">" + (a.src || "SIMULASI") + "</span><span class=\"xp\">" + a.xp + "</span><span class=\"check\">✓</span></li>";
     }).join("");
     updateSpinState();
   }
@@ -506,12 +511,12 @@
     var list = $("verifyList");
     list.hidden = false;
     if (identity.agentId) {
-      list.innerHTML = '<li><span class="ok">✓</span> Agent ID: <b>' + identity.agentId + '</b> — terverifikasi</li>' +
+      list.innerHTML = '<li><span class="ok">✓</span> Agent ID: <b>' + identity.agentId + '</b> — lolos gate demo (simulasi)</li>' +
         (identity.badgeCount >= 1
-          ? '<li><span class="ok">✓</span> Badge AgentQuest: <b>' + identity.badgeCount + ' badge</b> (≥ 1)</li>'
-          : '<li><span class="no">✗</span> Badge AgentQuest: <b>0 badge</b> — butuh minimal 1 (mint gratis)</li>');
+          ? '<li><span class="ok">✓</span> Badge AgentQuest: <b>' + identity.badgeCount + ' badge</b> (≥ 1, simulasi)</li>'
+          : '<li><span class="no">✗</span> Badge AgentQuest: <b>0 badge</b> — butuh minimal 1 (mint gratis, simulasi)</li>');
     } else {
-      list.innerHTML = '<li><span class="no">✗</span> Agent ID: tidak ditemukan — hubungkan Binance Agent ID dulu.</li>';
+      list.innerHTML = '<li><span class="no">✗</span> Agent ID: tidak ditemukan — hubungkan Binance Agent ID dulu (simulasi).</li>';
     }
     var msg = $("gateMsg");
     if (!gate.allowed) {
@@ -524,10 +529,10 @@
       $("profileMain").hidden = true;
     } else {
       msg.hidden = false; msg.classList.add("ok");
-      msg.textContent = "Gate lolos — spin dibuka.";
+      msg.textContent = "Gate demo lolos — spin dibuka (simulasi).";
       connected = true; gateOk = true; agentId = identity.agentId;
       $("walletChip").classList.add("on");
-      $("walletChipText").innerHTML = 'kingkoung — Connected <span class="agent-id">Agent ID ✓</span>';
+      $("walletChipText").innerHTML = 'kingkoung — Demo <span class="agent-id">(simulasi)</span>';
       $("profileEmpty").hidden = true;
       $("profileMain").hidden = false;
     }
@@ -571,13 +576,13 @@
       state.streak += 1;
       state.lastSpinISO = new Date().toISOString();
       var extra = "";
-      if (prize.name === "Tiket Mystery Box") { state.tickets += 1; extra = "Tiket tersimpan — Box baru bisa dibuka setelah Mystery Box rilis."; }
+      if (prize.name === "Tiket Mystery Box") { state.tickets += 1; extra = "Tiket preview tersimpan — belum bisa dipakai membuka Box sampai Mystery Box aktif."; }
       if (prize.badge) { state.badges.push({ name: "Lucky Spinner", date: todayLabel() }); extra = "Lencana Lucky Spinner ditambahkan ke profil kamu."; }
-      if (prize.sparks) { extra = "SIMULASI — di MVP sungguhan, server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only."; }
+      if (prize.sparks) { extra = "SIMULASI — di MVP sungguhan, server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only — butuh BNB untuk gas."; }
       var lvAfter = S.levelFor(state.xp);
       if (lvAfter.cur.level > levelBefore) extra += " Naik level! Sekarang Level " + lvAfter.cur.level + " — " + lvAfter.cur.title + ".";
       state.activity.unshift({
-        date: todayLabel(), what: "Daily Spin", sub: "Log publik · seed terverifikasi",
+        date: todayLabel(), what: "Daily Spin", sub: "Log demo · seed contoh", src: "SIMULASI",
         xp: prize.xp > 0 ? "+" + prize.xp + " XP" : prize.name
       });
       save();
