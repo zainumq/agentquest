@@ -11,10 +11,16 @@
  * sama sekali — tidak ada fungsi, field, atau hadiah yang menyentuh
  * Reputasi. Spin hanya menghasilkan XP / tiket Box / Special Badge.
  *
- * Rumus roll (proposal §1):
- *   hash = SHA-256(seedBlockHash | agentId | tanggal)   [demo; MVP: keccak256]
- *   roll = int(8 hex pertama hash, 16) mod 10000        [0..9999]
+ * Rumus roll (proposal §1, DISELARASKAN dengan backend beta 4 Des 2026):
+ *   hash = SHA-256(seedBlockHash | agentId | tanggal)   [demo; backend beta: keccak256]
+ *   roll = hash (sebagai integer 256-bit PENUH) mod 10000   [0..9999]
  *   hadiah = prizeForRoll(roll)
+ * PERBEDAAN HASH YANG TETAP ADA (dicatat eksplisit): demo memakai SHA-256,
+ * backend beta memakai keccak256 — jadi nilai HASH untuk input yang sama
+ * BERBEDA antara demo dan backend. Yang diselaraskan adalah langkah
+ * hash -> roll: keduanya kini memakai SELURUH hash mod 10000 (bukan
+ * 8 hex pertama). Demo TIDAK menentukan hasil beta; hasil beta 100%
+ * server-side dari keccak256.
  * Fungsi hash-nya TIDAK ada di modul ini (browser pakai WebCrypto,
  * Node pakai crypto bawaan) — modul ini hanya memurnikan langkah
  * hash -> roll -> hadiah, supaya bisa diuji ulang dari log publik.
@@ -69,11 +75,20 @@
     throw new Error("no prize for roll " + roll + " (gap in the table)");
   }
 
+  // roll = hash (integer 256-bit PENUH) mod 10000 — SATU rumus dengan
+  // backend beta (prizes.js rollFromHash). Sebelum 4 Des 2026 demo memakai
+  // parseInt(8 hex pertama, 16) % 10000; distribusi peluangnya identik,
+  // tapi nilai roll per-hash berbeda. Hash demo tetap SHA-256 (bukan
+  // keccak256 seperti backend) — lihat catatan di header file ini.
   function rollFromHash(hashHex) {
-    if (typeof hashHex !== "string" || !/^[0-9a-fA-F]{8,}$/.test(hashHex)) {
-      throw new Error("hashHex must be a hex string of at least 8 characters");
+    if (typeof hashHex !== "string") {
+      throw new Error("hashHex must be a hex string");
     }
-    return parseInt(hashHex.slice(0, 8), 16) % 10000;
+    var hex = hashHex.replace(/^0x/, "");
+    if (!/^[0-9a-fA-F]{64}$/.test(hex)) {
+      throw new Error("hashHex must be a 32-byte hex string (64 hex characters, optional 0x prefix)");
+    }
+    return Number(BigInt("0x" + hex) % 10000n);
   }
 
   function levelFor(xp) {
