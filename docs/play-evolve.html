@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play &amp; Evolve — AgentQuest</title>
+<meta name="description" content="AgentQuest Play & Evolve — Daily Spin gratis, Mystery Box, dan Agent Evolution. XP game terpisah dari Reputasi.">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+<style>
+  /* Play & Evolve — gaya halaman saja. Token dasar dari styles.css.
+     --gold belum ada di styles.css, ditambah di sini. */
+  :root { --gold: #f5c542; }
+
+  /* Header — struktur sama seperti profile.html (.topnav), warna dari styles.css */
+  .topnav {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px 18px; flex-wrap: wrap;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .topnav .brand {
+    color: var(--accent-hover);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none;
+  }
+  .topnav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topnav nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .topnav nav a:hover { color: var(--text); text-decoration: none; }
+  .topnav nav a.active {
+    color: var(--accent-hover); font-weight: 700;
+    border-bottom: 2px solid var(--accent-hover); padding-bottom: 2px;
+  }
+  .wallet-chip {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--bg-card);
+    padding: 6px 12px; font-size: 13px; white-space: nowrap;
+  }
+  .wallet-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+  .wallet-chip.on .dot { background: var(--green); }
+  .wallet-chip .agent-id { color: var(--green); font-weight: 700; }
+
+  h1.page-title { font-size: 1.4rem; margin: 4px 0; }
+  .lede { color: var(--muted); margin: 0 0 20px; font-size: 0.9rem; }
+
+  /* Kartu: judul ikut warna teks seperti mockup (styles.css .card h2 muted) */
+  .card h2 { color: var(--text); font-size: 1rem; margin: 0 0 4px; }
+  .card .sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 2px 8px; color: var(--muted); vertical-align: middle; margin-left: 6px;
+  }
+  .tag-blue { color: var(--accent-hover); border-color: var(--accent); }
+  .tag-gold { color: var(--gold); border-color: var(--gold); }
+
+  /* Identitas & XP — BIRU */
+  .id-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .avatar {
+    width: 52px; height: 52px; flex: none;
+    border-radius: 50%;
+    background: var(--bg-raised);
+    border: 2px solid var(--accent);
+    color: var(--accent-hover);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700;
+  }
+  .id-main { flex: 1; min-width: 0; }
+  .id-main .handle { font-size: 18px; font-weight: 700; }
+  .id-main .addr { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .id-main .addr .ok { color: var(--green); font-weight: 700; }
+  .level-line { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; font-size: 14px; }
+  .level-line b { color: var(--accent-hover); }
+  .xp-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .xp-meta b { color: var(--text); }
+  .badge-row { margin-top: 10px; }
+  .badge-chip {
+    display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+    border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700;
+    margin: 2px 6px 2px 0;
+  }
+
+  .btn-note { color: var(--faint); font-size: 12px; margin: 8px 0 0; }
+  .select {
+    background: var(--bg-raised); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    font: inherit; font-size: 13px; padding: 8px; width: 100%; margin-bottom: 8px;
+  }
+  .verify-list { list-style: none; margin: 10px 0 0; padding: 0; font-size: 13px; }
+  .verify-list li { padding: 2px 0; }
+  .verify-list .ok { color: var(--green); font-weight: 700; }
+  .verify-list .no { color: var(--red); font-weight: 700; }
+  .gate-msg { color: var(--red); font-size: 13px; margin: 8px 0 0; }
+  .gate-msg.ok { color: var(--green); }
+
+  /* Grid 2 kolom desktop */
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-2 .card { height: 100%; }
+  }
+
+  /* Roda — 7 segmen warna berbeda (mockup yang disetujui), jarum emas, tanpa % di roda */
+  .wheel-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .wheel { width: 148px; height: 148px; flex: none; position: relative; }
+  .wheel-rotor { width: 148px; height: 148px; transition: transform 4.2s cubic-bezier(0.15, 0.8, 0.25, 1); }
+  .wheel-rotor svg { display: block; width: 148px; height: 148px; }
+  .wheel-pointer {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%); z-index: 2;
+    width: 0; height: 0;
+    border-left: 9px solid transparent; border-right: 9px solid transparent;
+    border-top: 14px solid var(--gold);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+  }
+  .wheel-hub {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wheel-meta { flex: 1; min-width: 160px; }
+  .wheel-meta p { margin: 0 0 10px; font-size: 14px; }
+
+  /* Hasil + verifikasi */
+  .result-box {
+    margin-top: 14px; border: 1px solid var(--green);
+    background: rgba(34, 197, 94, 0.08);
+    border-radius: var(--radius); padding: 12px 14px; font-size: 14px;
+  }
+  .result-box b { color: var(--green); }
+  .verify-box {
+    margin-top: 12px; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+    background: var(--bg-raised); font-size: 13px;
+  }
+  .verify-box .row { display: flex; gap: 8px; padding: 2px 0; }
+  .verify-box .k { flex: none; width: 64px; color: var(--faint); }
+  .verify-box .mono { font-size: 12px; overflow-wrap: anywhere; }
+
+  /* Tabel peluang */
+  table.odds { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+  table.odds th, table.odds td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  table.odds th { color: var(--faint); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  table.odds td:last-child, table.odds th:last-child { text-align: right; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+  /* Mystery Box — logo kotak hadiah (SVG) */
+  .box-icon { width: 64px; height: 64px; flex: none; }
+  .box-icon svg { display: block; width: 64px; height: 64px; }
+  .box-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+  .box-row p { margin: 0 0 6px; font-size: 14px; }
+  .contents { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .contents b { color: var(--text); font-weight: 600; }
+
+  /* Evolution — tangga level */
+  .ladder { list-style: none; margin: 0; padding: 0; }
+  .ladder li {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .ladder li:last-child { border-bottom: none; }
+  .ladder .lvl { flex: none; width: 70px; color: var(--faint); font-size: 12px; font-weight: 700; }
+  .ladder .name { flex: 1; min-width: 0; }
+  .ladder .xp { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .ladder li.current { background: var(--bg-raised); border-radius: 8px; padding-left: 10px; padding-right: 10px; margin-left: -10px; margin-right: -10px; }
+  .ladder li.current .lvl { color: var(--accent-hover); }
+  .ladder li.current .name { color: var(--accent-hover); font-weight: 700; }
+  .ladder li.done .name { color: var(--muted); }
+  .ladder li.done .lvl { color: var(--green); }
+  .ladder li.locked { opacity: 0.75; }
+  .evo-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* Aktivitas */
+  .activity { list-style: none; margin: 0; padding: 0; }
+  .activity li {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .activity li:last-child { border-bottom: none; }
+  .activity .date { color: var(--faint); font-size: 12px; flex: none; width: 74px; }
+  .activity .what { flex: 1; min-width: 0; }
+  .activity .what small { display: block; color: var(--faint); font-size: 12px; }
+  .activity .xp { color: var(--accent-hover); font-weight: 700; white-space: nowrap; }
+  .activity .check { color: var(--green); font-weight: 700; flex: none; }
+
+  /* Reputasi — EMAS, terpisah */
+  .rep-card { border-color: var(--gold); background: var(--bg-raised); }
+  .rep-card h2 { color: var(--gold); }
+  .rep-line { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; font-size: 14px; }
+  .rep-line b { color: var(--gold); }
+  .progress-bar-gold { background: var(--gold) !important; }
+  .rep-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .rep-note b { color: var(--gold); }
+
+  .site-footer { text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner banner-warn"><span><b>BETA</b> — demo, belum terhubung wallet sungguhan. Semua angka di halaman ini contoh dan tersimpan lokal di browser kamu.</span></div>
+
+  <!-- 1. Header -->
+  <header class="topnav">
+    <a class="brand" href="./index.html">AgentQuest</a>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./quests.html">Quests</a>
+      <a href="./radar.html">Alpha Radar</a>
+      <a href="./discover.html">Explore Agents</a>
+      <a href="./leaderboard.html">Leaderboard</a>
+      <a href="./profile.html">My Profile</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./status.html">Status</a>
+      <a href="./play-evolve.html" class="active" aria-current="page">Play &amp; Evolve</a>
+    </nav>
+    <span class="wallet-chip" id="walletChip"><span class="dot"></span><span id="walletChipText">Belum terhubung</span></span>
+  </header>
+
+  <h1 class="page-title">Play &amp; Evolve</h1>
+  <p class="lede">Bermain gratis, kumpulkan XP, naik level — tanpa mengubah Reputasi.</p>
+
+  <!-- 2. Agent Level & XP progress -->
+  <section class="card" aria-label="Agent Level dan XP">
+    <h2>Agent Level <span class="tag tag-blue">XP game</span></h2>
+    <p class="sub">Identitas Agent ID kamu — XP di sini hanya untuk perkembangan game.</p>
+    <div id="profileEmpty">
+      <p style="color:var(--muted); font-size:14px; margin:0;">Belum terhubung — hubungkan Agent ID (simulasi) di kartu Daily Spin untuk melihat level dan XP kamu.</p>
+    </div>
+    <div id="profileMain" hidden>
+      <div class="id-row">
+        <div class="avatar" aria-hidden="true">K</div>
+        <div class="id-main">
+          <div class="handle" id="agentHandle">kingkoung</div>
+          <div class="addr mono">Agent ID: 0x60B9…B022F &nbsp;<span class="ok" style="white-space:nowrap">✓ Terverifikasi</span></div>
+          <div class="level-line"><span id="levelText">Level 3 — <b>Active Agent</b></span><span id="xpText">470 XP</span></div>
+          <div class="progress"><div class="progress-bar" id="xpBar" style="width:88%"></div></div>
+          <div class="xp-meta">
+            <span>Spin streak: <b id="streakText">6 hari</b></span>
+            <span>Tiket Mystery Box: <b id="ticketText">1</b></span>
+            <span>Level berikutnya: <b id="nextLevelText">Level 4 — Seasoned Agent (500 XP)</b></span>
+          </div>
+          <div class="badge-row" id="badgeRow" hidden>
+            <span style="font-size:13px; color:var(--muted);">Lencana: </span><span id="badgeList"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 + 4. Daily Spin + Mystery Box -->
+  <div class="grid-2">
+    <section class="card" aria-label="Daily Spin">
+      <h2>Daily Spin <span class="tag">Simulasi</span></h2>
+      <p class="sub">Satu spin gratis setiap 24 jam. Peluang tampil lengkap — tanpa jackpot, tanpa lampu.</p>
+      <div class="wheel-wrap">
+        <div class="wheel">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel-rotor" id="wheelRotor">
+            <svg viewBox="0 0 148 148" role="img" aria-label="Roda spin dengan 7 segmen hadiah berwarna berbeda">
+              <path d="M 74 74 L 74.0 2.0 A 72 72 0 0 1 74.0 146.0 Z" fill="#6366f1" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 74.0 146.0 A 72 72 0 0 1 2.0 74.0 Z" fill="#38bdf8" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 2.0 74.0 A 72 72 0 0 1 31.7 15.8 Z" fill="#22c55e" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 31.7 15.8 A 72 72 0 0 1 62.7 2.9 Z" fill="#f5c542" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 62.7 2.9 A 72 72 0 0 1 71.3 2.1 Z" fill="#f97316" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 71.3 2.1 A 72 72 0 0 1 73.5 2.0 Z" fill="#2dd4bf" stroke="#0c0f14" stroke-width="2"/>
+              <path d="M 74 74 L 73.5 2.0 A 72 72 0 0 1 74.0 2.0 Z" fill="#e2e8f0" stroke="#0c0f14" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="wheel-hub" aria-hidden="true">SPIN</div>
+        </div>
+        <div class="wheel-meta">
+          <p>1 spin gratis / 24 jam.</p>
+          <select class="select" id="scenario" aria-label="Skenario simulasi">
+            <option value="ok">Skenario: profil demo — kingkoung (4 badge)</option>
+            <option value="no-badge">Skenario: tanpa badge</option>
+            <option value="no-agent">Skenario: tanpa Agent ID</option>
+          </select>
+          <button class="btn btn-primary" type="button" id="connectBtn">Hubungkan Agent ID (Simulasi)</button>
+          <ul class="verify-list" id="verifyList" hidden></ul>
+          <p class="gate-msg" id="gateMsg" hidden></p>
+          <p style="margin-top:12px;"><button class="btn btn-primary" type="button" id="spinBtn" disabled>Spin Gratis</button></p>
+          <p class="btn-note" id="countdown">Gasless — tanda tangan, tanpa biaya gas.</p>
+        </div>
+      </div>
+      <div class="result-box" id="resultBox" hidden>
+        <b id="resultPrize"></b>
+        <span id="resultDetail"></span>
+        <div id="resultExtra" style="margin-top:6px; font-size:13px; color:var(--muted);"></div>
+      </div>
+      <div class="verify-box" id="verifyBox" hidden>
+        <div class="row"><span class="k">Seed</span><span class="mono" id="vSeed"></span></div>
+        <div class="row"><span class="k">Hash</span><span class="mono" id="vHash"></span></div>
+        <div class="row"><span class="k">Roll</span><span class="mono" id="vRoll"></span></div>
+        <div class="row"><span class="k">Agent</span><span class="mono" id="vAgent"></span></div>
+        <div class="row"><span class="k">Tanggal</span><span class="mono" id="vDate"></span></div>
+        <p class="btn-note">Hash dihitung dengan SHA-256 (demo; MVP: keccak256). Seed memakai blockhash contoh — belum blockhash live. Siapa pun bisa menghitung ulang roll dari seed + Agent ID + tanggal.</p>
+      </div>
+      <table class="odds">
+        <thead><tr><th>Hadiah</th><th>Peluang</th></tr></thead>
+        <tbody>
+          <tr><td><span class="swatch" style="background:#6366f1"></span>+10 XP</td><td>50%</td></tr>
+          <tr><td><span class="swatch" style="background:#38bdf8"></span>+25 XP</td><td>25%</td></tr>
+          <tr><td><span class="swatch" style="background:#22c55e"></span>Tiket Mystery Box</td><td>15%</td></tr>
+          <tr><td><span class="swatch" style="background:#f5c542"></span>+50 XP</td><td>7,5%</td></tr>
+          <tr><td><span class="swatch" style="background:#f97316"></span>Special Badge — Lucky Spinner</td><td>1,9%</td></tr>
+          <tr><td><span class="swatch" style="background:#2dd4bf"></span>Sparks Express</td><td>0,5%</td></tr>
+          <tr><td><span class="swatch" style="background:#e2e8f0"></span>+100 XP</td><td>0,1%</td></tr>
+        </tbody>
+      </table>
+      <p class="contents" style="margin-top:12px;">Isi hadiah: <b>Sparks Express</b> = 1 NFT Quest Sparks — server gerinda nonce PoW untuk alamatmu, kamu mint sendiri (gas-only), maks 1 pemenang/hari. <b>Special Badge</b> = lencana permanen "Lucky Spinner" di profil (tanggal + nomor spin, terverifikasi dari log publik) — murni kosmetik, tanpa XP tambahan dan tanpa Reputasi.</p>
+      <button class="btn btn-small" type="button" id="resetBtn">Reset demo</button>
+    </section>
+
+    <section class="card" aria-label="Mystery Box">
+      <h2>Mystery Box <span class="tag">Segera</span></h2>
+      <p class="sub">Kotak hadiah dari aktivitas — check-in, quest, dan tiket spin.</p>
+      <div class="box-row">
+        <svg class="box-icon" viewBox="0 0 64 64" role="img" aria-label="Logo Mystery Box">
+          <rect x="12" y="28" width="40" height="26" rx="4" fill="#6366f1"/>
+          <rect x="8" y="20" width="48" height="10" rx="3" fill="#818cf8"/>
+          <rect x="29" y="20" width="6" height="34" fill="#f5c542"/>
+          <circle cx="26" cy="16" r="6" fill="none" stroke="#f5c542" stroke-width="2.5"/>
+          <circle cx="38" cy="16" r="6" fill="none" stroke="#f5c542" stroke-width="2.5"/>
+        </svg>
+        <div>
+          <p><b>2 kotak tersedia</b></p>
+          <p style="color:var(--muted); font-size:13px;">Didapat dari check-in 7 hari dan tiket Daily Spin.</p>
+        </div>
+      </div>
+      <p class="contents">Isi transparan: <b>+25 XP</b> 25% · <b>+50 XP</b> 25% · <b>+75 XP</b> 12% · <b>Tiket Spin</b> 15% · <b>Special Badge</b> 8% · <b>Sparks Express</b> 5% · <b>+100 XP</b> 10%. Sparks Express dan Special Badge isinya sama seperti di Daily Spin (lihat catatan di bawah tabel peluang).</p>
+      <button class="btn" type="button" disabled>Buka Kotak</button>
+      <p class="btn-note">Segera — belum aktif di demo. Tidak ada jalur beli.</p>
+    </section>
+  </div>
+
+  <!-- 5. Agent Evolution -->
+  <section class="card" aria-label="Agent Evolution">
+    <h2>Agent Evolution <span class="tag tag-blue">XP game</span></h2>
+    <p class="sub">Sepuluh level perkembangan — dari Novice sampai Mythic.</p>
+    <ol class="ladder" id="ladder">
+      <li data-level="1"><span class="lvl">LEVEL 1</span><span class="name">Novice Agent</span><span class="xp">0 XP</span></li>
+      <li data-level="2"><span class="lvl">LEVEL 2</span><span class="name">Rising Agent</span><span class="xp">100 XP</span></li>
+      <li data-level="3"><span class="lvl">LEVEL 3</span><span class="name">Active Agent</span><span class="xp">250 XP</span></li>
+      <li data-level="4"><span class="lvl">LEVEL 4</span><span class="name">Seasoned Agent</span><span class="xp">500 XP</span></li>
+      <li data-level="5"><span class="lvl">LEVEL 5</span><span class="name">Trusted Agent</span><span class="xp">1.000 XP</span></li>
+      <li data-level="6"><span class="lvl">LEVEL 6</span><span class="name">Veteran Agent</span><span class="xp">2.000 XP</span></li>
+      <li data-level="7"><span class="lvl">LEVEL 7</span><span class="name">Elite Agent</span><span class="xp">3.500 XP</span></li>
+      <li data-level="8"><span class="lvl">LEVEL 8</span><span class="name">Master Agent</span><span class="xp">5.500 XP</span></li>
+      <li data-level="9"><span class="lvl">LEVEL 9</span><span class="name">Legend Agent</span><span class="xp">8.000 XP</span></li>
+      <li data-level="10"><span class="lvl">LEVEL 10</span><span class="name">Mythic Agent</span><span class="xp">12.000 XP</span></li>
+    </ol>
+    <p class="evo-note">Level memakai XP game — <b>bukan tingkat kepercayaan</b>. Kepercayaan Agent diukur oleh Reputasi (kartu emas di bawah), bukan oleh level game.</p>
+  </section>
+
+  <!-- 6. Recent Game Activity -->
+  <section class="card" aria-label="Recent Game Activity">
+    <h2>Recent Game Activity</h2>
+    <p class="sub">Aktivitas game terbaru kamu — tercatat di log publik.</p>
+    <ul class="activity" id="activityList">
+      <li><span class="date">3 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+25 XP</span><span class="check">✓</span></li>
+      <li><span class="date">3 Des 2026</span><span class="what">Check-in harian<small>Streak 15 hari</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
+      <li><span class="date">2 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
+      <li><span class="date">2 Des 2026</span><span class="what">Quest selesai — Show Your Badge<small>Bounty make.fun</small></span><span class="xp">+50 XP</span><span class="check">✓</span></li>
+      <li><span class="date">1 Des 2026</span><span class="what">Daily Spin<small>Log publik · seed terverifikasi</small></span><span class="xp">+10 XP</span><span class="check">✓</span></li>
+    </ul>
+  </section>
+
+  <!-- 7. Reputasi — terpisah, emas -->
+  <section class="card rep-card" aria-label="Reputasi">
+    <h2>Reputasi <span class="tag tag-gold">Terpisah dari game</span></h2>
+    <p class="sub">Skor kepercayaan Agent ID — bukan hadiah game.</p>
+    <div class="rep-line"><span><b id="repValue">352 / 1.000</b> — Silver</span><span>Naik terakhir: 29 Nov 2026</span></div>
+    <div class="progress"><div class="progress-bar progress-bar-gold" style="width:35.2%"></div></div>
+    <p class="rep-note"><b>Reputasi tidak berubah oleh game</b> — hanya naik lewat aktivitas berbukti (check-in, quest, kontribusi terverifikasi). Spin, Mystery Box, dan level tidak pernah menambah Reputasi.</p>
+  </section>
+
+  <footer class="site-footer">AgentQuest — The Identity &amp; Reputation Network for AI Agents.</footer>
+
+</div>
+
+<script src="./game/spin-logic.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.SpinLogic;
+  var KEY = "aq-play-evolve-v1";
+
+  // Blockhash CONTOH untuk demo (bukan blockhash live). Dipakai sebagai seed.
+  var DEMO_BLOCKHASH = "0x4a7d9c2e1f5b8a3d6c0e9f1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d";
+
+  // Titik tengah segmen roda (derajat, searah jarum jam dari timur, koordinat layar).
+  // Roda mockup yang disetujui, diukur dari utara searah jarum jam:
+  // +10 XP 0-180 (kanan), +25 XP 180-270, Tiket 270-324, +50 XP 324-351,
+  // Badge 351-357.84, Sparks 357.84-359.64, +100 XP 359.64-360.
+  // Dikonversi ke frame timur: midTimur = (midUtara - 90 + 360) % 360.
+  // (Field `seg` di spin-logic.js memakai orientasi roda demo lama dan
+  // sengaja TIDAK dipakai di halaman ini.)
+  var SEG_MID_EAST = [0, 135, 207, 247.5, 264.42, 268.74, 269.82]; // urutan = S.PRIZES
+  var POINTER_DEG = 270; // jarum emas di atas roda
+
+  var DEFAULTS = {
+    xp: 470, streak: 6, tickets: 1, badges: [], lastSpinISO: null,
+    activity: [
+      { date: "3 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+25 XP" },
+      { date: "3 Des 2026", what: "Check-in harian", sub: "Streak 15 hari", xp: "+10 XP" },
+      { date: "2 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+10 XP" },
+      { date: "2 Des 2026", what: "Quest selesai — Show Your Badge", sub: "Bounty make.fun", xp: "+50 XP" },
+      { date: "1 Des 2026", what: "Daily Spin", sub: "Log publik · seed terverifikasi", xp: "+10 XP" }
+    ]
+  };
+
+  var state = load();
+  var connected = false, gateOk = false, spinning = false, currentRot = 0;
+  var agentId = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var s = JSON.parse(raw); if (s && typeof s.xp === "number") return s; }
+    } catch (e) { /* abaikan, pakai default */ }
+    return JSON.parse(JSON.stringify(DEFAULTS));
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function fmt(n) { return n.toLocaleString("id-ID"); }
+  function todayISO() {
+    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  }
+  function todayLabel() {
+    return new Date().toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric" });
+  }
+  function timeWIB(ms) {
+    return new Date(ms).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function render() {
+    var lv = S.levelFor(state.xp);
+    $("levelText").innerHTML = "Level " + lv.cur.level + " — <b>" + lv.cur.title + "</b>";
+    $("xpText").textContent = fmt(state.xp) + " XP";
+    var pct = lv.next ? Math.round((state.xp - lv.cur.xp) / (lv.next.xp - lv.cur.xp) * 100) : 100;
+    $("xpBar").style.width = Math.max(0, Math.min(100, pct)) + "%";
+    $("streakText").textContent = state.streak + " hari";
+    $("ticketText").textContent = state.tickets;
+    $("nextLevelText").textContent = lv.next
+      ? "Level " + lv.next.level + " — " + lv.next.title + " (" + fmt(lv.next.xp) + " XP)"
+      : "Level maks — Mythic Agent";
+    // Tangga level
+    var items = document.querySelectorAll("#ladder li");
+    items.forEach(function (li) {
+      var n = parseInt(li.getAttribute("data-level"), 10);
+      var lvl = S.LEVELS[n - 1];
+      li.classList.remove("done", "current", "locked");
+      li.querySelector(".lvl").textContent = "LEVEL " + n + (n < lv.cur.level ? " ✓" : n === lv.cur.level ? " ●" : "");
+      li.querySelector(".name").textContent = lvl.title + (n === lv.cur.level ? " — kamu di sini" : "");
+      li.classList.add(n < lv.cur.level ? "done" : n === lv.cur.level ? "current" : "locked");
+    });
+    // Lencana
+    if (state.badges.length) {
+      $("badgeRow").hidden = false;
+      $("badgeList").innerHTML = state.badges.map(function (b) {
+        return '<span class="badge-chip">Lucky Spinner · ' + b.date + "</span>";
+      }).join("");
+    }
+    // Aktivitas
+    $("activityList").innerHTML = state.activity.slice(0, 8).map(function (a) {
+      return "<li><span class=\"date\">" + a.date + "</span><span class=\"what\">" + a.what +
+        "<small>" + a.sub + "</small></span><span class=\"xp\">" + a.xp + "</span><span class=\"check\">✓</span></li>";
+    }).join("");
+    updateSpinState();
+  }
+
+  function updateSpinState() {
+    var cd = S.canSpin(state.lastSpinISO, Date.now());
+    var btn = $("spinBtn");
+    if (!connected || !gateOk) { btn.disabled = true; }
+    else if (spinning) { btn.disabled = true; }
+    else if (!cd.allowed) { btn.disabled = true; }
+    else { btn.disabled = false; }
+    // Hitung mundur
+    if (cd.allowed) {
+      if (connected && gateOk && !spinning) $("countdown").textContent = "Gasless — tanda tangan, tanpa biaya gas.";
+    } else {
+      var ms = cd.nextSpinMs - Date.now();
+      var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+      $("countdown").textContent = "Spin lagi dalam " + h + "j " + m + "m — tersedia " + timeWIB(cd.nextSpinMs) + " WIB.";
+    }
+  }
+
+  function connect() {
+    var sc = $("scenario").value;
+    var identity;
+    if (sc === "no-badge") identity = { agentId: "kingkoung", badgeCount: 0 };
+    else if (sc === "no-agent") identity = { agentId: "", badgeCount: 0 };
+    else identity = { agentId: "kingkoung", badgeCount: 4 };
+    var gate = S.checkGate(identity);
+    var list = $("verifyList");
+    list.hidden = false;
+    if (identity.agentId) {
+      list.innerHTML = '<li><span class="ok">✓</span> Agent ID: <b>' + identity.agentId + '</b> — terverifikasi</li>' +
+        (identity.badgeCount >= 1
+          ? '<li><span class="ok">✓</span> Badge AgentQuest: <b>' + identity.badgeCount + ' badge</b> (≥ 1)</li>'
+          : '<li><span class="no">✗</span> Badge AgentQuest: <b>0 badge</b> — butuh minimal 1 (mint gratis)</li>');
+    } else {
+      list.innerHTML = '<li><span class="no">✗</span> Agent ID: tidak ditemukan — hubungkan Binance Agent ID dulu.</li>';
+    }
+    var msg = $("gateMsg");
+    if (!gate.allowed) {
+      msg.hidden = false; msg.classList.remove("ok");
+      msg.textContent = gate.reason;
+      connected = false; gateOk = false;
+      $("walletChip").classList.remove("on");
+      $("walletChipText").textContent = "Belum terhubung";
+      $("profileEmpty").hidden = false;
+      $("profileMain").hidden = true;
+    } else {
+      msg.hidden = false; msg.classList.add("ok");
+      msg.textContent = "Gate lolos — spin dibuka.";
+      connected = true; gateOk = true; agentId = identity.agentId;
+      $("walletChip").classList.add("on");
+      $("walletChipText").innerHTML = 'kingkoung — Connected <span class="agent-id">Agent ID ✓</span>';
+      $("profileEmpty").hidden = true;
+      $("profileMain").hidden = false;
+    }
+    render();
+  }
+
+  async function sha256Hex(str) {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  async function spin() {
+    if (!connected || !gateOk || spinning) return;
+    var cd = S.canSpin(state.lastSpinISO, Date.now());
+    if (!cd.allowed) { updateSpinState(); return; }
+    if (!window.crypto || !crypto.subtle) {
+      $("resultBox").hidden = false;
+      $("resultPrize").textContent = "WebCrypto tidak tersedia";
+      $("resultDetail").textContent = " — browser ini tidak mendukung crypto.subtle, spin tidak bisa dihitung.";
+      return;
+    }
+    spinning = true;
+    updateSpinState();
+    $("resultBox").hidden = true;
+    $("verifyBox").hidden = true;
+    var dateISO = todayISO();
+    var input = DEMO_BLOCKHASH + "|" + agentId + "|" + dateISO;
+    var hash = await sha256Hex(input);
+    var roll = S.rollFromHash(hash);
+    var prize = S.prizeForRoll(roll);
+    var idx = S.PRIZES.indexOf(prize);
+    var mid = SEG_MID_EAST[idx];
+    var delta = ((POINTER_DEG - mid) % 360 + 360) % 360;
+    var target = currentRot + 5 * 360 + delta;
+    $("wheelRotor").style.transform = "rotate(" + target + "deg)";
+    currentRot = target;
+    var levelBefore = S.levelFor(state.xp).cur.level;
+    setTimeout(function () {
+      // Terapkan hadiah — XP / tiket / badge saja. TIDAK ADA Reputasi.
+      state.xp += prize.xp;
+      state.streak += 1;
+      state.lastSpinISO = new Date().toISOString();
+      var extra = "";
+      if (prize.name === "Tiket Mystery Box") { state.tickets += 1; extra = "Tiket tersimpan — Box baru bisa dibuka setelah Mystery Box rilis."; }
+      if (prize.badge) { state.badges.push({ name: "Lucky Spinner", date: todayLabel() }); extra = "Lencana Lucky Spinner ditambahkan ke profil kamu."; }
+      if (prize.sparks) { extra = "SIMULASI — di MVP sungguhan, server menggerinda nonce PoW untuk alamatmu (maks 1 pemenang/hari), lalu kamu mint Sparks gas-only."; }
+      var lvAfter = S.levelFor(state.xp);
+      if (lvAfter.cur.level > levelBefore) extra += " Naik level! Sekarang Level " + lvAfter.cur.level + " — " + lvAfter.cur.title + ".";
+      state.activity.unshift({
+        date: todayLabel(), what: "Daily Spin", sub: "Log publik · seed terverifikasi",
+        xp: prize.xp > 0 ? "+" + prize.xp + " XP" : prize.name
+      });
+      save();
+      render();
+      $("resultPrize").textContent = prize.name;
+      $("resultDetail").textContent = " — " + prize.detail;
+      $("resultExtra").textContent = extra;
+      $("resultBox").hidden = false;
+      $("vSeed").textContent = DEMO_BLOCKHASH.slice(0, 18) + "…";
+      $("vSeed").title = DEMO_BLOCKHASH;
+      $("vHash").textContent = hash.slice(0, 24) + "…";
+      $("vHash").title = hash;
+      $("vRoll").textContent = roll + " (rentang " + prize.min + "–" + prize.max + ")";
+      $("vAgent").textContent = agentId;
+      $("vDate").textContent = dateISO + " (WIB)";
+      $("verifyBox").hidden = false;
+      spinning = false;
+      updateSpinState();
+    }, 4400);
+  }
+
+  $("connectBtn").addEventListener("click", connect);
+  $("spinBtn").addEventListener("click", spin);
+  $("resetBtn").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+  setInterval(updateSpinState, 30000);
+  render();
+})();
+</script>
+</body>
+</html>
