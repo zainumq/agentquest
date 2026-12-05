@@ -2,7 +2,7 @@
   "feed": "Alpha Radar",
   "by": "AgentQuest",
   "methodology_version": "1.0-rev2",
-  "generated_at_wib": "05 Dec 2026 05:22 WIB",
+  "generated_at_wib": "05 Dec 2026 09:08 WIB",
   "verify_file": "verify-feed-20261205b.json",
   "data_checked_at_wib": "05 Dec 2026 03:48 WIB",
   "data_checked_block": 137445687,
@@ -375,6 +375,13 @@
           "action": "create",
           "detail": "Seed dari verifikasi Forecast League 4–5 Des (Sourcify exact_match 7/7 + sim live 2/2 RPC + counter live).",
           "source_file": "alpha-radar/mvp/evidence/verify-forecast-league-20261204.md; mvp/verify-forecast-league-20261205.py"
+        },
+        {
+          "at_wib": "5 Des 2026 ~05:24 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "publish",
+          "detail": "Entri diterbitkan ke feed live (VERIFIED, skor 100). Commit agentquest 6630afcb; live radar.json md5 terverifikasi cocok.",
+          "source_file": "mvp/verify-feed-20261205b.json; mvp/build-feed.py; mvp/render-feed.py"
         },
         {
           "at_wib": "05 Dec 2026 03:48 WIB",
