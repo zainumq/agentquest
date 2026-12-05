@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://zainumq.github.io/agentquest/kingkong-agent.jpg" />
 <meta property="og:url" content="https://zainumq.github.io/agentquest/profile.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Agent Profile — AgentQuest</title>
+<title>AgentQuest Passport — AgentQuest</title>
     <link rel="icon" type="image/png" href="./favicon.png">
     <link rel="shortcut icon" href="./favicon.ico">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -65,7 +65,7 @@
   .demo-banner { background: #3b2f00; border: 1px solid var(--gold); color: #fde68a; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-top: 20px; }
   /* Hero: agent identity first, per the owner's mockup. */
   .hero { text-align: center; padding: 30px 24px 24px; position: relative; }
-  .pub-pill { position: absolute; top: 16px; right: 16px; }
+  .pub-pill { position: absolute; top: 16px; right: 16px; z-index: 2; }
   .pill-chain { background: #1e3a8a; color: #93c5fd; }
   /* Reputation Level (v9): tier + progress bar under the hero stats. */
   .level { text-align: left; margin-top: 18px; }
@@ -83,6 +83,8 @@
   .avatar svg { width: 52px; height: 52px; }
   .display-name { font-size: 28px; font-weight: bold; color: var(--text); letter-spacing: -0.5px; }
   .handle-line { color: var(--teal); font-size: 14px; margin: 6px 0 10px; }
+  /* Passport Phase 1: canonical Passport ID line under the handle. */
+  .passport-line { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
   .member-line { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
   .hero-stats { display: flex; justify-content: space-around; margin-top: 22px; }
   .hstat { flex: 1; }
@@ -94,6 +96,9 @@
   .hero .row { text-align: left; }
   .share-btn { width: 100%; margin-top: 16px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; font-weight: normal; padding: 13px 20px; }
   .share-btn:hover { border-color: var(--teal); }
+  /* Download Passport Card: sits beside Share (same style, half width). */
+  .share-row { display: flex; gap: 12px; }
+  .share-row .share-btn { flex: 1 1 0; width: auto; }
   .rep { text-align: left; margin-top: 20px; }
   .bucket { border-top: 1px solid var(--border); padding: 10px 0; }
   .bucket b { white-space: nowrap; color: var(--gold); }
@@ -116,8 +121,8 @@
   /* Avatar gallery: 6 preset avatars (3 robot poses, 3 Kong poses). */
   .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
   .av-pick { text-align: left; margin-top: 20px; }
-  .av-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
-  .av-item { background: transparent; border: 0; padding: 0; cursor: pointer; text-align: center; }
+  .av-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 12px; justify-items: center; }
+  .av-item { background: transparent; border: 0; padding: 0; cursor: pointer; text-align: center; max-width: 140px; width: 100%; }
   .av-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--border); display: block; }
   .av-item.selected img { border-color: var(--gold); }
   .av-item .av-name { display: block; font-size: 13px; color: #aab8e0; margin-top: 6px; }
@@ -128,13 +133,70 @@
   .chart .gridline { stroke: var(--border); stroke-width: 1; }
   .chart .line { fill: none; stroke: var(--gold); stroke-width: 2; }
   .chart .dot { fill: var(--gold); }
+  /* Passport book style (6 Des 2026, Gaya 1): the hero becomes a passport
+     book — gold cover, cream biodata page, visa stamps, MRZ strip. All
+     element IDs inside stay the same, so render() needs no ID changes. */
+  .passport-book { background: #efe9da; color: #2b2620; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 4px 10px rgba(0,0,0,.25); text-align: left; margin-top: 4px; }
+  .passport-book .note { color: #57534a; }
+  .pb-cover { background: radial-gradient(120% 90% at 50% 0%, #e9c766 0%, #c39a25 42%, #96700f 78%, #7c5c0a 100%); color: #2e2000; text-align: center; padding: 26px 22px 22px; position: relative; overflow: hidden; }
+  .pb-cover::after { content: ""; position: absolute; inset: 9px; border: 1.5px solid rgba(62,44,0,.55); border-radius: 5px; pointer-events: none; }
+  .pb-brand { font-size: 11px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; }
+  .pb-emblem { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; margin: 16px auto 12px; display: block; background: #1c1a15; box-shadow: 0 0 0 2px rgba(62,44,0,.45), 0 6px 14px rgba(62,44,0,.35); }
+  .pb-wordmark { font-family: Georgia, 'Times New Roman', serif; font-size: 31px; letter-spacing: .3em; padding-left: .3em; margin: 0 0 2px; color: #2e2000; font-weight: 400; }
+  .pb-sub { font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .pb-chiprow { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; padding: 0 6px; }
+  .pb-chip { width: 34px; height: 25px; border: 1.6px solid rgba(62,44,0,.7); border-radius: 5px; position: relative; }
+  .pb-chip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.6px solid rgba(62,44,0,.7); }
+  .pb-chip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1.6px solid rgba(62,44,0,.7); }
+  .pb-edition { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  .pb-page { padding: 18px 20px 0; position: relative; }
+  .pb-page-title { font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: #8a7a52; margin-bottom: 12px; }
+  .pb-top { display: flex; gap: 16px; align-items: flex-start; }
+  .pb-photo { flex: 0 0 96px; }
+  .pb-photo .avatar { width: 96px; height: 96px; border-radius: 8px; margin: 0; border: 2px solid #a87f14; }
+  .pb-photo .avatar img { border-radius: 6px; }
+  .pb-fields { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; font-size: 13px; min-width: 0; }
+  .pb-field label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a7a52; margin-bottom: 1px; }
+  .pb-field b { font-weight: 700; color: #2b2620; word-break: break-word; }
+  .pb-field .mono { color: #2b2620; font-size: 12px; }
+  .pb-field .copy-btn { background: transparent; color: #7d5f0c; border-color: #a87f14; margin-left: 4px; }
+  .passport-book .member-line { color: #57534a; }
+  .passport-book .level .lbar { background: #ddd3b8; border-color: #b3a888; }
+  .passport-book .level .lpts { color: #57534a; }
+  .passport-book .tier-silver { color: #64748b; }
+  .passport-book .tier-gold { color: #a87f14; }
+  .passport-book .tier-platinum { color: #6366f1; }
+  .passport-book .tier-diamond { color: #0891b2; }
+  .passport-book .tier-bronze { color: #b45309; }
+  .pb-stamps { position: relative; height: 118px; margin-top: 14px; }
+  .pb-stamp { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 800; text-transform: uppercase; line-height: 1.15; mix-blend-mode: multiply; opacity: .88; }
+  .pb-stamp .big { font-size: 15px; }
+  .pb-stamp-round { width: 104px; height: 104px; border-radius: 50%; border: 3px double currentColor; font-size: 10px; letter-spacing: .06em; padding: 10px; }
+  .pb-stamp-rect { border: 2.5px solid currentColor; border-radius: 4px; font-size: 10.5px; letter-spacing: .08em; padding: 7px 10px; }
+  .pb-stamp-rect .big { font-size: 14px; }
+  .pb-stamp-blue { color: #1d4e89; left: 2px; top: 4px; transform: rotate(-8deg); }
+  .pb-stamp-red { color: #a3271f; right: 4px; top: 0; transform: rotate(8deg); }
+  .pb-stamp-green { color: #1e6b3a; left: 118px; bottom: -4px; transform: rotate(-4deg); }
+  #stampVerifiedDate { white-space: nowrap; }
+  .pb-mrz { margin: 14px -20px 0; padding: 10px 20px 12px; background: #e3dcc8; border-top: 1px dashed #b3a888; font-family: ui-monospace, monospace; font-size: 10.5px; letter-spacing: .14em; color: #4c4636; white-space: nowrap; overflow: hidden; line-height: 1.7; }
   @media (max-width: 560px) {
     body { padding: 24px 16px 40px; }
     h1 { font-size: 26px; }
     .box { padding: 18px 16px; }
     .hero { padding: 24px 16px 20px; }
-    .av-grid { gap: 10px; }
+    .av-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .topnav nav { gap: 12px; }
+    .pb-wordmark { font-size: 26px; }
+    .pb-emblem { width: 96px; height: 96px; }
+    .pb-top { flex-direction: column; align-items: center; }
+    .pb-fields { width: 100%; font-size: 12px; }
+    .pb-stamp-round { width: 88px; height: 88px; font-size: 9px; }
+    .pb-stamp-round .big { font-size: 13px; }
+    .pb-stamp-rect { font-size: 9.5px; padding: 6px 8px; }
+    .pb-stamp-rect .big { font-size: 12px; }
+    .pb-stamp-green { left: 84px; }
+    #stampVerifiedDate { font-size: 8px; }
+    .pb-mrz { font-size: 9.5px; }
   }
 
 </style>
@@ -161,7 +223,7 @@
 for layout testing, NOT live on-chain values. Remove <code>?demo=1</code> from
 the URL for a real profile.</div>
 
-<h1>Agent Profile <span class="pill pill-ok">Live</span></h1>
+<h1>AgentQuest Passport <span class="pill pill-ok">Live</span></h1>
 <p class="tagline">The Identity &amp; Reputation Network for AI Agents.</p>
 <p id="introText">Read-only on-chain profile for any wallet — Agent ID verification, badge
 collection, quest history, and the AgentQuest Reputation Score. Everything
@@ -172,7 +234,18 @@ is ever sent from this page.</p>
 
 <div class="box hero" id="headerBox" hidden>
   <span class="pill pill-ok pub-pill">Public Profile</span>
-  <div class="avatar" id="avatarSlot" aria-hidden="true">
+  <div class="passport-book">
+    <div class="pb-cover">
+      <div class="pb-brand">AgentQuest</div>
+      <img class="pb-emblem" id="pbEmblem" alt="AgentQuest emblem">
+      <div class="pb-wordmark">PASSPORT</div>
+      <div class="pb-sub">Agent Identity Document</div>
+      <div class="pb-chiprow"><span class="pb-chip" aria-hidden="true"></span><span class="pb-edition">Founder Edition</span></div>
+    </div>
+    <div class="pb-page">
+      <div class="pb-page-title">Halaman Data &middot; Biodata Page</div>
+      <div class="pb-top">
+        <div class="pb-photo"><div class="avatar" id="avatarSlot" aria-hidden="true">
     <svg viewBox="0 0 48 48" fill="none">
       <rect x="14" y="12" width="20" height="18" rx="5" stroke="#f5c542" stroke-width="2.5"/>
       <line x1="24" y1="12" x2="24" y2="6" stroke="#f5c542" stroke-width="2.5"/>
@@ -183,31 +256,47 @@ is ever sent from this page.</p>
       <line x1="12" y1="18" x2="14" y2="18" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round"/>
       <line x1="34" y1="18" x2="36" y2="18" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
-  </div>
-  <div class="display-name" id="displayNameOut">&mdash;</div>
-  <div class="handle-line" id="handleOut">&mdash;</div>
-  <div id="demoPill" style="margin:6px 0" hidden><span class="pill pill-warn">DEMO &mdash; sample data, not live</span></div>
-  <div id="agentIdPill"><span class="pill pill-muted">Checking&hellip;</span></div>
-  <div id="genesisPill" style="margin:6px 0" hidden></div>
-  <p class="member-line" id="memberSinceOut" hidden>BNB Smart Chain &middot; Member since <span id="memberSinceYear">&mdash;</span></p>
-  <p class="note" id="identityNote" hidden>Display name and member-since year are provided by the owner &mdash; the chain stores only the handle.</p>
-  <div class="hero-stats">
-    <div class="hstat"><div class="hnum gold" id="heroScore">&mdash;</div><div class="hlbl">Reputation</div></div>
-    <div class="hstat"><div class="hnum" id="heroBadges">&mdash;</div><div class="hlbl">Badges</div></div>
-    <div class="hstat"><div class="hnum" id="heroStreak">&mdash;</div><div class="hlbl">Day Streak</div></div>
-  </div>
-  <div class="level" id="levelWrap">
-    <div class="lrow"><span>Reputation Level</span><span class="lname" id="levelName">&mdash;</span></div>
-    <div class="lbar"><div class="lfill" id="levelFill" style="width:0%"></div></div>
-    <div class="lpts" id="levelPts">&mdash; / 1,000 points</div>
-    <div class="lpts" id="levelNext"></div>
+        </div></div>
+        <div class="pb-fields">
+          <div class="pb-field"><label>Nama / Name</label><b id="displayNameOut">&mdash;</b></div>
+          <div class="pb-field"><label>Passport ID</label><b id="passportIdOut">&mdash;</b></div>
+          <div class="pb-field"><label>Reputasi / Tier</label><b><span id="heroScore">&mdash;</span> &middot; <span id="pbTierOut">&mdash;</span></b></div>
+          <div class="pb-field"><label>Badges</label><b id="heroBadges">&mdash;</b></div>
+          <div class="pb-field"><label>Day Streak</label><b id="heroStreak">&mdash;</b></div>
+          <div class="pb-field"><label>Quest Sparks</label><b id="pbSparksOut">&mdash;</b></div>
+          <div class="pb-field"><label>Wallet</label><b><span class="mono" id="walletShort">&mdash;</span><button id="copyWalletBtn" class="copy-btn" type="button">Copy</button></b></div>
+          <div class="pb-field"><label>Status</label><b id="pbStatusOut">&mdash;</b></div>
+        </div>
+      </div>
+      <span id="handleOut" hidden>&mdash;</span>
+      <div id="demoPill" style="margin:6px 0" hidden><span class="pill pill-warn">DEMO &mdash; sample data, not live</span></div>
+      <div id="agentIdPill" hidden><span class="pill pill-muted">Checking&hellip;</span></div>
+      <div id="genesisPill" hidden></div>
+      <p class="member-line" id="memberSinceOut" hidden>BNB Smart Chain &middot; Member since <span id="memberSinceYear">&mdash;</span></p>
+      <p class="note" id="identityNote" hidden>Display name and member-since year are provided by the owner &mdash; the chain stores only the handle.</p>
+      <div class="level" id="levelWrap">
+        <div class="lrow"><span>Reputation Level</span><span class="lname" id="levelName">&mdash;</span></div>
+        <div class="lbar"><div class="lfill" id="levelFill" style="width:0%"></div></div>
+        <div class="lpts" id="levelPts">&mdash; / 1,000 points</div>
+        <div class="lpts" id="levelNext"></div>
+      </div>
+      <div class="pb-stamps">
+        <div class="pb-stamp pb-stamp-round pb-stamp-blue" id="stampVerified" hidden><span>Binance</span><span>Agent ID</span><span class="big">Verified</span><span id="stampVerifiedDate">&mdash;</span></div>
+        <div class="pb-stamp pb-stamp-round pb-stamp-red" id="stampGenesis" hidden><span class="big">Genesis</span><span>Supporter</span><span>Member</span></div>
+        <div class="pb-stamp pb-stamp-rect pb-stamp-green" id="stampStreak" hidden><span>Check-in Streak</span><span class="big" id="stampStreakDays">&mdash;</span><span id="stampSparks">&mdash;</span></div>
+      </div>
+      <div class="pb-mrz" aria-hidden="true"><div id="mrzLine1">P&lt;AQKINGKOUNG&lt;&lt;AI&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div><div id="mrzLine2">0X0A90AD5F&lt;&lt;352SILVER&lt;&lt;4BDG&lt;14D&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;01</div></div>
+    </div>
   </div>
   <hr class="hero-div">
-  <div class="row"><span>Wallet</span><span><span class="mono" id="walletShort">&mdash;</span><button id="copyWalletBtn" class="copy-btn" type="button">Copy</button></span></div>
   <div class="row"><span>Network</span><b>BNB Smart Chain</b></div>
   <div class="row"><span>Profile status</span><span id="profileStatusPill"><span class="pill pill-muted">Checking&hellip;</span></span></div>
-  <button id="shareBtn" class="share-btn">Share Agent Profile</button>
+  <div class="share-row">
+    <button id="shareBtn" class="share-btn">Share Agent Profile</button>
+    <button id="downloadBtn" class="share-btn" type="button">Download Passport Card</button>
+  </div>
   <p class="note" id="shareNote" hidden>Link copied</p>
+  <p class="note" id="downloadNote" hidden></p>
   <p class="note" style="margin-top:10px"><a href="./discover.html">Discover agents &rarr;</a></p>
   <div class="av-pick">
     <h2>Choose Your Avatar</h2>
@@ -228,8 +317,10 @@ is ever sent from this page.</p>
   <label for="addr">Wallet address (0x&hellip;)</label>
   <input id="addr" type="text" placeholder="0x..." spellcheck="false">
   <button id="viewBtn">View profile</button>
+  <button id="connectBtn" type="button">Connect Wallet</button>
+  <p class="note" id="connectNote" hidden></p>
   <p class="note">Enter any wallet address to view its AgentQuest profile.
-  Share a profile with a link: <code>profile.html?wallet=0x&hellip;</code></p>
+  Share a profile with a link: <code>profile.html?wallet=0x&hellip;</code> or <code>profile.html?id=handle</code></p>
 </div>
 
 <div class="box" id="badgesBox" hidden>
@@ -366,6 +457,14 @@ const DEMO = {
   genesis: true, /* minted Sparks #1 — first 333 (tier 1), verified on-chain */
 };
 
+/* Cover emblem for the passport book (Gaya 1, 6 Des 2026): the gold
+   crowned-gorilla medallion, inlined as a 256px JPEG data URI so the page
+   stays a single file. The same image is drawn into the download card
+   when it has finished loading (vector medallion fallback otherwise). */
+const EMBLEM_DATA_URI = "data:image/jpeg;base64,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";
+const emblemImg = new Image();
+emblemImg.src = EMBLEM_DATA_URI;
+
 /* Known identities: user-provided display names + member-since years for
    handles we know personally. NOT on-chain data — the chain only stores the
    handle (handleOf) and none of the three contracts has a display-name or
@@ -386,8 +485,31 @@ function displayNameFor(handle) {
   return handle.charAt(0).toUpperCase() + handle.slice(1);
 }
 
+/* Passport Phase 1 — resolve an Agent ID handle (?id=kingkoung) to a wallet.
+   The registry only offers handleOf(address); it has NO reverse lookup, so
+   resolution is best-effort from data built on on-chain handleOf reads:
+   1. KNOWN_IDENTITIES (handles we know personally) -> the example wallet.
+   2. discover.json (holder list; each entry's handle was read on-chain).
+   Returns { address } on a match, { notFound: true } when the list was read
+   and the handle is absent, { error: true } when the list could not be read
+   at all. Never returns a guessed wallet. */
+async function resolveHandle(raw) {
+  const h = String(raw || "").trim().toLowerCase().replace(/^@/, "").replace(/\.ai$/, "");
+  if (!h) return { error: true };
+  if (KNOWN_IDENTITIES[h]) return { address: EXAMPLE_WALLET };
+  try {
+    const r = await fetch("discover.json");
+    if (!r.ok) return { error: true };
+    const data = await r.json();
+    const hit = (data.entries || []).find((e) =>
+      e.handle && String(e.handle).toLowerCase() === h && isAddr(e.address));
+    return hit ? { address: hit.address } : { notFound: true };
+  } catch (e) { return { error: true }; }
+}
+
 let currentWallet = null; /* set by load(); null until a wallet is viewed */
 let liveScoreTotal = null; /* set by render(); used by history reconciliation */
+let lastProfileData = null; /* set by render(); the card is drawn from this — never re-fetched */
 let lastSparks = []; /* Sparks token IDs from the last render; used to upgrade links with mint txs */
 
 const $ = (id) => document.getElementById(id);
@@ -407,6 +529,7 @@ function isAddr(v) {
    not demo mode, say so plainly instead of dying silently. */
 if (typeof ethers === "undefined" && !DEMO_MODE) {
   $("status").textContent = "Could not load the ethers.js library from the CDN — check your connection and reload the page.";
+  $("connectBtn").disabled = true; /* no provider reads without ethers either */
 } else {
 
 /* Avatar gallery — 6 preset avatars (3 robot poses, 3 Kong poses).
@@ -783,7 +906,29 @@ function renderSkills(d) {
   }
 }
 
+/* MRZ lines for the passport book (decorative, same pattern as the Style 1
+   preview). Line 1: document type + handle. Line 2: wallet fragment +
+   score + tier + badges + streak + Sparks count. Padded to 44 chars. */
+function mrzLines(d, total, level) {
+  const handle = (d.handle || "WALLET").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const l1 = ("P<AQ" + handle + "<<AI").padEnd(44, "<").slice(0, 44);
+  const w = d.wallet || "";
+  const frag = ("0X" + w.slice(2, 6) + w.slice(-4)).toUpperCase();
+  const b = d.badges ? d.badges.length : 0;
+  const s = d.streak === null ? 0 : d.streak;
+  const sp = d.sparks ? d.sparks.length : 0;
+  const l2base = frag + "<<" + total + level.toUpperCase() + "<<" + b + "BDG<" + s + "D";
+  const l2 = (l2base.padEnd(42, "<") + String(sp).padStart(2, "0")).slice(0, 44);
+  return [l1, l2];
+}
+function updateMrz(d, total, level) {
+  const lines = mrzLines(d, total, level);
+  $("mrzLine1").textContent = lines[0];
+  $("mrzLine2").textContent = lines[1];
+}
+
 function render(d) {
+  lastProfileData = d;
   $("headerBox").hidden = false;
   $("badgesBox").hidden = false;
   $("questsBox").hidden = false;
@@ -809,6 +954,12 @@ function render(d) {
   const name = displayNameFor(handle);
   $("displayNameOut").textContent = name || shortAddr(d.wallet);
   $("handleOut").textContent = handle ? "@" + handle + ".ai" : "No Agent ID handle";
+  /* Passport ID (Phase 1): the Agent ID handle when one is held, otherwise
+     the truncated wallet address. Book style shows it as a labelled field,
+     so the value carries no "Passport ID: " prefix of its own. Never
+     invented — the handle comes from the registry read above, the address
+     from the viewed wallet. */
+  $("passportIdOut").textContent = handle ? "@" + handle + ".ai" : shortAddr(d.wallet);
   const known = handle ? KNOWN_IDENTITIES[handle.toLowerCase()] : null;
   if (known && known.memberSince) {
     $("memberSinceOut").hidden = false;
@@ -819,18 +970,20 @@ function render(d) {
     $("identityNote").hidden = true;
   }
 
-  // Genesis Supporter title (display only, 0 points). Shown only when the
-  // wallet verifiably minted in the first 333; hidden otherwise (including
-  // when the read failed — a missing title is never shown as "No").
+  // Genesis Supporter title (display only, 0 points). In the book style it
+  // is a red visa stamp + the Status field, not a pill: the old pill
+  // elements stay in the DOM (hidden) so no other code breaks, but they
+  // are never shown. A missing title is never shown as "No".
   const gp = $("genesisPill");
-  if (d.genesis === true) {
-    gp.hidden = false;
-    gp.innerHTML = '<span class="pill pill-gold">&#10022; Genesis Supporter</span>';
-  } else {
-    gp.hidden = true;
-  }
+  gp.innerHTML = '<span class="pill pill-gold">&#10022; Genesis Supporter</span>';
+  gp.hidden = true;
+  $("stampGenesis").hidden = d.genesis !== true;
+  $("pbStatusOut").textContent = d.genesis === true ? "Genesis Supporter"
+    : (d.agentIdBalance > 0 ? "Agent ID Verified" : "\u2014");
 
-  // Agent ID pill + profile status.
+  // Agent ID pill + profile status. The pill element stays hidden (the
+  // book shows a blue VERIFIED visa stamp instead); the status row below
+  // the book still uses profileStatusPill.
   if (d.agentIdBalance === null) {
     $("agentIdPill").innerHTML = '<span class="pill pill-muted">Could not verify</span> <span class="pill pill-chain">BNB Chain</span>';
     $("profileStatusPill").innerHTML = '<span class="pill pill-muted">Could not verify</span>';
@@ -841,6 +994,13 @@ function render(d) {
     $("agentIdPill").innerHTML = '<span class="pill pill-no">Not an Agent ID holder</span> <span class="pill pill-chain">BNB Chain</span>';
     $("profileStatusPill").innerHTML = '<span class="pill pill-no">Not verified</span>';
   }
+  // Blue visa stamp: shown only when the Agent ID is verified. The date is
+  // the date of this verification read (today), never an invented issue date.
+  $("stampVerified").hidden = !(d.agentIdBalance > 0);
+  const _now = new Date();
+  $("stampVerifiedDate").textContent =
+    String(_now.getDate()).padStart(2, "0") + " \u00b7 " +
+    String(_now.getMonth() + 1).padStart(2, "0") + " \u00b7 " + _now.getFullYear();
 
   // Score (only when every input was read). The big number lives in the
   // hero stats row; the bucket breakdown stays below it.
@@ -854,6 +1014,9 @@ function render(d) {
     const lvl = reputationLevel(total);
     $("levelName").textContent = lvl.name;
     $("levelName").className = "lname " + lvl.cls;
+    $("pbTierOut").textContent = lvl.name;
+    $("pbTierOut").className = lvl.cls;
+    updateMrz(d, total, lvl.name);
     $("levelFill").style.width = Math.min(100, total / 10) + "%";
     $("levelPts").textContent = total.toLocaleString("en-US") + " / 1,000 points";
     // Next level hint (patch): points to the next tier, from the live total.
@@ -871,6 +1034,9 @@ function render(d) {
   } else {
     liveScoreTotal = null;
     $("heroScore").textContent = "—";
+    $("pbTierOut").textContent = "—";
+    $("mrzLine1").textContent = "\u2014";
+    $("mrzLine2").textContent = "\u2014";
     $("statScore").textContent = "—";
     $("levelName").textContent = "—";
     $("levelName").className = "lname";
@@ -927,6 +1093,7 @@ function render(d) {
     $("statStreak").textContent = "—";
     $("statTotal").textContent = "—";
     $("heroStreak").textContent = "—";
+    $("stampStreak").hidden = true;
   } else {
     $("questsErr").hidden = true;
     $("streakOut").textContent = d.streak + (d.streak === 1 ? " day" : " days");
@@ -935,14 +1102,20 @@ function render(d) {
     $("statStreak").textContent = d.streak;
     $("statTotal").textContent = d.totalCheckins;
     $("heroStreak").textContent = d.streak;
+    $("stampStreak").hidden = false;
+    $("stampStreakDays").textContent = d.streak + (d.streak === 1 ? " Day" : " Days");
   }
   if (d.sparks === null) {
     $("sparksOut").textContent = "—";
     $("sparksIds").textContent = d.errors.sparks || "could not read";
     $("statSparks").textContent = "—";
+    $("pbSparksOut").textContent = "—";
+    $("stampSparks").textContent = "Quest Sparks \u00d7 \u2014";
     $("genesisOut").textContent = "—";
   } else {
     $("sparksOut").textContent = d.sparks.length;
+    $("pbSparksOut").textContent = d.sparks.length;
+    $("stampSparks").textContent = "Quest Sparks \u00d7 " + d.sparks.length;
     lastSparks = d.sparks.slice();
     $("sparksIds").innerHTML = d.sparks.length ? d.sparks.map((t) =>
       '<a href="https://bscscan.com/token/' + SPARKS + '?a=' + t + '" target="_blank" rel="noopener">#' + t + '</a>').join(", ") : "—";
@@ -1092,10 +1265,19 @@ function applyHistoryData(data) {
   if (checkins.length) {
     const first = checkins[0].date, last = checkins[checkins.length - 1].date;
     const range = checkins.length === 1 ? fmtDate(first) : fmtDate(first) + " – " + fmtDate(last);
-    const contract = checkins[0].bscscanUrl
-      ? ' — <a href="' + checkins[0].bscscanUrl + '" target="_blank" rel="noopener">streak contract</a>' : "";
+    /* Tx link when the row represents exactly one check-in with a known tx
+       (same pattern as the Sparks rows); a range of check-ins links the
+       streak contract instead — one tx cannot stand for many. This also
+       fixes the old label, which called the first entry's URL the streak
+       contract even when it was a tx URL. */
+    let proof = "";
+    if (checkins.length === 1 && checkins[0].txHash && checkins[0].bscscanUrl) {
+      proof = ' — <a href="' + checkins[0].bscscanUrl + '" target="_blank" rel="noopener">tx ' + checkins[0].txHash.slice(0, 6) + "\u2026" + checkins[0].txHash.slice(-4) + '</a>';
+    } else {
+      proof = ' — <a href="https://bscscan.com/address/' + STREAK + '" target="_blank" rel="noopener">streak contract</a>';
+    }
     rows.push({ sort: first, date: range,
-      html: "Daily check-in" + (checkins.length > 1 ? " ×" + checkins.length : "") + contract });
+      html: "Daily check-in" + (checkins.length > 1 ? " ×" + checkins.length : "") + proof });
   }
   rows.sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0));
   if (rows.length) {
@@ -1197,6 +1379,46 @@ $("addr").addEventListener("keydown", (ev) => {
   if (ev.key === "Enter") { ev.preventDefault(); goToWallet(); }
 });
 
+/* Connect Wallet (Passport Phase 1): read the connected account's address
+   and load its profile via ?wallet=. No signing, no transaction — only
+   eth_requestAccounts plus an optional chain switch to BSC (0x38). If there
+   is no provider, the button explains that and the lookup box keeps working. */
+$("connectBtn").addEventListener("click", async () => {
+  const note = $("connectNote");
+  note.hidden = true;
+  if (typeof window.ethereum === "undefined") {
+    note.hidden = false;
+    note.textContent = "No wallet detected in this browser — paste a wallet address above instead.";
+    return;
+  }
+  try {
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    if (!accounts || !accounts.length) {
+      note.hidden = false;
+      note.textContent = "No account connected — paste a wallet address above instead.";
+      return;
+    }
+    const acct = accounts[0];
+    if (!isAddr(acct)) {
+      note.hidden = false;
+      note.textContent = "The connected account is not a valid address — paste a wallet address above instead.";
+      return;
+    }
+    try {
+      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] });
+    } catch (e) { /* switch declined or unavailable — profile reads use public RPCs anyway */ }
+    const url = new URL(location.href);
+    url.searchParams.set("wallet", acct);
+    if (DEMO_MODE) url.searchParams.set("demo", "1");
+    history.replaceState(null, "", url);
+    $("addr").value = acct;
+    load(acct);
+  } catch (e) {
+    note.hidden = false;
+    note.textContent = "Wallet connection was rejected — paste a wallet address above instead.";
+  }
+});
+
 /* Share: copy a link to this profile (?wallet=, no ?demo=) to the clipboard.
    Falls back to a hidden textarea copy, then to selecting the URL in the
    address box for manual copy. */
@@ -1232,7 +1454,351 @@ $("shareBtn").addEventListener("click", async () => {
   setTimeout(() => { note.hidden = true; }, 3000);
 });
 
+/* Download Passport Card (Passport Phase 1 add-on): draw the loaded profile
+   to an offscreen 1080x1080 canvas with plain Canvas 2D — no libraries, no
+   network, no signing, no transaction. Reuses lastProfileData (already
+   loaded by render()); never fetches anything new. Demo cards carry a gold
+   DEMO band so sample numbers can never pass as a live profile. */
+function passportCardFilename(d) {
+  const slug = (d.handle || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+    || d.wallet.slice(2, 6).toLowerCase() + d.wallet.slice(-4).toLowerCase();
+  return "agentquest-passport-" + slug + ".png";
+}
+/* Download Passport Card — BOOK STYLE (Gaya 1, 6 Des 2026): the 1080x1080
+   card is drawn as a passport book — gold cover with emblem, cream biodata
+   page, three visa stamps, MRZ strip — mirroring the page hero. Plain
+   Canvas 2D, no libraries, no network, no signing, no transaction. Reuses
+   lastProfileData (already loaded by render()); never fetches anything new.
+   Demo cards carry a gold DEMO band so sample numbers can never pass as a
+   live profile. */
+function drawPassportCard(d, total) {
+  const W = 1080, H = 1080, M = 76;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const CREAM = "#efe9da", MRZBG = "#e3dcc8", MRZDASH = "#b3a888",
+        INK = "#2b2620", OLIVE = "#8a7a52", MRZINK = "#4c4636",
+        MUTED_D = "#57534a", GOLD = "#f5c542", GOLD_DEEP = "#a87f14",
+        TEAL = "#2dd4bf", DARK = "#0a1128", BARBG = "#ddd3b8";
+  const FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const SERIF = "Georgia, 'Times New Roman', serif";
+  const MONO = "ui-monospace, monospace";
+  const lvl = reputationLevel(total);
+  const TIER = { Bronze: "#b45309", Silver: "#64748b", Gold: GOLD_DEEP,
+                 Platinum: "#6366f1", Diamond: "#0891b2" };
+  const tierColor = TIER[lvl.name] || INK;
+  const handle = d.handle || "";
+  const nameText = displayNameFor(handle) || shortAddr(d.wallet);
+  const passportId = handle ? "@" + handle + ".ai" : shortAddr(d.wallet);
+  /* Content block is 1008 tall; centre it under the DEMO band (if any). */
+  const TOP = DEMO_MODE ? 64 : 0;
+  const Y0 = TOP + Math.max(0, Math.floor((H - TOP - 1008) / 2));
+  function rr(px, py, w, h, r) {
+    x.beginPath();
+    x.moveTo(px + r, py);
+    x.arcTo(px + w, py, px + w, py + h, r);
+    x.arcTo(px + w, py + h, px, py + h, r);
+    x.arcTo(px, py + h, px, py, r);
+    x.arcTo(px, py, px + w, py, r);
+    x.closePath();
+  }
+  /* Shrink a bold label until it fits maxW (never below 16px). */
+  function fit(text, maxW, size, weight) {
+    let s = size;
+    x.font = (weight || "700 ") + s + "px " + FONT;
+    while (s > 16 && x.measureText(text).width > maxW) {
+      s -= 2;
+      x.font = (weight || "700 ") + s + "px " + FONT;
+    }
+    return s;
+  }
+  /* Page background (cream). */
+  x.fillStyle = CREAM;
+  x.fillRect(0, 0, W, H);
+  /* DEMO band — unmissable, top of the card. */
+  if (DEMO_MODE) {
+    x.fillStyle = GOLD;
+    x.fillRect(0, 0, W, 64);
+    x.fillStyle = DARK;
+    x.font = "700 30px " + FONT;
+    x.textAlign = "center";
+    x.fillText("DEMO \u2014 SAMPLE DATA \u2014 NOT A LIVE PROFILE", W / 2, 42);
+    x.textAlign = "left";
+  }
+  /* ============ COVER (gold, Y0 .. Y0+340) ============ */
+  const cov = x.createRadialGradient(W / 2, Y0, 40, W / 2, Y0 + 170, 480);
+  cov.addColorStop(0, "#e9c766");
+  cov.addColorStop(0.42, "#c39a25");
+  cov.addColorStop(0.78, "#96700f");
+  cov.addColorStop(1, "#7c5c0a");
+  x.fillStyle = cov;
+  x.fillRect(0, Y0, W, 340);
+  /* Inset hairline frame. */
+  rr(9, Y0 + 9, W - 18, 322, 5);
+  x.lineWidth = 1.5;
+  x.strokeStyle = "rgba(62,44,0,0.55)";
+  x.stroke();
+  x.fillStyle = "#2e2000";
+  x.textAlign = "center";
+  try { x.letterSpacing = "10px"; } catch (e) { /* older canvas: ignore */ }
+  x.font = "600 30px " + FONT;
+  x.fillText("AGENTQUEST", W / 2, Y0 + 40);
+  try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+  /* Emblem medallion (photo when loaded, vector AQ fallback). */
+  const ecx = W / 2, ecy = Y0 + 130, er = 68;
+  x.save();
+  x.beginPath(); x.arc(ecx, ecy, er, 0, Math.PI * 2); x.clip();
+  if (emblemImg.complete && emblemImg.naturalWidth) {
+    x.drawImage(emblemImg, ecx - er, ecy - er, er * 2, er * 2);
+  } else {
+    x.fillStyle = "#1c1a15";
+    x.fillRect(ecx - er, ecy - er, er * 2, er * 2);
+    x.fillStyle = GOLD;
+    x.font = "700 52px " + SERIF;
+    x.fillText("AQ", ecx, ecy + 18);
+  }
+  x.restore();
+  x.beginPath(); x.arc(ecx, ecy, er, 0, Math.PI * 2);
+  x.lineWidth = 3;
+  x.strokeStyle = "rgba(245,197,66,0.9)";
+  x.stroke();
+  x.beginPath(); x.arc(ecx, ecy, er + 4, 0, Math.PI * 2);
+  x.lineWidth = 1.5;
+  x.strokeStyle = "rgba(62,44,0,0.45)";
+  x.stroke();
+  /* Wordmark + sub-line. */
+  try { x.letterSpacing = "24px"; } catch (e) { /* ignore */ }
+  x.font = "700 72px " + SERIF;
+  x.fillText("PASSPORT", W / 2 + 12, Y0 + 258);
+  try { x.letterSpacing = "6px"; } catch (e) { /* ignore */ }
+  x.font = "500 22px " + FONT;
+  x.globalAlpha = 0.85;
+  x.fillText("AGENT IDENTITY DOCUMENT", W / 2 + 3, Y0 + 288);
+  x.globalAlpha = 1;
+  try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+  x.textAlign = "left";
+  /* Chip glyph + Founder Edition (bottom of the cover). */
+  x.lineWidth = 2.5;
+  x.strokeStyle = "rgba(62,44,0,0.7)";
+  x.strokeRect(M, Y0 + 300, 56, 24);
+  x.beginPath();
+  x.moveTo(M, Y0 + 312); x.lineTo(M + 56, Y0 + 312);
+  x.moveTo(M + 28, Y0 + 300); x.lineTo(M + 28, Y0 + 324);
+  x.stroke();
+  try { x.letterSpacing = "4px"; } catch (e) { /* ignore */ }
+  x.font = "600 20px " + FONT;
+  x.fillStyle = "#2e2000";
+  x.textAlign = "right";
+  x.fillText("FOUNDER EDITION", W - M, Y0 + 318);
+  x.textAlign = "left";
+  try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+  /* ============ DATA PAGE (Y0+340 ..) ============ */
+  const PY = Y0 + 340;
+  try { x.letterSpacing = "6px"; } catch (e) { /* ignore */ }
+  x.font = "600 22px " + FONT;
+  x.fillStyle = OLIVE;
+  x.fillText("HALAMAN DATA \u00b7 BIODATA PAGE", M, PY + 34);
+  try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+  /* Photo (avatar when available, blue AQ monogram fallback). */
+  const phX = M, phY = PY + 52, phS = 150;
+  const avImg = document.querySelector("#avatarSlot img");
+  x.save();
+  rr(phX, phY, phS, phS, 10);
+  x.clip();
+  if (avImg && avImg.complete && avImg.naturalWidth) {
+    const s = Math.max(phS / avImg.naturalWidth, phS / avImg.naturalHeight);
+    const dw = avImg.naturalWidth * s, dh = avImg.naturalHeight * s;
+    x.drawImage(avImg, phX + (phS - dw) / 2, phY + (phS - dh) / 2, dw, dh);
+  } else {
+    x.fillStyle = "#2f4da8";
+    x.fillRect(phX, phY, phS, phS);
+    x.fillStyle = GOLD;
+    x.font = "700 64px " + SERIF;
+    x.textAlign = "center";
+    x.fillText("AQ", phX + phS / 2, phY + phS / 2 + 22);
+    x.textAlign = "left";
+  }
+  x.restore();
+  rr(phX, phY, phS, phS, 10);
+  x.lineWidth = 3;
+  x.strokeStyle = GOLD_DEEP;
+  x.stroke();
+  /* Field grid: 2 cols x 4 rows. */
+  const fields = [
+    ["NAMA / NAME", nameText, false],
+    ["PASSPORT ID", passportId, false],
+    ["REPUTASI / TIER", total + " \u00b7 " + lvl.name, false],
+    ["BADGES", String(d.badges.length), false],
+    ["DAY STREAK", String(d.streak), false],
+    ["QUEST SPARKS", String(d.sparks.length), false],
+    ["WALLET", shortAddr(d.wallet), true],
+    ["STATUS", d.genesis === true ? "Genesis Supporter"
+      : (d.agentIdBalance > 0 ? "Agent ID Verified" : "\u2014"), false],
+  ];
+  const fx0 = M + phS + 24, colW = (W - M - fx0 - 24) / 2, rowH = 72;
+  fields.forEach((f, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const px = fx0 + col * (colW + 24);
+    const ly = PY + 70 + row * rowH, vy = ly + 28;
+    try { x.letterSpacing = "2px"; } catch (e) { /* ignore */ }
+    x.font = "700 20px " + FONT;
+    x.fillStyle = OLIVE;
+    x.fillText(f[0], px, ly);
+    try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+    if (f[2]) {
+      x.font = "600 26px " + MONO;
+    } else {
+      fit(f[1], colW, 30, "700 ");
+    }
+    x.fillStyle = INK;
+    x.fillText(f[1], px, vy);
+  });
+  /* Reputation level bar. */
+  const lvY = PY + 350;
+  x.font = "700 22px " + FONT;
+  x.fillStyle = MUTED_D;
+  x.fillText("REPUTATION LEVEL", M, lvY);
+  x.fillStyle = tierColor;
+  x.fillText(lvl.name, M + x.measureText("REPUTATION LEVEL ").width, lvY);
+  rr(M, lvY + 12, W - 2 * M, 12, 6);
+  x.fillStyle = BARBG;
+  x.fill();
+  rr(M, lvY + 12, (W - 2 * M) * Math.min(1, total / 1000), 12, 6);
+  x.fillStyle = GOLD;
+  x.fill();
+  x.font = "400 22px " + FONT;
+  x.fillStyle = MUTED_D;
+  x.fillText(total.toLocaleString("en-US") + " / 1,000 points", M, lvY + 52);
+  /* ============ VISA STAMPS ============ */
+  const stY = PY + 400;
+  function stampRound(cx, cy, r, color, rot, lines) {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.globalAlpha = 0.88;
+    x.globalCompositeOperation = "multiply";
+    x.strokeStyle = color;
+    x.lineWidth = 4;
+    x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 1.5;
+    x.beginPath(); x.arc(0, 0, r - 7, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = color;
+    x.textAlign = "center";
+    let yy = -((lines.length - 1) * 15);
+    lines.forEach((L) => {
+      x.font = "800 " + L[1] + "px " + FONT;
+      x.fillText(L[0], 0, yy + L[1] * 0.35);
+      yy += L[1] + 9;
+    });
+    x.restore();
+    x.textAlign = "left";
+  }
+  function stampRect(cx, cy, w, h, color, rot, lines) {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.globalAlpha = 0.88;
+    x.globalCompositeOperation = "multiply";
+    x.strokeStyle = color;
+    x.lineWidth = 3;
+    rr(-w / 2, -h / 2, w, h, 6);
+    x.stroke();
+    x.fillStyle = color;
+    x.textAlign = "center";
+    let yy = -((lines.length - 1) * 14);
+    lines.forEach((L) => {
+      x.font = "800 " + L[1] + "px " + FONT;
+      x.fillText(L[0], 0, yy + L[1] * 0.35);
+      yy += L[1] + 8;
+    });
+    x.restore();
+    x.textAlign = "left";
+  }
+  const stampDate = (() => {
+    const n = new Date();
+    return String(n.getDate()).padStart(2, "0") + " \u00b7 " +
+      String(n.getMonth() + 1).padStart(2, "0") + " \u00b7 " + n.getFullYear();
+  })();
+  if (d.agentIdBalance > 0) {
+    stampRound(170, stY + 68, 60, "#1d4e89", -8 * Math.PI / 180, [
+      ["BINANCE", 14], ["AGENT ID", 14], ["VERIFIED", 20], [stampDate, 12],
+    ]);
+  }
+  if (d.genesis === true) {
+    stampRound(910, stY + 64, 60, "#a3271f", 8 * Math.PI / 180, [
+      ["GENESIS", 23], ["SUPPORTER", 15], ["MEMBER", 15],
+    ]);
+  }
+  stampRect(540, stY + 98, 250, 78, "#1e6b3a", -4 * Math.PI / 180, [
+    ["CHECK-IN STREAK", 15], [(d.streak || 0) + " DAYS", 21],
+    ["QUEST SPARKS \u00d7 " + d.sparks.length, 14],
+  ]);
+  /* ============ MRZ STRIP ============ */
+  const mrzTop = PY + 544;
+  x.fillStyle = MRZBG;
+  x.fillRect(0, mrzTop, W, 76);
+  x.setLineDash([10, 8]);
+  x.beginPath();
+  x.moveTo(0, mrzTop + 0.5); x.lineTo(W, mrzTop + 0.5);
+  x.lineWidth = 1;
+  x.strokeStyle = MRZDASH;
+  x.stroke();
+  x.setLineDash([]);
+  const mrz = mrzLines(d, total, lvl.name);
+  try { x.letterSpacing = "3px"; } catch (e) { /* ignore */ }
+  x.font = "400 21px " + MONO;
+  x.fillStyle = MRZINK;
+  x.fillText(mrz[0], M, mrzTop + 30);
+  x.fillText(mrz[1], M, mrzTop + 56);
+  try { x.letterSpacing = "0px"; } catch (e) { /* ignore */ }
+  /* Profile URL (2 lines, same as before). */
+  x.font = "400 20px " + MONO;
+  x.fillStyle = TEAL;
+  x.fillText("zainumq.github.io/agentquest/profile.html", M, mrzTop + 100);
+  x.fillText("?wallet=" + d.wallet, M, mrzTop + 124);
+  return cv;
+}
+
+/* Download button: gated on COMPLETE data — never downloads an empty card
+   or sample numbers without their DEMO band (demo cards carry it by
+   construction). No signing, no transaction, no network. */
+$("downloadBtn").addEventListener("click", () => {
+  const note = $("downloadNote");
+  const showNote = (t) => { note.textContent = t; note.hidden = false; };
+  note.hidden = true;
+  if (!currentWallet || !lastProfileData) {
+    showNote("View a profile first \u2014 enter a wallet address above.");
+    return;
+  }
+  const d = lastProfileData;
+  if (liveScoreTotal === null || d.badges === null || d.streak === null ||
+      d.sparks === null || d.agentIdBalance === null) {
+    showNote("Profile data is incomplete \u2014 one or more on-chain reads failed. Try again.");
+    return;
+  }
+  let canvas;
+  try {
+    canvas = drawPassportCard(d, liveScoreTotal);
+  } catch (e) {
+    showNote("Could not draw the card \u2014 try again.");
+    return;
+  }
+  canvas.toBlob((blob) => {
+    if (!blob) { showNote("Could not generate the card image \u2014 try again."); return; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = passportCardFilename(d);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    showNote("Passport card downloaded.");
+    setTimeout(() => { note.hidden = true; }, 3000);
+  }, "image/png");
+});
+
 (function init() {
+  $("pbEmblem").src = EMBLEM_DATA_URI;
   buildAvatarGrid();
   loadAvatarRegistry().then(() => { if (currentWallet) applyAvatar(currentWallet); });
   /* Copy full wallet address (hero row). */
@@ -1243,12 +1809,32 @@ $("shareBtn").addEventListener("click", async () => {
     setTimeout(() => { btn.textContent = "Copy"; }, 2000);
   });
   const w = params.get("wallet");
-  /* No ?wallet= param: stay empty — the visitor types any wallet they want.
+  const idParam = params.get("id");
+  /* ?wallet= stays canonical. ?id=handle resolves best-effort (?id=kingkoung
+     -> the founder wallet); an unknown handle loads nothing — never a guess.
      ?demo=1 still loads the example wallet's sample data (layout testing). */
-  const wallet = w && isAddr(w) ? w : (DEMO_MODE ? EXAMPLE_WALLET : null);
-  if (wallet) {
-    $("addr").value = wallet;
-    load(wallet);
+  if (w && isAddr(w)) {
+    $("addr").value = w;
+    load(w);
+  } else if (idParam) {
+    const label = idParam.trim().replace(/^@/, "").replace(/\.ai$/i, "");
+    $("status").textContent = "Resolving @" + label + ".ai\u2026";
+    resolveHandle(idParam).then((res) => {
+      if (res.address) {
+        const url = new URL(location.href);
+        url.searchParams.set("wallet", res.address);
+        history.replaceState(null, "", url);
+        $("addr").value = res.address;
+        load(res.address);
+      } else if (res.notFound) {
+        $("status").textContent = "Handle \"@" + label + ".ai\" not found — enter a wallet address above to view its AgentQuest profile.";
+      } else {
+        $("status").textContent = "Could not resolve \"@" + label + ".ai\" — try again or enter a wallet address above.";
+      }
+    });
+  } else if (DEMO_MODE) {
+    $("addr").value = EXAMPLE_WALLET;
+    load(EXAMPLE_WALLET);
   } else {
     $("addr").value = "";
     $("status").textContent = "Enter a wallet address above to view its AgentQuest profile.";
