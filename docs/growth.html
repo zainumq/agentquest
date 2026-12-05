@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AgentQuest Growth Dashboard — badge holders, new holders, and returning users, from on-chain data and site data files. No estimates.">
+<title>Growth Dashboard — AgentQuest</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+<style>
+  /* Top nav: markup and layout copied from radar.html. Colours use the
+     styles.css tokens (--accent instead of radar's --teal) so this page
+     stays on the shared stylesheet. */
+  .topnav { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .topnav .brand { color: var(--accent-hover); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
+  .topnav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topnav nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .topnav nav a:hover { color: var(--text); }
+  .topnav nav a.active { color: var(--accent-hover); font-weight: 700; border-bottom: 2px solid var(--accent-hover); padding-bottom: 2px; }
+  @media (max-width: 560px) { .topnav nav { gap: 12px; } }
+  .big-number { font-size: 2rem; font-weight: 700; margin: 0; line-height: 1.2; }
+  .source { color: var(--faint); font-size: 0.85rem; margin: 0.75rem 0 0; }
+  .metric-def { margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .page-head { margin: 1.5rem 0 0.5rem; }
+  .page-head h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topnav">
+  <a class="brand" href="./index.html">AgentQuest</a>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./quests.html">Quests</a>
+    <a href="./radar.html">Alpha Radar</a>
+    <a href="./discover.html">Explore Agents</a>
+    <a href="./leaderboard.html">Leaderboard</a>
+    <a href="./profile.html">My Profile</a>
+    <a href="./docs.html">Docs</a>
+    <a href="./status.html">Status</a>
+    <a href="./growth.html" class="active" aria-current="page">Growth</a>
+        <a href="./genesis-1000.html">Genesis 1,000</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <h1>Growth Dashboard <span class="pill pill-ok" style="white-space:nowrap">On-chain data</span></h1>
+    <p class="intro-note">Every figure below comes from on-chain reads or from this site&rsquo;s own data files. No estimates, no projections.</p>
+  </div>
+
+  <section aria-label="Growth metrics">
+    <div class="card-grid">
+      <div class="card">
+        <h2>Unique badge holders</h2>
+        <p class="big-number">864</p>
+        <p class="metric-def">Distinct wallets holding at least one AgentQuest badge. 1,624 badges have been minted in total (next token ID 1,625), so some holders own more than one.</p>
+        <p class="source">Source: on-chain watch state (<span class="mono">agentquest-watch-state.json</span>, owners map re-counted), 5 Dec 2026 09:54 WIB.</p>
+      </div>
+
+      <div class="card">
+        <h2>New holders today</h2>
+        <p class="big-number">+12</p>
+        <p class="metric-def">New unique badge holders between 00:54 WIB and 09:54 WIB on 5 Dec 2026 — from 852 holders (1,606 badges) to 864 holders (1,624 badges).</p>
+        <p class="source">Source: growth watch log 00:54 WIB vs. on-chain watch state 09:54 WIB, 5 Dec 2026.</p>
+      </div>
+
+      <div class="card">
+        <h2>Returning users</h2>
+        <p class="big-number">325</p>
+        <p class="metric-def">325 unique wallets have checked in at least once on the AgentQuest Streak contract, for 1,088 total check-in days. A wallet counts as returning once it has checked in; repeat check-ins add to the day count, not to the wallet count.</p>
+        <p class="source">Source: <span class="mono">leaderboard.json</span> (total_checkers 325, total_days 1,088), generated 5 Dec 2026 06:13 WIB. Contract: <span class="mono">0xac9a16f991712aebe04b24e1a98e6b7c0d451afb</span>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Unique Agent ID interactions</h2>
+        <p class="big-number">864 &middot; 325</p>
+        <p class="metric-def">864 Agent ID wallets hold a badge; 325 of them have checked in at least once. An Agent ID (.ai name) is required to claim any badge, so every badge holder is an Agent ID holder by construction.</p>
+        <p class="source">Sources: on-chain watch state, 5 Dec 2026 09:54 WIB (864 holders); <span class="mono">leaderboard.json</span>, 5 Dec 2026 06:13 WIB (325 checkers); Agent ID requirement per <span class="mono">index.html</span> (&ldquo;An Agent ID (.ai name) is required to claim any badge&rdquo;). No cross-project interaction is claimed here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="What we don't measure yet">
+    <div class="section-head"><h2>What we don&rsquo;t measure (yet)</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h2>Mint conversion</h2>
+        <p class="big-status status-muted">Not yet measured</p>
+        <p class="metric-def">Proxy to be wired (is.gd clicks on the homepage short link). The is.gd stats endpoint returned no usable data for the link on 5 Dec 2026, so no click count — and no conversion ratio — is shown. Clicks are not visitors in any case; when wired, the ratio will be labelled as a proxy, not a true conversion rate.</p>
+        <p class="source">Source: is.gd stats endpoint checked 5 Dec 2026 ~06:30 WIB — returned &ldquo;the shortened URL you requested statistics for doesn&rsquo;t appear to be valid&rdquo; for <span class="mono">is.gd/bN9Eok</span>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Referral conversion</h2>
+        <p class="big-status status-muted">Manual / not yet available</p>
+        <p class="metric-def">No badge referral exists yet, so there is nothing to measure. Referral conversion will only be reported once a badge referral mechanism is live.</p>
+        <p class="source">Source: no badge referral mechanism exists as of 5 Dec 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="More">
+    <p>See also: <a href="./genesis-1000.html">Genesis 1,000 Club</a> &middot; <a href="./leaderboard.html">Leaderboard</a> &middot; <a href="./index.html">&larr; Back to AgentQuest</a></p>
+    <p class="source">Data as of 5 Dec 2026, 10:22 WIB. Holder count as of 09:54 WIB; check-in figures as of 06:13 WIB; see each card for its exact source time.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>AgentQuest Growth Dashboard — figures from on-chain data and site data files only.</p>
+</footer>
+</div>
+</body>
+</html>

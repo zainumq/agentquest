@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Genesis 1,000 Club — an identity label for the first 1,000 AgentQuest badge holders, ordered by first badge minted. Not an NFT, not a reward.">
+<title>Genesis 1,000 Club — AgentQuest</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+<style>
+  /* Top nav: same block as radar.html, styled with styles.css tokens. */
+  .topnav { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .topnav .brand { color: var(--accent-hover); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
+  .topnav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topnav nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .topnav nav a:hover { color: var(--text); }
+  .topnav nav a.active { color: var(--accent-hover); font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  @media (max-width: 560px) { .topnav nav { gap: 12px; } }
+  .club-hero { margin-top: 1.5rem; }
+  .club-hero h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 6px; }
+  .club-hero h1 .gold { color: var(--gold, #f5c542); }
+  .tagline { font-size: 16px; font-style: italic; color: var(--muted); margin: 0 0 10px; }
+  .big-count { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0; }
+  .big-count .gold { color: var(--gold, #f5c542); }
+  .filter-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+  .filter-row input {
+    flex: 1; min-width: 220px; font: inherit; font-size: 0.95rem;
+    background: var(--bg-card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem;
+  }
+  .filter-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .leaderboard-table tbody tr:nth-child(even) { background: var(--bg-raised); }
+  .leaderboard-table td.rank { color: var(--gold, #f5c542); font-weight: 700; }
+  .err { color: var(--red); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topnav">
+  <a class="brand" href="./index.html">AgentQuest</a>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./quests.html">Quests</a>
+    <a href="./radar.html">Alpha Radar</a>
+    <a href="./discover.html">Explore Agents</a>
+    <a href="./leaderboard.html">Leaderboard</a>
+    <a href="./profile.html">My Profile</a>
+    <a href="./docs.html">Docs</a>
+    <a href="./status.html">Status</a>
+    <a href="./genesis-1000.html" class="active" aria-current="page">Genesis 1,000</a>
+        <a href="./growth.html">Growth</a>
+  </nav>
+</header>
+
+<main>
+  <div class="club-hero">
+    <h1>Genesis 1,000 Club</h1>
+    <p class="tagline">An identity label for the first 1,000 AgentQuest badge holders.</p>
+  </div>
+
+  <p>The Genesis 1,000 Club is an identity label for the first 1,000 wallets to hold an AgentQuest badge, ordered by the first badge each wallet minted. It is <strong>not an NFT</strong>, <strong>not a reward</strong>, and <strong>not a promise of anything</strong> — it is identity only: a public record of who was here first.</p>
+
+  <section aria-label="Club status">
+    <div class="card-grid">
+      <div class="card">
+        <h2>Club members</h2>
+        <p class="big-count"><span class="gold" id="statHolders">&mdash;</span> / 1,000 holders</p>
+        <p class="card-note"><span id="statSlots">&mdash;</span></p>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="clubProgress" style="width:0%; background: var(--gold, #f5c542);"></div></div>
+        <p class="card-note" id="updatedLine">Loading&hellip;</p>
+      </div>
+      <div class="card">
+        <h2>Badges counted</h2>
+        <p class="big-count" id="statBadges">&mdash;</p>
+        <p class="card-note">AgentQuest badges read on-chain (token IDs 1&ndash;1,615). A wallet joins the Club with its first badge; extra badges do not change its rank.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Club list">
+    <div class="section-head"><h2>The Club</h2><span class="pill pill-muted" id="countPill">859 members</span></div>
+    <p class="section-note">Ordered by first badge minted — rank 1 holds badge #1, rank 864 holds badge #1,624. Wallet addresses are shown shortened; full addresses are public on-chain data.</p>
+    <div class="filter-row">
+      <input type="search" id="filterInput" placeholder="Filter by wallet address or rank&hellip;" aria-label="Filter the Club list">
+      <span class="section-note" id="filterCount"></span>
+    </div>
+    <div class="table-scroll"><table class="leaderboard-table">
+      <thead><tr><th class="num">Rank</th><th>Wallet</th><th class="num">First badge (token #)</th></tr></thead>
+      <tbody id="clubBody"><tr><td colspan="3" class="empty-note">Loading the Club list&hellip;</td></tr></tbody>
+    </table></div>
+    <p class="err" id="clubErr" hidden>Could not load the Club list &mdash; the data file may be updating. Please reload the page.</p>
+  </section>
+
+  <section aria-label="How the list is built">
+    <div class="section-head"><h2>How the list is built</h2></div>
+    <p>Source: the hourly on-chain watch, which reads <span class="mono">ownerOf</span> for every AgentQuest badge token. <strong>1,615 / 1,615 tokens read, 0 missing.</strong> A wallet&rsquo;s Club rank is the lowest token ID it owns — first badge first. The list is rebuilt from the watch state file whenever it refreshes.</p>
+    <p id="methodLine">Spot-check: single-call <span class="mono">ownerOf</span> checks against the badge contract, verified on two BSC RPCs.</p>
+    <p class="section-note">Badge contract: <a class="mono" href="https://bscscan.com/address/0x26ad277193ff31bd086a47bf7b1d25a93573c989">0x26ad277193ff31bd086a47bf7b1d25a93573c989</a> (BSC). Data as of <span id="dataAsOf">&mdash;</span>.</p>
+    <p>See also: <a href="./growth.html">Growth Dashboard (growth.html)</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>AgentQuest &mdash; the Genesis 1,000 Club is an identity label only. Not an NFT, not a reward, not a promise of anything.</p>
+  <p class="footer-note"><a href="./index.html">&larr; Back to AgentQuest</a></p>
+</footer>
+</div>
+
+<script>
+  // Genesis 1,000 Club: renders from genesis-1000.json, same pattern as
+  // leaderboard.html — fetch, escape, render, show an error on failure.
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function shortAddr(a) { return a.slice(0, 6) + "\u2026" + a.slice(-4); }
+  var allEntries = [];
+
+  function renderList(filter) {
+    var q = (filter || "").trim().toLowerCase();
+    var rows = allEntries.filter(function (e) {
+      if (!q) return true;
+      return String(e.rank).indexOf(q) !== -1 ||
+        String(e.wallet).toLowerCase().indexOf(q) !== -1;
+    });
+    $("filterCount").textContent = q ? rows.length + " of " + allEntries.length + " shown" : "";
+    $("clubBody").innerHTML = rows.map(function (e) {
+      return "<tr><td class=\"num rank\">" + e.rank + "</td>" +
+        "<td><a class=\"mono\" href=\"./profile.html?wallet=" + esc(e.wallet) + "\">" + esc(shortAddr(e.wallet)) + "</a></td>" +
+        "<td class=\"num\">#" + e.first_badge + "</td></tr>";
+    }).join("") || "<tr><td colspan=\"3\" class=\"empty-note\">No members match that filter.</td></tr>";
+  }
+  $("filterInput").addEventListener("input", function () { renderList(this.value); });
+
+  fetch("./genesis-1000.json").then(function (r) {
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function (d) {
+    allEntries = (d.entries || []).slice();
+    allEntries.sort(function (a, b) { return a.rank - b.rank; });
+    var holders = d.total_holders != null ? d.total_holders : allEntries.length;
+    $("statHolders").textContent = holders.toLocaleString("en-US");
+    $("statSlots").textContent = (d.slots_open != null ? d.slots_open : 1000 - holders) +
+      " of 1,000 slots still open";
+    $("statBadges").textContent = (d.total_badges != null ? d.total_badges : "—").toLocaleString("en-US");
+    $("clubProgress").style.width = (holders / 10) + "%";
+    $("countPill").textContent = holders + " members";
+    $("updatedLine").textContent = "Data as of " + (d.data_as_of_wib || "—") +
+      " · Page generated " + (d.generated_at_wib || "—") + ".";
+    $("dataAsOf").textContent = d.data_as_of_wib || "—";
+    var sc = d.spot_check || {};
+    if (sc.tokens_checked) {
+      $("methodLine").innerHTML = "Spot-check: " + sc.tokens_checked + "/" + sc.tokens_checked +
+        " single-call <span class=\"mono\">ownerOf</span> checks matched the watch state on both BSC RPCs" +
+        (sc.checked_at_wib ? " (" + esc(sc.checked_at_wib) + ")" : "") +
+        " — tokens 1–5, 100, 200, 300, 500, 700, 900, 1100, 1200, 1300, 1500, 1611–1615.";
+    }
+    renderList("");
+  }).catch(function () {
+    $("clubErr").hidden = false;
+    $("clubBody").innerHTML = "";
+    $("updatedLine").textContent = "Could not load the Club data.";
+  });
+</script>
+</body>
+</html>
