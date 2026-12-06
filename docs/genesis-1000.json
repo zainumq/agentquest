@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-06T01:21:30.906154+00:00",
-  "generated_at_wib": "06 Dec 2026 08:21 WIB",
-  "data_as_of_wib": "06 Dec 2026 07:54 WIB",
+  "generated_at": "2026-12-06T03:45:52.160185+00:00",
+  "generated_at_wib": "06 Dec 2026 10:45 WIB",
+  "data_as_of_wib": "06 Dec 2026 09:54 WIB",
   "contract": "0x26ad277193ff31bd086a47bf7b1d25a93573c989",
-  "total_badges": 1651,
-  "total_holders": 885,
+  "total_badges": 1662,
+  "total_holders": 892,
   "club_size": 1000,
-  "slots_open": 115,
-  "tokens_read": "1651/1651",
+  "slots_open": 108,
+  "tokens_read": "1662/1662",
   "tokens_missing": 0,
   "spot_check": {
     "tokens_checked": 20,
@@ -4556,13 +4556,13 @@
       "rank": 756,
       "wallet": "0xfaf66a176738f0fc930d534b629b652868d7bfde",
       "first_badge": 1463,
-      "badges": 1
+      "badges": 3
     },
     {
       "rank": 757,
       "wallet": "0x604e03beb25f914957bfb273a14e4d41ac51f671",
       "first_badge": 1464,
-      "badges": 1
+      "badges": 3
     },
     {
       "rank": 758,
@@ -5330,6 +5330,48 @@
       "rank": 885,
       "wallet": "0xd761c6909b9e75c84ebd9a3e962018217b124e1b",
       "first_badge": 1651,
+      "badges": 1
+    },
+    {
+      "rank": 886,
+      "wallet": "0xfb1d4482780936857165abae5f0a8b25275627f0",
+      "first_badge": 1652,
+      "badges": 1
+    },
+    {
+      "rank": 887,
+      "wallet": "0x59515be90533b92ab3e45f30d6d61561c19d3b41",
+      "first_badge": 1653,
+      "badges": 1
+    },
+    {
+      "rank": 888,
+      "wallet": "0xa8fa4432c1490a72d26c68560e187b39d9056ca2",
+      "first_badge": 1658,
+      "badges": 1
+    },
+    {
+      "rank": 889,
+      "wallet": "0x93e9f4fe4d4e67dd5d42ae321577212475f87f48",
+      "first_badge": 1659,
+      "badges": 1
+    },
+    {
+      "rank": 890,
+      "wallet": "0x58c7ceccabd60a5f784e30a522b386a169c78175",
+      "first_badge": 1660,
+      "badges": 1
+    },
+    {
+      "rank": 891,
+      "wallet": "0x8d72376027ce3576c39dae6613f30dab8316de6c",
+      "first_badge": 1661,
+      "badges": 1
+    },
+    {
+      "rank": 892,
+      "wallet": "0xb86d21ed796ade81fa6bb260848a108a12294335",
+      "first_badge": 1662,
       "badges": 1
     }
   ]
