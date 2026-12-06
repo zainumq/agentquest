@@ -309,6 +309,7 @@ is ever sent from this page.</p>
     <div id="scoreBreakdown" style="margin-top:8px"></div>
     <p class="note" style="margin-top:10px"><b>How it&rsquo;s calculated:</b> Agent ID 100 &middot; Badges 50 each (max 200) &middot; Campaigns 30 per completed campaign (max 300) &middot; Consistency 3 per streak day (max 90) &middot; Partner Endorsement 20 per attestation received via AgentVouch (max 200) &middot; Community Contributions 25 per verified contribution (max 100) &middot; Quest Sparks 10 flat for holding &ge;1 (extras add 0). Quest Sparks are a transferable collection &mdash; the 10 points come from ownership, so they could be bought if a secondary market appears (none exists yet). Levels: Bronze 0&ndash;249 &middot; Silver 250&ndash;499 &middot; Gold 500&ndash;749 &middot; Platinum 750&ndash;999 &middot; Diamond 1,000.</p>
     <p class="note" style="margin-top:6px">The 300 pts of Campaigns is empty for everyone right now &mdash; campaigns launch Dec 2026. That&rsquo;s where most future points come from.</p>
+    <p class="note" style="margin-top:6px"><b>Reputation v3.0 (Preview)</b> &mdash; evidence-based scoring: every point carries its proof, partner points count distinct issuers only, and empty evidence scores zero. <a id="v3Link" href="./reputation-v3.html">See this wallet&rsquo;s v3.0 score &rarr;</a></p>
   </div>
 </div>
 
@@ -937,6 +938,8 @@ function render(d) {
   $("historyBox").hidden = false;
   renderSkills(d);
   $("walletShort").textContent = shortAddr(d.wallet);
+  // v3.0 preview link carries this wallet so the preview scores the same address.
+  const _v3 = $("v3Link"); if (_v3) _v3.href = "./reputation-v3.html?wallet=" + d.wallet;
   $("demoPill").hidden = !DEMO_MODE;
   applyAvatar(d.wallet);
   // History-driven sections are rebuilt by applyHistoryData() after the
