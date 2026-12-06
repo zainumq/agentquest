@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AgentQuest Reputation Score v3.0 — PREVIEW ONLY. Evidence-Based Reputation: every point carries its proof. v2.1 stays live; v3.0 is not live policy.">
+<meta name="robots" content="noindex, nofollow">
+<title>Reputation v3.0 (PREVIEW) — AgentQuest</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<script src="./ethers.umd.min.js"></script>
+<!-- ethers vendored locally (same 6.13.5 build profile.html loads from the
+     CDN) so this preview is self-contained and renders without a CDN. -->
+<script src="./reputation-v3.js"></script>
+<style>
+  :root {
+    --bg: #0c0f14;
+    --surface: #141a24;
+    --surface-2: #0f141d;
+    --border: #2a3444;
+    --text: #eef1f8;
+    --muted: #93a5c2;
+    --gold: #f5c542;
+    --accent: #6366f1;
+    --green: #22c55e;
+    --teal: #2dd4bf;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); max-width: 780px; margin: 0 auto; padding: 36px 20px 48px; line-height: 1.6; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 6px; }
+  h2 { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 12px; }
+  p, label { font-size: 14px; line-height: 1.6; }
+  a { color: var(--teal); }
+  code, .mono { color: var(--teal); word-break: break-all; font-family: ui-monospace, monospace; font-size: 13px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px 14px; margin: 6px 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: #fff; font-size: 14px; }
+  button { padding: 12px 22px; border: 0; border-radius: 10px; font-size: 15px; cursor: pointer; background: var(--teal); color: #052e28; font-weight: bold; }
+  button:disabled { opacity: .5; cursor: default; }
+  .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 22px; }
+  .note { color: var(--muted); font-size: 12px; }
+  .err { color: var(--red); font-size: 13px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 6px 0; }
+  .row b { font-weight: 600; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+  .pill-preview { background: #3b2f00; color: var(--gold); border: 1px solid var(--gold); }
+  .pill-live { background: #134e4a; color: #5eead4; }
+  .pill-warn { background: #431407; color: #fb923c; }
+  .pill-muted { background: #33415e; color: #e6ebf5; }
+  .preview-banner { background: #3b2f00; border: 1px solid var(--gold); color: #fde68a; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-top: 20px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .topnav .brand { color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
+  .topnav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topnav nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .topnav nav a:hover { color: var(--text); }
+  .score-hero { display: flex; gap: 16px; flex-wrap: wrap; }
+  .score-card { flex: 1 1 300px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .score-card.v3 { border-color: var(--gold); }
+  .score-num { font-size: 44px; font-weight: bold; line-height: 1; }
+  .score-num.gold { color: var(--gold); }
+  .tier-bronze { color: #d08a4e; }
+  .tier-silver { color: #cbd5e1; }
+  .tier-gold { color: var(--gold); }
+  .tier-platinum { color: #a5b4fc; }
+  .tier-diamond { color: #67e8f9; }
+  .lbar { height: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; margin: 10px 0 6px; overflow: hidden; }
+  .lfill { height: 100%; background: var(--gold); border-radius: 999px; }
+  .lfill.v21 { background: var(--teal); }
+  .bucket { border-top: 1px solid var(--border); padding: 12px 0; }
+  .bucket:first-child { border-top: 0; }
+  .bucket .brow { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bucket b { white-space: nowrap; color: var(--gold); }
+  .bucket .proof { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+  .bucket .proof .ok { color: var(--green); }
+  .bucket .proof .miss { color: #fb923c; }
+  .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .sim-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .sim-card .snum { font-size: 28px; font-weight: bold; }
+  .call { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; margin: 10px 0; }
+  .call p { margin: 4px 0; }
+  .gate { background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="./index.html">AgentQuest</a>
+  <nav>
+    <a href="./profile.html">My Profile (v2.1 live)</a>
+    <a href="./discover.html">Discover</a>
+    <a href="./radar.html">Alpha Radar</a>
+  </nav>
+</div>
+
+<div class="preview-banner">
+  <b>PREVIEW — Reputation v3.0 is NOT live policy.</b> This page computes a
+  v3.0 score from live on-chain reads so it can be reviewed before any
+  decision. <b>v2.1 stays live</b> (see the profile page). Nothing here
+  changes any score, contract, or ranking. Scores are display-only: they
+  are only meaningful on this canonical page — verify by re-reading the chain.
+</div>
+
+<h1 style="margin-top:20px">Reputation Score <span class="pill pill-preview">v3.0 PREVIEW</span></h1>
+<p style="color:var(--muted); font-style:italic; margin:0 0 10px">Evidence-Based Reputation — every point carries its proof. Points without evidence score 0.</p>
+
+<div class="box" style="margin-top:14px">
+  <h2>View a wallet</h2>
+  <label for="addr">Wallet address (0x&hellip;)</label>
+  <input id="addr" type="text" spellcheck="false">
+  <button id="viewBtn">View v3.0 preview</button>
+  <p class="note" id="status">Loading live reads&hellip;</p>
+  <p class="err" id="pageErr" hidden></p>
+</div>
+
+<div id="result" hidden>
+  <div class="box">
+    <h2>Score — <span class="pill pill-preview">v3.0 PREVIEW</span> vs <span class="pill pill-live">v2.1 LIVE</span></h2>
+    <div class="score-hero">
+      <div class="score-card v3">
+        <div style="font-size:13px; color:var(--muted)">v3.0 PREVIEW &middot; max 1,000</div>
+        <div class="score-num gold" id="v3Score">&mdash;</div>
+        <div style="font-size:16px; margin-top:4px"><b id="v3Level">&mdash;</b> <span class="note" id="v3Band"></span></div>
+        <div class="lbar"><div class="lfill" id="v3Bar" style="width:0%"></div></div>
+        <p class="note" id="v3Note"></p>
+      </div>
+      <div class="score-card">
+        <div style="font-size:13px; color:var(--muted)">v2.1 LIVE &middot; max 1,000</div>
+        <div class="score-num" id="v21Score">&mdash;</div>
+        <div style="font-size:16px; margin-top:4px"><b id="v21Level">&mdash;</b> <span class="note" id="v21Band"></span></div>
+        <div class="lbar"><div class="lfill v21" id="v21Bar" style="width:0%"></div></div>
+        <p class="note" id="v21Note"></p>
+      </div>
+    </div>
+    <p class="note" id="deltaNote" style="margin-top:12px"></p>
+    <p class="note" id="readNote"></p>
+    <div class="gate">
+      <b>Diamond gate (explicit rule):</b> max score without Verified Work is
+      <b>650</b> (100 + 200 + 150 + 50 + 0 + 150) — below the Diamond floor of
+      <b>800</b>. Diamond <i>requires</i> Verified Work points. The gate is
+      written as a rule so it survives future reweighting, not just implied
+      by today's arithmetic.
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>v3.0 buckets — <span class="pill pill-preview">PREVIEW</span></h2>
+    <div id="v3Buckets"></div>
+    <p class="note" style="margin-top:10px">Formula (proposal): Identity 100 &middot; Achievements 200 (50 &times; 4 badges) &middot; Reliability 150 (streak 90 + longevity 60 — check-in days outside the current streak, each day pays exactly once) &middot; Ecosystem 50 (Sparks 10 + Radar-VERIFIED holdings 40: 10 per distinct VERIFIED project held, cap 4) &middot; Verified Work 350 &middot; Partner 150 (15 per distinct issuer with evidence, cap 10). Holdings-based points can be bought if the NFT is transferable — stated plainly, same as Sparks.</p>
+  </div>
+
+  <div class="box">
+    <h2>Score + Proof — “Why should I trust this Agent?” <span class="pill pill-preview">PREVIEW</span></h2>
+    <p class="note">Every point below traces to a source. A mint transaction is proof of the event; a live read at a block is proof of current state. The Agent ID acquisition date is honestly <b>unverified</b> (bounded Oct 2026 only) — it is not invented.</p>
+    <div id="proofList"></div>
+  </div>
+
+  <div class="box">
+    <h2>v2.1 buckets (live, for comparison)</h2>
+    <div id="v21Buckets"></div>
+  </div>
+
+  <div class="box">
+    <h2>Simulations — computed by the same engine <span class="pill pill-preview">SIMULASI</span></h2>
+    <p class="note">Hypothetical wallets, clearly labeled. Nothing here is a claim about a real wallet.</p>
+    <div class="sim-grid" id="simGrid"></div>
+    <p class="note" id="ringNote" style="margin-top:12px"></p>
+  </div>
+
+  <div class="box">
+    <h2>Judgment calls — what this preview decided (changeable)</h2>
+    <div class="call"><p><b>1. Achievements split (200):</b> Badges 50 &times; 4, Agent ID NOT counted here — it already sits in Identity (100). The doc's open split is resolved this way; the alternative (Agent ID 50 + badges 150) makes badge points non-clean (37.5 each).</p></div>
+    <div class="call"><p><b>2. Reliability composition (150):</b> streak 90 + <b>longevity 60</b>, where longevity = min(totalCheckins &minus; streak, 60) &times; 1. Each check-in day pays exactly once: days inside the current streak pay via streak, older days outside the run pay via longevity. This REPLACES the first preview's tenure = min(totalCheckins, 60), which double-counted streak days (the same check-ins feeding two signals). totalCheckins is read live from the Streak contract (verified working 6 Dec 2026, 2/2 RPCs) — an older note claiming the getter reverts is contradicted by live reads.</p></div>
+    <div class="call"><p><b>3. Ecosystem 40 (defined, was pending):</b> 10 points per distinct Radar-VERIFIED project whose NFT the wallet holds (balanceOf &gt; 0 on that project's contract), cap 4 projects = 40. The VERIFIED list is re-read live from <code>radar.json</code> on every page load, so a newly VERIFIED Radar entry counts automatically. Honesty note, same as Sparks: holdings-based points can be bought if the NFT is transferable. Unreadable projects (balanceOf call fails) are listed explicitly and never counted.</p></div>
+    <div class="call"><p><b>4. Verified Work (350):</b> 0 for everyone until a verification pipeline exists. Kept as TARGET with the Diamond-gate rule above.</p></div>
+    <div class="call"><p><b>5. Partner (150):</b> 15 per DISTINCT issuer with evidence, cap 10. Self-endorse excluded; mutual-endorse ring flagged. Currently 0 for everyone — not wired (see below). Never a fabricated issuer count.</p></div>
+    <div class="call"><p><b>6. Level bands:</b> Bronze 0–199 · Silver 200–399 · Gold 400–599 · Platinum 600–799 · Diamond 800–1000 (v3.0 proposal). This re-labels existing users vs v2.1 bands (e.g. 364 is Silver under both; 240 would move Bronze &rarr; Silver). Needs explicit approval + communication before going live.</p></div>
+  </div>
+
+  <div class="box">
+    <h2>Partner wiring status <span class="pill pill-warn">BELUM DI-WIRING</span></h2>
+    <p class="note" id="vouchState"></p>
+    <p><b>What exists on-chain (AgentVouch graph 0x93271c&hellip;8E99, Sourcify exact_match):</b> per-category raw counts — <code>receivedCountOf(address, category)</code>, <code>givenCountOf(address)</code>, <code>totalActiveAttestations()</code>, <code>uniqueInteractors()</code>, plus <code>getAttestation(issuer, subject, category)</code> (evidenceHash, timestamp, active). What does <b>not</b> exist: any getter that lists <i>who</i> attested a subject — distinct-issuer counting is impossible from view calls alone.</p>
+    <p><b>Wiring plan (no contract change needed for options a–b):</b></p>
+    <p>(a) <b>Event-log indexer</b> (recommended): scan <code>AttestationCreated</code> events once, store issuer &rarr; subject &rarr; evidenceHash; recompute distinct issuers with evidence on each new event. Public BSC RPCs rate-limit <code>eth_getLogs</code>, so this needs a hosted indexer or the Etherscan V2 API (key required, never exposed in a public page).<br>
+    (b) <b>Off-chain attestation registry</b> (interim): curators record attestations + evidence URLs in a signed JSON (same pattern as <code>discover.json</code>), verified against <code>getAttestation()</code> per pair. Centralised, but auditable.<br>
+    (c) <b>Contract change</b> (not recommended now): add an issuer-list getter. Out of scope — v3.0 was approved with no contract changes.</p>
+    <p><b>Rules already set (P0, documented 27 Nov):</b> 1 issuer = 1 count per recipient (5 categories to the same person still = 15 pts, not 75); evidence mandatory (empty evidenceHash = 0); self-endorse excluded; revoke &rarr; score drops; mutual-endorse ring flagged.</p>
+    <p class="note">Attestation plan status (27 Nov draft, not executed): kingkoung has given 0 attestations; Harno65 (SYMPHONY) and jajal.agent are the two vouches with real work + evidence ready, pending handle confirmation and the founder's tx. Giving attestations does NOT raise the giver's own score — Partner counts what is RECEIVED.</p>
+  </div>
+
+  <p class="note" style="margin-top:16px">Contracts (BSC mainnet):
+  <a class="mono" href="https://bscscan.com/address/0x26ad277193ff31bd086a47bf7b1d25a93573c989" target="_blank" rel="noopener">AgentQuest 0x26ad&hellip;73c989</a> &middot;
+  <a class="mono" href="https://bscscan.com/address/0xac9a16f991712aebe04b24e1a98e6b7c0d451afb" target="_blank" rel="noopener">Streak 0xac9a&hellip;451afb</a> &middot;
+  <a class="mono" href="https://bscscan.com/address/0x20ef401acddb836e3576aade51f620f6a99631cb" target="_blank" rel="noopener">Quest Sparks 0x20ef&hellip;631cb</a> &middot;
+  <a class="mono" href="https://bscscan.com/address/0x60b9262456de011f7d15a54cdd8c48baaa8b022f" target="_blank" rel="noopener">Agent ID 0x60b9&hellip;022f</a> &middot;
+  <a class="mono" href="https://bscscan.com/address/0x93271c060ac7f3432921ae6225027aa5b2538e99" target="_blank" rel="noopener">AgentVouch 0x9327&hellip;8E99</a>.
+  This page reads live; if any read fails it shows “Score unavailable” instead of a false zero.</p>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const DEFAULT_WALLET = V3.EXAMPLE_WALLET;
+  $("addr").value = params.get("wallet") || DEFAULT_WALLET;
+
+  function isAddr(v) {
+    if (typeof ethers !== "undefined") return ethers.isAddress(v);
+    return /^0x[0-9a-fA-F]{40}$/.test(v);
+  }
+  function shortAddr(a) { return a.slice(0, 6) + "\u2026" + a.slice(-4); }
+  function bscTx(h) { return '<a class="mono" href="https://bscscan.com/tx/' + h + '" target="_blank" rel="noopener">' + h.slice(0, 10) + "\u2026" + h.slice(-6) + "</a>"; }
+
+  if (typeof ethers === "undefined") {
+    $("status").textContent = "Could not load the ethers.js library — check your connection and reload the page.";
+    $("viewBtn").disabled = true;
+    return;
+  }
+
+  /* Proof attachments for the example wallet, from the reputation-history
+     JSON built on verified mint receipts (same directory). Best effort:
+     any other wallet simply gets live-read proofs instead. */
+  async function loadHistoryProofs(wallet) {
+    try {
+      const r = await fetch("reputation-history/" + wallet.toLowerCase() + ".json");
+      if (!r.ok) return null;
+      const data = await r.json();
+      const map = {};
+      for (const e of (data.entries || [])) {
+        if (e.eventId) map[e.eventId] = e;
+      }
+      return map;
+    } catch (e) { return null; }
+  }
+
+  function bucketHTML(b, proof) {
+    return '<div class="bucket"><div class="brow"><span>' + b.name +
+      '</span><b>' + b.pts + ' / ' + b.max + '</b></div>' +
+      '<div class="note">' + b.detail + '</div>' +
+      (proof ? '<p class="proof">' + proof + '</p>' : '') + '</div>';
+  }
+
+  async function render(wallet) {
+    $("status").textContent = "Reading live on-chain data for " + shortAddr(wallet) + "…";
+    $("pageErr").hidden = true;
+    $("result").hidden = true;
+    let d;
+    try {
+      d = await loadV3Data(wallet);
+    } catch (e) {
+      $("status").textContent = "Score unavailable — live reads failed (" + (e && e.message ? e.message : "RPC error") + "). Try again.";
+      return;
+    }
+    // Partner: live reads cannot determine distinct issuers (no issuer-list
+    // getter) — the preview scores the known 0 with an explicit note.
+    const v3Input = Object.assign({}, d, { partnerDistinctIssuers: 0 });
+    const v3b = scoreV3Buckets(v3Input);
+    const v21b = scoreV21Buckets(d);
+    if (!v3b || !v21b) {
+      $("status").textContent = "Score unavailable — one or more reads failed. Try again.";
+      return;
+    }
+    const v3Total = sumPts(v3b), v21Total = sumPts(v21b);
+    const v3L = levelV3(v3Total), v21L = levelV21(v21Total);
+    const proofs = await loadHistoryProofs(wallet);
+    const liveProof = "Live read · block " + d.block + " · 2 endpoints cross-checked";
+
+    $("v3Score").textContent = v3Total;
+    $("v3Level").textContent = v3L.name;
+    $("v3Level").className = v3L.cls;
+    $("v3Band").textContent = "v3.0 bands: Bronze 0–199 · Silver 200–399 · Gold 400–599 · Platinum 600–799 · Diamond 800–1000";
+    $("v3Bar").style.width = (v3Total / 10) + "%";
+    $("v3Note").textContent = "PREVIEW — not live policy. v2.1 stays live.";
+    $("v21Score").textContent = v21Total;
+    $("v21Level").textContent = v21L.name;
+    $("v21Level").className = v21L.cls;
+    $("v21Band").textContent = "v2.1 bands: Bronze 0–249 · Silver 250–499 · Gold 500–749 · Platinum 750–999 · Diamond 1,000";
+    $("v21Bar").style.width = (v21Total / 10) + "%";
+    $("v21Note").textContent = "LIVE — the score on the profile page.";
+    const delta = v3Total - v21Total;
+    const longPts = Math.min(Math.max(d.totalCheckins - d.streak, 0), 60);
+    $("deltaNote").innerHTML = "Delta v3.0 − v2.1: <b>" + (delta >= 0 ? "+" : "") + delta +
+      "</b> — Reliability counts longevity (+" + longPts +
+      " from " + d.totalCheckins + " check-ins minus a " + d.streak + "-day streak; each day pays once, unlike the first preview's tenure) and Ecosystem counts Radar-VERIFIED holdings (+" + Math.min((d.radarHoldings || []).length, 4) * 10 +
+      " from " + (d.radarHoldings || []).length + " VERIFIED projects held); " +
+      "Verified Work (350) and Partner (150) replace Campaigns (300) + Partner (200) + Community (100) as the not-yet-wired buckets.";
+    $("readNote").textContent = "Reads at block " + d.block + " · handle: " +
+      (d.handle || "(none)") + " · checked in today: " + (d.checkedInToday ? "yes" : "no") +
+      " · AgentVouch raw: received " + (d.vouchReceivedRaw || []).join("+") + " = " +
+      (d.vouchReceivedRaw || []).reduce((a, b) => a + b, 0) + " · given " + d.vouchGiven +
+      " · graph totals: " + d.vouchTotalActive + " active attestations, " + d.vouchInteractors + " interactors.";
+
+    // v3.0 bucket proofs.
+    const badgeTx = (id) => {
+      const e = proofs && proofs["badge-" + id];
+      return e && e.txHash ? bscTx(e.txHash) + " · " + (e.date || "") : null;
+    };
+    const radarHeld = d.radarHoldings || [];
+    const radarCounted = radarHeld.slice(0, 4);
+    const v3Proofs = [
+      d.agentIdBalance > 0
+        ? '<span class="ok">✓</span> Live read: balanceOf = 1, handleOf = “' + d.handle + '” · block ' + d.block + ' · <span class="miss">acquisition date unverified (bounded Oct 2026)</span>'
+        : '<span class="miss">✗</span> No Agent ID held (live read, block ' + d.block + ')',
+      d.badges.length > 0
+        ? '<span class="ok">✓</span> Soulbound badges ' + d.badges.map((b) => "#" + b.id).join(", ") + ' · live ownerOf scan at block ' + d.block +
+          (proofs ? " · mint txs: " + d.badges.map((b) => "#" + b.id + " " + (badgeTx(b.id) || "—")).join(" · ") : "")
+        : '<span class="miss">✗</span> No badges held (live scan, block ' + d.block + ')',
+      '<span class="ok">✓</span> Streak ' + d.streak + ' days + ' + d.totalCheckins + ' total check-ins → longevity ' + Math.min(Math.max(d.totalCheckins - d.streak, 0), 60) + ' days outside the streak · live read, block ' + d.block,
+      (d.sparks.length >= 1 || radarHeld.length > 0)
+        ? '<span class="ok">✓</span> Quest Sparks #' + (d.sparks.length >= 1 ? d.sparks.join(", #") : "none") + ' · Radar-VERIFIED held (' + radarHeld.length + '): ' +
+          (radarHeld.length > 0 ? radarHeld.map((p) => p.name).join(", ") + ' — first 4 score (cap 4): ' + radarCounted.map((p) => p.name).join(", ") : "none") +
+          ' · live balanceOf scan at block ' + d.block +
+          (proofs && proofs["sparks-1"] && proofs["sparks-1"].txHash ? " · Sparks mint tx " + bscTx(proofs["sparks-1"].txHash) : "") +
+          ' · <span class="miss">holdings-based points can be bought if the NFT is transferable</span>'
+        : '<span class="miss">✗</span> No Quest Sparks and no Radar-VERIFIED holdings (live scan, block ' + d.block + ')',
+      '<span class="miss">—</span> No pipeline: 0 by rule, not by measurement. Campaigns have not launched.',
+      '<span class="miss">—</span> 0 by rule: distinct issuers with evidence cannot be read on-chain (no issuer-list getter). Raw received counts (' + (d.vouchReceivedRaw || []).join("+") + ') are shown but do NOT score.',
+    ];
+    $("v3Buckets").innerHTML = v3b.map((b, i) => bucketHTML(b, v3Proofs[i])).join("");
+
+    // Score + Proof panel.
+    const proofItems = [
+      ["Agent ID “" + (d.handle || "—") + "”", d.agentIdBalance > 0 ? "+100 Identity" : "0 — no Agent ID",
+        d.agentIdBalance > 0 ? "Live balanceOf + handleOf · block " + d.block + " · acquisition date unverified" : "Live read · block " + d.block],
+      ["Badges " + (d.badges.map((b) => "#" + b.id).join(", ") || "none"), "+" + Math.min(d.badges.length * 50, 200) + " Achievements",
+        d.badges.length > 0 ? "Live ownerOf scan · block " + d.block + (proofs ? " · mint txs in bucket above" : "") : "Live scan · block " + d.block],
+      ["Streak " + d.streak + "d · " + d.totalCheckins + " check-ins", "+" + (Math.min(d.streak, 30) * 3 + Math.min(Math.max(d.totalCheckins - d.streak, 0), 60)) + " Reliability",
+        "Live streak + totalCheckins · block " + d.block + " · longevity = days outside the current streak (each day pays once)"],
+      ["Quest Sparks " + (d.sparks.length >= 1 ? "#" + d.sparks.join(", #") : "none") + " · Radar-VERIFIED held: " + (d.radarHoldings || []).length, "+" + ((d.sparks.length >= 1 ? 10 : 0) + Math.min((d.radarHoldings || []).length, 4) * 10) + " Ecosystem",
+        (d.radarHoldings || []).length > 0 ? "Live balanceOf scan · block " + d.block + " · counted (cap 4): " + (d.radarHoldings || []).slice(0, 4).map((p) => p.name).join(", ") + " · holdings-based points can be bought if the NFT is transferable" : "Live scan · block " + d.block],
+      ["Verified Work", "+0 — no pipeline", "No source exists yet. Nothing to prove, nothing scored."],
+      ["Partner attestations", "+0 — not wired", "Raw received " + (d.vouchReceivedRaw || []).reduce((a, b) => a + b, 0) + " · distinct issuers with evidence: unreadable on-chain (needs indexer)."],
+    ];
+    $("proofList").innerHTML = proofItems.map((p) =>
+      '<div class="bucket"><div class="brow"><span>' + p[0] + '</span><b>' + p[1] + '</b></div>' +
+      '<p class="proof">' + p[2] + '</p></div>').join("");
+
+    $("v21Buckets").innerHTML = v21b.map((b) => bucketHTML(b, null)).join("");
+
+    // Simulations.
+    const nw = simNewWallet(), ring = simRingWallet();
+    const simCard = (sim, extra) =>
+      '<div class="sim-card"><div style="font-size:13px; color:var(--muted)">' + sim.label + '</div>' +
+      '<div class="snum">' + sumPts(sim.buckets) + ' <span style="font-size:14px" class="' + levelV3(sumPts(sim.buckets)).cls + '">' + levelV3(sumPts(sim.buckets)).name + '</span></div>' +
+      '<div class="note">' + sim.buckets.map((b) => b.key + " " + b.pts).join(" · ") + '</div>' +
+      (extra ? '<p class="note" style="margin-top:8px">' + extra + '</p>' : '') + '</div>';
+    $("simGrid").innerHTML =
+      '<div class="sim-card"><div style="font-size:13px; color:var(--muted)">This wallet — live reads</div>' +
+      '<div class="snum">' + v3Total + ' <span style="font-size:14px" class="' + v3L.cls + '">' + v3L.name + '</span></div>' +
+      '<div class="note">' + v3b.map((b) => b.key + " " + b.pts).join(" · ") + '</div></div>' +
+      simCard(nw, "Agent ID only. No badges, no streak, no Sparks, no attestations — the floor of the system.") +
+      simCard(ring, "Raw-count rules would pay <b>" + ring.rawCountPts + " pts</b> for this ring. v3.0 pays <b>0</b>.");
+    $("ringNote").textContent = ring.ringNote + " A second layer also applies: even with evidence hashes attached, the mutual-endorse pattern (each wallet's only issuers are the other two ring members) is flagged as a ring and excluded — the graph only counts issuers outside the recipient's own ring.";
+
+    $("vouchState").textContent = "Live graph state (block " + d.block + "): " +
+      d.vouchTotalActive + " active attestations from " + d.vouchInteractors +
+      " interactors. This wallet: received " + (d.vouchReceivedRaw || []).join("+") +
+      " raw across 5 categories, gave " + d.vouchGiven + ". Distinct issuers with evidence: NOT READABLE on-chain → Partner = 0 (fail-closed).";
+
+    $("status").textContent = "Loaded — v3.0 PREVIEW " + v3Total + " (" + v3L.name + ") · v2.1 LIVE " + v21Total + " (" + v21L.name + ") · block " + d.block + ".";
+    $("result").hidden = false;
+  }
+
+  $("viewBtn").addEventListener("click", () => {
+    const v = $("addr").value.trim();
+    if (!isAddr(v)) {
+      $("pageErr").textContent = "Enter a valid wallet address (0x…).";
+      $("pageErr").hidden = false;
+      return;
+    }
+    render(v);
+  });
+  render($("addr").value);
+})();
+</script>
+</body>
+</html>
