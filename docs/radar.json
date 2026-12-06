@@ -2,11 +2,11 @@
   "feed": "Alpha Radar",
   "by": "AgentQuest",
   "methodology_version": "1.0-rev2",
-  "generated_at_wib": "06 Dec 2026 13:03 WIB",
+  "generated_at_wib": "06 Dec 2026 17:01 WIB",
   "verify_file": "verify-feed-20261206.json",
-  "data_checked_at_wib": "06 Dec 2026 12:55 WIB",
-  "data_checked_block": 137710549,
-  "live_expires_at_wib": "07 Dec 2026 12:55 WIB",
+  "data_checked_at_wib": "06 Dec 2026 16:55 WIB",
+  "data_checked_block": 137742538,
+  "live_expires_at_wib": "07 Dec 2026 16:55 WIB",
   "counts": {
     "live_verified": 12,
     "watch": 2,
@@ -149,10 +149,10 @@
         "name": "NonceAgent",
         "symbol": "NONCE"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -183,7 +183,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -281,9 +281,9 @@
         ]
       },
       "quota": {
-        "minted": 724,
+        "minted": 725,
         "cap": 2000,
-        "remaining_pct": 63.8
+        "remaining_pct": 63.75
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -323,10 +323,10 @@
         "name": "Forecast League Finals Pass",
         "symbol": "FLPASS"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -384,7 +384,7 @@
           "source_file": "mvp/verify-feed-20261205b.json; mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -434,7 +434,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "74.1% kuota tersisa (>= 50%)."
+            "reason": "73.9% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -484,9 +484,9 @@
         ]
       },
       "quota": {
-        "minted": 1496,
+        "minted": 1509,
         "cap": 5777,
-        "remaining_pct": 74.1
+        "remaining_pct": 73.88
       },
       "max_per_wallet": 10,
       "requirements": [
@@ -519,10 +519,10 @@
         "name": "RebelKids",
         "symbol": "RBKD"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -558,7 +558,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -658,9 +658,9 @@
         ]
       },
       "quota": {
-        "minted": 225,
+        "minted": 226,
         "cap": 3333,
-        "remaining_pct": 93.25
+        "remaining_pct": 93.22
       },
       "max_per_wallet": 2,
       "requirements": [
@@ -694,10 +694,10 @@
         "name": "HatchPair Egg",
         "symbol": "HEGG"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -706,7 +706,7 @@
           "source": "draf §29 + verify JSON (PRICE_SECOND)"
         },
         {
-          "text": "Growing: 213 minted (30 Nov) -> 225 (06 Dec 2026 12:55 WIB).",
+          "text": "Growing: 213 minted (30 Nov) -> 226 (06 Dec 2026 16:55 WIB).",
           "severity": "info",
           "source": "fresh verify mvp/verify-feed-20261206.json"
         }
@@ -733,7 +733,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -829,7 +829,7 @@
         ]
       },
       "quota": {
-        "minted": 69,
+        "minted": 70,
         "cap": null,
         "remaining_pct": null
       },
@@ -860,10 +860,10 @@
         "name": "AgentBadge",
         "symbol": "AGBADGE"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -892,7 +892,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -988,7 +988,7 @@
         ]
       },
       "quota": {
-        "minted": 479,
+        "minted": 481,
         "cap": null,
         "remaining_pct": null
       },
@@ -1019,10 +1019,10 @@
         "name": "AgentVouch Badge",
         "symbol": "VBDG"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1053,7 +1053,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1184,10 +1184,10 @@
         "name": "DragonVein",
         "symbol": "DVEIN"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1228,7 +1228,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1324,7 +1324,7 @@
         ]
       },
       "quota": {
-        "minted": 180,
+        "minted": 184,
         "cap": null,
         "remaining_pct": null
       },
@@ -1359,10 +1359,10 @@
         "name": "ORVYN Pass",
         "symbol": "ORVYN"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1391,7 +1391,7 @@
       },
       "status_history": [
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1532,10 +1532,10 @@
         "name": "Soundcheck",
         "symbol": "SOUNDCHECK"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1587,7 +1587,7 @@
           "source_file": "mvp/verify-feed-20261203.json; mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1637,7 +1637,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "93.6% kuota tersisa (>= 50%)."
+            "reason": "93.5% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -1686,9 +1686,9 @@
         ]
       },
       "quota": {
-        "minted": 128,
+        "minted": 129,
         "cap": 2000,
-        "remaining_pct": 93.6
+        "remaining_pct": 93.55
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -1717,10 +1717,10 @@
         "name": "Hirelings",
         "symbol": "HIRE"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1761,7 +1761,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1811,7 +1811,7 @@
             "value": 70,
             "weight": 15,
             "contribution": 10.5,
-            "reason": "38.8% kuota tersisa (20-49%)."
+            "reason": "38.7% kuota tersisa (20-49%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -1861,9 +1861,9 @@
         ]
       },
       "quota": {
-        "minted": 611,
+        "minted": 612,
         "cap": 999,
-        "remaining_pct": 38.84
+        "remaining_pct": 38.74
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -1892,10 +1892,10 @@
         "name": "AgentDrill",
         "symbol": "DRILLNFT"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -1929,7 +1929,7 @@
       },
       "status_history": [
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1979,7 +1979,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "66.9% kuota tersisa (>= 50%)."
+            "reason": "66.2% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -2028,9 +2028,9 @@
         ]
       },
       "quota": {
-        "minted": 89,
+        "minted": 91,
         "cap": 269,
-        "remaining_pct": 66.91
+        "remaining_pct": 66.17
       },
       "max_per_wallet": 2,
       "requirements": [
@@ -2059,10 +2059,10 @@
         "name": "Cowagent",
         "symbol": "COW"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -2095,7 +2095,7 @@
       },
       "status_history": [
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2224,10 +2224,10 @@
         "name": "Haha Dog",
         "symbol": "HAHADOG"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -2268,7 +2268,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2407,10 +2407,10 @@
         "name": "KEYPOT",
         "symbol": "KPOT"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -2453,7 +2453,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2588,10 +2588,10 @@
         "name": "OG Balajis",
         "symbol": "OGBALAJIS"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -2632,7 +2632,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2767,10 +2767,10 @@
         "name": "DUCKS",
         "symbol": "DUCKS"
       },
-      "last_verified_at": "06 Dec 2026 12:55 WIB",
-      "expires_at_wib": "07 Dec 2026 12:55 WIB",
-      "expires_at_iso": "2026-12-07T12:55:00+07:00",
-      "last_verified_block": 137710549,
+      "last_verified_at": "06 Dec 2026 16:55 WIB",
+      "expires_at_wib": "07 Dec 2026 16:55 WIB",
+      "expires_at_iso": "2026-12-07T16:55:00+07:00",
+      "last_verified_block": 137742538,
       "status_note": null,
       "risks": [
         {
@@ -2809,7 +2809,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "06 Dec 2026 12:55 WIB",
+          "at_wib": "06 Dec 2026 16:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
