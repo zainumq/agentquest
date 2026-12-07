@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="775a7099-efd9-47c8-877e-53f2d31d7619"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Request promotion from AgentQuest — featured listing, Kong Alpha mention, and Zealy quest. Badge holders only.">
+<title>Request Promotion — AgentQuest</title>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="shortcut icon" href="./favicon.ico">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #0a1128;
+    --surface: #141f45;
+    --surface-2: #0f1a3d;
+    --border: #2a3a63;
+    --text: #eef1f8;
+    --muted: #93a5d6;
+    --teal: #2dd4bf;
+    --gold: #f5c542;
+    --green: #4ade80;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); max-width: 780px; margin: 0 auto; padding: 36px 20px 48px; line-height: 1.6; }
+  /* Top nav (v3): same items as quests/profile/discover, plus Promote. */
+  .topnav { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .topnav .brand { color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
+  .topnav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .topnav nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .topnav nav a:hover { color: var(--text); }
+  .topnav nav a.active { color: var(--teal); font-weight: 700; border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+  @media (max-width: 560px) { .topnav nav { gap: 12px; } body { padding: 24px 16px 40px; } }
+  h1 { color: var(--text); font-size: 30px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .tagline { font-size: 16px; font-style: italic; color: var(--muted); margin: 0 0 10px; }
+  p { font-size: 14px; line-height: 1.6; }
+  a { color: var(--teal); }
+  .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-top: 22px; }
+  .note { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #3b2f00; color: var(--gold); border: 1px solid var(--gold); }
+  .pill-live { background: #052e22; color: #4ade80; border: 1px solid #4ade80; }
+  .promo-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  .promo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .promo-card .icon { font-size: 22px; }
+  .promo-card p { margin: 4px 0 0; color: var(--muted); }
+  .promo-card label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .promo-card input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--teal); flex-shrink: 0; }
+  label.field { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
+  input[type="text"], input[type="url"], input[type="email"], textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px; font-family: inherit; padding: 11px 12px; }
+  input:focus, textarea:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+  textarea { min-height: 96px; resize: vertical; }
+  input[readonly] { color: var(--muted); }
+  button { background: var(--teal); color: #04211d; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; font-family: inherit; padding: 12px 20px; cursor: pointer; margin-top: 18px; }
+  button:hover { filter: brightness(1.1); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary { background: transparent; color: var(--teal); border: 1px solid var(--teal); margin-left: 10px; }
+  .status { font-size: 14px; font-weight: 700; margin: 12px 0 0; min-height: 22px; }
+  .status.ok { color: var(--green); }
+  .status.err { color: var(--red); }
+  .status.busy { color: var(--gold); }
+  .locked { opacity: 0.45; pointer-events: none; }
+  .check-row { display: flex; gap: 10px; }
+  .check-row input { flex: 1; }
+  .check-row button { margin-top: 0; white-space: nowrap; }
+  @media (max-width: 560px) { .check-row { flex-direction: column; } .check-row button { width: 100%; } }
+</style>
+<script src="./ethers.umd.min.js"></script>
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="./index.html">AgentQuest</a>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./quests.html">Quests</a>
+    <a href="./radar.html">Alpha Radar</a>
+    <a href="./discover.html">Explore Agents</a>
+    <a href="./leaderboard.html">Leaderboard</a>
+    <a href="./profile.html">My Profile</a>
+    <a href="./docs.html">Docs</a>
+    <a href="./status.html">Status</a>
+    <a href="./play-evolve.html">Play &amp; Evolve</a>
+    <a href="./genesis-1000.html">Genesis 1,000</a>
+    <a href="./growth.html">Growth</a>
+    <a href="./promote.html" class="active" aria-current="page">Promote</a>
+  </nav>
+</header>
+
+<h1>Request Promotion <span class="pill pill-live">Badge holders</span></h1>
+<p class="tagline">Hold an AgentQuest badge? Get your project in front of 917 Agent ID holders.</p>
+<p>Promotion is free, reviewed by the AgentQuest team, and only for AgentQuest badge holders. One request per project — if your project is picked, we will contact you. Holding a badge does not guarantee promotion.</p>
+
+<div class="box">
+  <h2>What you can get</h2>
+  <div class="promo-grid">
+    <div class="promo-card">
+      <span class="icon">⭐</span>
+      <h3>Featured listing on AgentQuest</h3>
+      <p>Your project featured on the AgentQuest site, in front of every visitor — badge holders, questers, and Agent ID builders.</p>
+    </div>
+    <div class="promo-card">
+      <span class="icon">📣</span>
+      <h3>Kong Alpha mention</h3>
+      <p>A mention in Kong Alpha — our free-mint signal on Telegram (<a href="https://t.me/KongAlpha01">@KongAlpha01</a>) and X — read by Agent ID holders hunting the next free mint.</p>
+    </div>
+    <div class="promo-card">
+      <span class="icon">🎯</span>
+      <h3>Quest on Zealy</h3>
+      <p>Your project as a quest on the AgentQuest Zealy board (<a href="https://zealy.io/c/agentquest">zealy.io/c/agentquest</a>) — holders complete it, you get real users trying your project.</p>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <h2>Step 1 — Prove you hold a badge</h2>
+  <p>Enter the wallet that holds your AgentQuest badge. We check it on-chain (BNB Chain) — nothing is signed, nothing leaves your browser.</p>
+  <div class="check-row">
+    <input type="text" id="wallet" placeholder="0x..." autocomplete="off" spellcheck="false">
+    <button id="checkBtn" type="button">Check badge</button>
+  </div>
+  <p class="status" id="badgeStatus"></p>
+  <p class="note" id="noBadge" hidden>Don&rsquo;t hold a badge yet? <a href="./index.html">Claim your free AgentQuest badge</a> — gas only, one per Agent ID — then come back here.</p>
+</div>
+
+<div class="box locked" id="formBox">
+  <h2>Step 2 — Your promotion request</h2>
+  <form id="promoForm">
+    <label class="field" for="fWallet">Badge-holder wallet</label>
+    <input type="text" id="fWallet" readonly>
+
+    <label class="field" for="fProject">Project name *</label>
+    <input type="text" id="fProject" required maxlength="80" placeholder="e.g. Sidecoo">
+
+    <label class="field" for="fLink">Website or X *</label>
+    <input type="url" id="fLink" required maxlength="200" placeholder="https://...">
+
+    <label class="field" for="fContract">Contract address (optional)</label>
+    <input type="text" id="fContract" maxlength="42" placeholder="0x... (BSC, if any)" autocomplete="off" spellcheck="false">
+
+    <label class="field">Promotion you want * (tick all that apply)</label>
+    <div class="promo-grid">
+      <div class="promo-card"><label><input type="checkbox" name="promo" value="Featured listing on AgentQuest site"><span><strong>Featured listing</strong><br><span style="color: var(--muted); font-weight: 400;">Featured on the AgentQuest site.</span></span></label></div>
+      <div class="promo-card"><label><input type="checkbox" name="promo" value="Kong Alpha mention (Telegram + X)"><span><strong>Kong Alpha mention</strong><br><span style="color: var(--muted); font-weight: 400;">Mention in Kong Alpha on Telegram and X.</span></span></label></div>
+      <div class="promo-card"><label><input type="checkbox" name="promo" value="Quest on Zealy"><span><strong>Quest on Zealy</strong><br><span style="color: var(--muted); font-weight: 400;">A quest on the AgentQuest Zealy board.</span></span></label></div>
+    </div>
+
+    <label class="field" for="fAbout">What is your project? *</label>
+    <textarea id="fAbout" required maxlength="600" placeholder="One or two sentences: what it does, who it is for, and why AgentQuest holders would care."></textarea>
+
+    <label class="field" for="fContact">Contact (Telegram / X / email) *</label>
+    <input type="text" id="fContact" required maxlength="120" placeholder="@yourhandle or you@example.com">
+
+    <p class="status" id="formStatus"></p>
+    <button type="submit" id="submitBtn">Send request</button>
+    <button type="button" class="secondary" id="copyBtn">Copy details</button>
+    <p class="note" style="margin-top: 14px;">Sending opens your email app with the request pre-filled to the AgentQuest team. If it doesn&rsquo;t open, use “Copy details” and paste it anywhere you can reach us. Reviewed in order — no promises, no payments, no exceptions.</p>
+  </form>
+</div>
+
+<script>
+(function () {
+  var BADGE = "0x26ad277193ff31bd086a47bf7b1d25a93573c989";
+  var ABI = ["function balanceOf(address) view returns (uint256)"];
+  var RPCS = ["https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed1.bnbchain.org"];
+  var inbox = "agentquest.support@gmail.com";
+
+  var walletInput = document.getElementById("wallet");
+  var checkBtn = document.getElementById("checkBtn");
+  var badgeStatus = document.getElementById("badgeStatus");
+  var noBadge = document.getElementById("noBadge");
+  var formBox = document.getElementById("formBox");
+  var form = document.getElementById("promoForm");
+  var formStatus = document.getElementById("formStatus");
+  var verifiedWallet = null;
+  var verifiedBalance = null;
+
+  function setStatus(el, msg, cls) { el.textContent = msg; el.className = "status " + (cls || ""); }
+
+  async function balanceOnRpc(rpc, addr) {
+    var provider = new ethers.providers.JsonRpcProvider(rpc);
+    var c = new ethers.Contract(BADGE, ABI, provider);
+    return await c.balanceOf(addr);
+  }
+
+  checkBtn.addEventListener("click", async function () {
+    var addr = walletInput.value.trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) { setStatus(badgeStatus, "Enter a valid BSC wallet address (0x + 40 hex characters).", "err"); return; }
+    checkBtn.disabled = true;
+    setStatus(badgeStatus, "Checking on-chain…", "busy");
+    noBadge.hidden = true;
+    var bal = null, lastErr = null;
+    for (var i = 0; i < RPCS.length; i++) {
+      try { bal = await balanceOnRpc(RPCS[i], addr); break; } catch (e) { lastErr = e; }
+    }
+    checkBtn.disabled = false;
+    if (bal === null) { setStatus(badgeStatus, "Could not reach BNB Chain right now — please try again in a minute.", "err"); return; }
+    if (bal.gt(0)) {
+      verifiedWallet = addr; verifiedBalance = bal.toString();
+      setStatus(badgeStatus, "✓ Badge verified — this wallet holds " + verifiedBalance + " AgentQuest badge(s). The form is unlocked.", "ok");
+      document.getElementById("fWallet").value = addr;
+      formBox.classList.remove("locked");
+      formBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setStatus(badgeStatus, "No AgentQuest badge found in this wallet.", "err");
+      noBadge.hidden = false;
+    }
+  });
+
+  function buildBody() {
+    var promos = Array.prototype.slice.call(document.querySelectorAll('input[name="promo"]:checked')).map(function (c) { return "- " + c.value; });
+    var lines = [
+      "AgentQuest Promotion Request",
+      "",
+      "Project: " + document.getElementById("fProject").value.trim(),
+      "Website / X: " + document.getElementById("fLink").value.trim(),
+      "Contract: " + (document.getElementById("fContract").value.trim() || "-"),
+      "Badge-holder wallet: " + verifiedWallet,
+      "Badges held (checked on-chain): " + verifiedBalance,
+      "",
+      "Promotion requested:",
+      promos.join("\n"),
+      "",
+      "About the project:",
+      document.getElementById("fAbout").value.trim(),
+      "",
+      "Contact: " + document.getElementById("fContact").value.trim()
+    ];
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!verifiedWallet) { setStatus(formStatus, "Verify your badge in Step 1 first.", "err"); return; }
+    var promos = document.querySelectorAll('input[name="promo"]:checked');
+    if (promos.length === 0) { setStatus(formStatus, "Tick at least one promotion type.", "err"); return; }
+    var project = document.getElementById("fProject").value.trim();
+    var body = buildBody();
+    var subject = "AgentQuest Promotion Request — " + project;
+    window.location.href = "mailto:" + inbox + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    setStatus(formStatus, "Your email app should open with the request pre-filled — press Send there to finish. If it didn’t open, use “Copy details”.", "ok");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = buildBody();
+    function done() { setStatus(formStatus, "Details copied — paste them anywhere you can reach the AgentQuest team.", "ok"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { setStatus(formStatus, "Copy failed — select the text manually.", "err"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { setStatus(formStatus, "Copy failed — select the text manually.", "err"); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
