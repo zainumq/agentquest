@@ -24,7 +24,7 @@
   ],
   "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR. Verified != safe.",
   "kpi_measurement": {
-    "visitors_300": "NOT a direct count of Radar visitors. This site runs no analytics, no cookies and no tracker, so it cannot measure its own visitors. Proxy: GitHub traffic API for repo zainumq/agentquest (GET /repos/zainumq/agentquest/traffic/views + /traffic/popular/paths) — views/uniques of the REPO on github.com, NOT visits to this Radar page, which the API cannot isolate; daily fetch into the daily report (data older than 14 days is lost).",
+    "visitors_300": "Direct count of Radar visitors via Umami (cookieless analytics, no personal data). Secondary proxy: GitHub traffic API for repo zainumq/agentquest (GET /repos/zainumq/agentquest/traffic/views + /traffic/popular/paths) — views/uniques of the REPO on github.com, NOT visits to this Radar page, which the API cannot isolate; daily fetch into the daily report (data older than 14 days is lost).",
     "returning_25pct": "NOT a direct measure of Radar retention. Proxy for AgentQuest activity: % of badge holders with check-ins on >= 2 different days in a 7-day window (leaderboard data). Cookie-free analytics cannot measure returning visitors reliably, and check-ins measure AgentQuest activity, not Radar retention.",
     "interest_per_opportunity": "NOT a visitor count. Redirect clicks on the is.gd short link of each opportunity (short_link in every entry) — a click is a link click, not a visitor."
   },
