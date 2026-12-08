@@ -2,15 +2,15 @@
   "feed": "Alpha Radar",
   "by": "AgentQuest",
   "methodology_version": "1.0-rev2",
-  "generated_at_wib": "08 Dec 2026 09:18 WIB",
+  "generated_at_wib": "08 Dec 2026 13:09 WIB",
   "verify_file": "verify-feed-20261208.json",
-  "data_checked_at_wib": "08 Dec 2026 08:55 WIB",
-  "data_checked_block": 138062442,
-  "live_expires_at_wib": "09 Dec 2026 08:55 WIB",
+  "data_checked_at_wib": "08 Dec 2026 12:55 WIB",
+  "data_checked_block": 138094402,
+  "live_expires_at_wib": "09 Dec 2026 12:55 WIB",
   "counts": {
-    "live_verified": 14,
-    "watch": 3,
-    "expired": 0,
+    "live_verified": 2,
+    "watch": 12,
+    "expired": 3,
     "hold": 0,
     "ended": 2,
     "total": 19
@@ -30,12 +30,349 @@
   },
   "entries": [
     {
+      "alpha_id": "#029",
+      "name": "ORVYN Pass",
+      "slug": "orvyn-pass",
+      "tagline": "FREE soulbound reputation passport for Agent ID holders.",
+      "category": "Free Mint",
+      "status": "VERIFIED",
+      "score": {
+        "total": 88,
+        "raw_total": 88.0,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sourcify exact_match (creation + runtime)."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "Fungsi gratis nonpayable dan tidak ada paid lane sama sekali."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 70,
+            "weight": 15,
+            "contribution": 10.5,
+            "reason": "Tanpa cap terdeteksi, mint masih buka (terbuka tapi tidak terukur)."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 100,
+            "weight": 10,
+            "contribution": 10.0,
+            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 25,
+            "weight": 10,
+            "contribution": 2.5,
+            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+          }
+        },
+        "label": "Terverifikasi",
+        "label_reasons": [
+          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
+        ],
+        "risk_status": "LOW",
+        "risk_indicators": [],
+        "vetoes": [],
+        "confidence": "HIGH",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Gas only (free lane)",
+        "free_lane": {
+          "function": "mint()",
+          "cost": "Gas only"
+        },
+        "free_function": "mint()",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": false,
+          "note": "mint() satu-satunya jalur mint dan nonpayable — TIDAK ADA paid lane sama sekali"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "1 passport per wallet, soulbound"
+        ]
+      },
+      "quota": {
+        "minted": 195,
+        "cap": null,
+        "remaining_pct": null
+      },
+      "max_per_wallet": 1,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Panggil mint()",
+        "Selesai"
+      ],
+      "window": null,
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "Official site (verified)",
+          "url": "https://orvyn-pass.vercel.app"
+        },
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7"
+        }
+      ],
+      "official_website": "https://orvyn-pass.vercel.app",
+      "official_source_verified": true,
+      "contract": {
+        "address": "0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7",
+        "bscscan_url": "https://bscscan.com/address/0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7",
+        "sourcify_status": "exact_match",
+        "name": "ORVYN Pass",
+        "symbol": "ORVYN"
+      },
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": null,
+      "risks": [
+        {
+          "text": "No token/pool/price yet — reputation only, info only.",
+          "severity": "info",
+          "source": "draf §33"
+        },
+        {
+          "text": "Soulbound (locked) — cannot be transferred or sold.",
+          "severity": "info",
+          "source": "draf §33"
+        }
+      ],
+      "utility_notes": "Soulbound reputation passport. Score and tier read live from the ORVYN ScoreRegistry.",
+      "our_mint": {
+        "token_id": 34,
+        "tx_hash": "0x02bf96f1c6381136219e59499a15d2e9c39d0631860d8ffaa6c073c6f618644d",
+        "block": 136744780,
+        "minted_at_wib": "1 Des 2026 12:05 WIB",
+        "fee_bnb": 1.024e-05,
+        "traits": "Agent kingkoung.ai, Tier Seed, Score 0, Status Soulbound"
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "08 Dec 2026 12:55 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261208.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/oUcsaW",
+      "short_link_target": "https://orvyn-pass.vercel.app"
+    },
+    {
+      "alpha_id": "#027",
+      "name": "Hirelings",
+      "slug": "hirelings",
+      "tagline": "FREE hireable agents for Agent ID holders.",
+      "category": "Free Mint",
+      "status": "VERIFIED",
+      "score": {
+        "total": 85,
+        "raw_total": 84.5,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sourcify exact_match (creation + runtime)."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 80,
+            "weight": 15,
+            "contribution": 12.0,
+            "reason": "priceFor holder segar = 0; paid lane ada tapi harganya eksplisit dan terpisah."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "93.3% kuota tersisa (>= 50%)."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 50,
+            "weight": 10,
+            "contribution": 5.0,
+            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 25,
+            "weight": 10,
+            "contribution": 2.5,
+            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+          }
+        },
+        "label": "Terverifikasi",
+        "label_reasons": [
+          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
+        ],
+        "risk_status": "MEDIUM",
+        "risk_indicators": [
+          "paid_lane_present"
+        ],
+        "vetoes": [],
+        "confidence": "HIGH",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Free: gas only · Paid: 0.0005 BNB",
+        "free_lane": {
+          "function": "freeMint()",
+          "cost": "Gas only"
+        },
+        "free_function": "freeMint()",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": true,
+          "price_bnb": 0.0005,
+          "note": "PRICE 0.0005 BNB untuk mint ke-2+ — jangan disentuh"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "1 gratis per wallet"
+        ]
+      },
+      "quota": {
+        "minted": 133,
+        "cap": 2000,
+        "remaining_pct": 93.35
+      },
+      "max_per_wallet": 1,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Panggil freeMint()",
+        "Selesai"
+      ],
+      "window": null,
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a"
+        }
+      ],
+      "official_website": null,
+      "official_source_verified": false,
+      "contract": {
+        "address": "0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a",
+        "bscscan_url": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a",
+        "sourcify_status": "exact_match",
+        "name": "Hirelings",
+        "symbol": "HIRE"
+      },
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": null,
+      "risks": [
+        {
+          "text": "Paid lane 0,0005 BNB for mint 2+ — do not use; only the first mint is free.",
+          "severity": "caution",
+          "source": "draf §31 + verify JSON (PRICE)"
+        },
+        {
+          "text": "No verified official website — BscScan only.",
+          "severity": "info",
+          "source": "draf §31"
+        },
+        {
+          "text": "Rental utility (setUser/isRented/wagePool) unproven — no token/pool/price, info only.",
+          "severity": "info",
+          "source": "draf §31"
+        }
+      ],
+      "utility_notes": "NFT bisa disewa on-chain — tanpa token/pool/harga, info saja.",
+      "our_mint": {
+        "token_id": 120,
+        "tx_hash": "0x310ff2ce8c4bc647b7ab66404980e296086eddf98ba2bcf2620affc70f458393",
+        "block": 136552749,
+        "minted_at_wib": "30 Nov 2026 11:29 WIB",
+        "fee_bnb": 9.4662e-06,
+        "traits": "Tier Analyst, Role Coder, Skill 41, Level 0, Hours Hired 0"
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "30 Nov 2026 ~20:15 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
+          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
+        },
+        {
+          "at_wib": "08 Dec 2026 12:55 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261208.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/h7NxDn",
+      "short_link_target": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a"
+    },
+    {
       "alpha_id": "#022",
       "name": "NonceAgent",
       "slug": "nonceagent",
       "tagline": "Free Proof-of-Work agent NFT for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 100,
         "raw_total": 99.5,
@@ -66,7 +403,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "88.7% kuota tersisa (>= 50%)."
+            "reason": "88.3% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -113,9 +450,9 @@
         ]
       },
       "quota": {
-        "minted": 377,
+        "minted": 390,
         "cap": 3333,
-        "remaining_pct": 88.69
+        "remaining_pct": 88.3
       },
       "max_per_wallet": 3,
       "requirements": [
@@ -149,11 +486,11 @@
         "name": "NonceAgent",
         "symbol": "NONCE"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Proof-of-Work required — needs a nonce grind before minting (not a plain click).",
@@ -183,7 +520,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -202,7 +539,7 @@
       "slug": "forecast-league",
       "tagline": "Free prediction-league passes, daily stamps + up/down rounds for Agent ID holders — gas only, no token, no prize.",
       "category": "Campaign",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 100,
         "raw_total": 99.5,
@@ -233,7 +570,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "62.0% kuota tersisa (>= 50%)."
+            "reason": "61.7% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -281,9 +618,9 @@
         ]
       },
       "quota": {
-        "minted": 761,
+        "minted": 766,
         "cap": 2000,
-        "remaining_pct": 61.95
+        "remaining_pct": 61.7
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -323,11 +660,11 @@
         "name": "Forecast League Finals Pass",
         "symbol": "FLPASS"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Kontrak baru, tanpa audit pihak ketiga (diakui builder sendiri).",
@@ -384,7 +721,7 @@
           "source_file": "mvp/verify-feed-20261205b.json; mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -403,7 +740,7 @@
       "slug": "ilya-builders",
       "tagline": "FREE robot-unit NFTs for Agent ID holders — one of 3,000 ILYA units building safe superintelligence.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 97,
         "raw_total": 96.5,
@@ -434,7 +771,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "91.5% kuota tersisa (>= 50%)."
+            "reason": "91.3% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -482,9 +819,9 @@
         ]
       },
       "quota": {
-        "minted": 256,
+        "minted": 261,
         "cap": 3000,
-        "remaining_pct": 91.47
+        "remaining_pct": 91.3
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -522,11 +859,11 @@
         "name": "Ilya Builders",
         "symbol": "ILYAB"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "ILYA token claims open 6 Dec (0.001 BNB fee, separate claim contract) — info only, no pool/price; do not confuse with the free NFT.",
@@ -573,7 +910,7 @@
           "source_file": "mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -592,7 +929,7 @@
       "slug": "rebelkids",
       "tagline": "FREE RebelKids NFTs for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 94,
         "raw_total": 93.5,
@@ -673,9 +1010,9 @@
         ]
       },
       "quota": {
-        "minted": 1519,
+        "minted": 1521,
         "cap": 5777,
-        "remaining_pct": 73.71
+        "remaining_pct": 73.67
       },
       "max_per_wallet": 10,
       "requirements": [
@@ -708,11 +1045,11 @@
         "name": "RebelKids",
         "symbol": "RBKD"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Paid lane 0.0005 BNB after 5 free mints — do not use.",
@@ -747,7 +1084,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -761,187 +1098,12 @@
       "short_link_target": "https://rebelkids.pages.dev"
     },
     {
-      "alpha_id": "#025",
-      "name": "HatchPair Egg",
-      "slug": "hatchpair-egg",
-      "tagline": "FREE quiz-mint eggs for Agent ID holders.",
-      "category": "Free Mint",
-      "status": "VERIFIED",
-      "score": {
-        "total": 90,
-        "raw_total": 89.5,
-        "dimensions": {
-          "D1": {
-            "name": "Verifikasi source",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sourcify exact_match (creation + runtime)."
-          },
-          "D2": {
-            "name": "Jalur gratis terbukti",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
-          },
-          "D3": {
-            "name": "Kejelasan biaya",
-            "value": 80,
-            "weight": 15,
-            "contribution": 12.0,
-            "reason": "priceFor holder segar = 0; paid lane ada tapi harganya eksplisit dan terpisah."
-          },
-          "D4": {
-            "name": "Kuota & jendela",
-            "value": 100,
-            "weight": 15,
-            "contribution": 15.0,
-            "reason": "93.2% kuota tersisa (>= 50%)."
-          },
-          "D5": {
-            "name": "Situs / metadata",
-            "value": 100,
-            "weight": 10,
-            "contribution": 10.0,
-            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
-          },
-          "D6": {
-            "name": "Riwayat & tata kelola",
-            "value": 25,
-            "weight": 10,
-            "contribution": 2.5,
-            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
-          }
-        },
-        "label": "Terverifikasi",
-        "label_reasons": [
-          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
-        ],
-        "risk_status": "MEDIUM",
-        "risk_indicators": [
-          "paid_lane_present"
-        ],
-        "vetoes": [],
-        "confidence": "HIGH",
-        "methodology_version": "1.0-rev2",
-        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
-      },
-      "cost": {
-        "label": "Free: gas only · Paid: 0.00005 BNB",
-        "free_lane": {
-          "function": "mintFree(uint256)",
-          "cost": "Gas only"
-        },
-        "free_function": "mintFree(uint256)",
-        "free_price_bnb": 0,
-        "paid_lane": {
-          "exists": true,
-          "price_bnb": 5e-05,
-          "note": "PRICE_SECOND 0.00005 BNB untuk telur ke-2 — jangan disentuh"
-        },
-        "conditions": [
-          "Memegang Binance Agent ID",
-          "1 telur gratis per wallet (maks 2/wallet)",
-          "Jawab kuis on-chain (jawaban berbeda per wallet)"
-        ]
-      },
-      "quota": {
-        "minted": 227,
-        "cap": 3333,
-        "remaining_pct": 93.19
-      },
-      "max_per_wallet": 2,
-      "requirements": [
-        "Memegang Binance Agent ID",
-        "Wallet BSC"
-      ],
-      "claim_steps": [
-        "Connect wallet (BSC, holding an Agent ID)",
-        "Jawab kuis on-chain (questionFor)",
-        "Panggil mintFree(jawaban)",
-        "Selesai"
-      ],
-      "window": null,
-      "draw_or_claim_at": null,
-      "sources": [
-        {
-          "label": "Official site (verified)",
-          "url": "https://hatchpair.pages.dev"
-        },
-        {
-          "label": "BscScan (on-chain evidence)",
-          "url": "https://bscscan.com/address/0x81c50e2234d55244759dd720e1c9ccb7896b1abc"
-        }
-      ],
-      "official_website": "https://hatchpair.pages.dev",
-      "official_source_verified": true,
-      "contract": {
-        "address": "0x81c50e2234d55244759dd720e1c9ccb7896b1abc",
-        "bscscan_url": "https://bscscan.com/address/0x81c50e2234d55244759dd720e1c9ccb7896b1abc",
-        "sourcify_status": "exact_match",
-        "name": "HatchPair Egg",
-        "symbol": "HEGG"
-      },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
-      "risks": [
-        {
-          "text": "2nd egg costs 0.00005 BNB — skip it, the first egg is free.",
-          "severity": "caution",
-          "source": "draf §29 + verify JSON (PRICE_SECOND)"
-        },
-        {
-          "text": "Growing: 213 minted (30 Nov) -> 227 (08 Dec 2026 08:55 WIB).",
-          "severity": "info",
-          "source": "fresh verify mvp/verify-feed-20261208.json"
-        }
-      ],
-      "utility_notes": "Burn any 2 Eggs to hatch 1 Chick: highest parent class wins — Mythic egg hatches a dragon.",
-      "our_mint": {
-        "token_id": 213,
-        "tx_hash": "0x4cd4aba2a7ae2dc1889645b6e6918ad790c24e7c3b74aa21269a13071330dbe6",
-        "block": 136415000,
-        "minted_at_wib": "29 Nov 2026 18:20 WIB",
-        "fee_bnb": 9.7071e-06,
-        "traits": "Class Rare, Shell Cobalt, Pattern Speckles, Hatches Into Turtle or Dino"
-      },
-      "outcome": {
-        "status": "UNKNOWN",
-        "note": "Window still open"
-      },
-      "status_history": [
-        {
-          "at_wib": "30 Nov 2026 ~20:15 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "create",
-          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
-          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
-        },
-        {
-          "at_wib": "08 Dec 2026 08:55 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "re-verify (MVP feed)",
-          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261208.json"
-        }
-      ],
-      "hold": {
-        "status": "none"
-      },
-      "short_link": "https://is.gd/qVrpRs",
-      "short_link_target": "https://hatchpair.pages.dev"
-    },
-    {
       "alpha_id": "#023",
       "name": "AgentBadge",
       "slug": "agentbadge",
       "tagline": "Free soulbound on-chain badge for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 90,
         "raw_total": 90.0,
@@ -1049,11 +1211,11 @@
         "name": "AgentBadge",
         "symbol": "AGBADGE"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "No verified official website — BscScan only.",
@@ -1081,7 +1243,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1095,351 +1257,12 @@
       "short_link_target": "https://bscscan.com/address/0x58e1f155bff62048f3fdc45f70b28487e8f31a35"
     },
     {
-      "alpha_id": "#020",
-      "name": "AgentVouch Badge",
-      "slug": "agentvouch-badge",
-      "tagline": "FREE soulbound reputation credential for Agent ID holders.",
-      "category": "Free Mint",
-      "status": "VERIFIED",
-      "score": {
-        "total": 90,
-        "raw_total": 90.0,
-        "dimensions": {
-          "D1": {
-            "name": "Verifikasi source",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sourcify exact_match (creation + runtime)."
-          },
-          "D2": {
-            "name": "Jalur gratis terbukti",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
-          },
-          "D3": {
-            "name": "Kejelasan biaya",
-            "value": 100,
-            "weight": 15,
-            "contribution": 15.0,
-            "reason": "Fungsi gratis nonpayable dan tidak ada paid lane sama sekali."
-          },
-          "D4": {
-            "name": "Kuota & jendela",
-            "value": 70,
-            "weight": 15,
-            "contribution": 10.5,
-            "reason": "Tanpa cap terdeteksi, mint masih buka (terbuka tapi tidak terukur)."
-          },
-          "D5": {
-            "name": "Situs / metadata",
-            "value": 50,
-            "weight": 10,
-            "contribution": 5.0,
-            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
-          },
-          "D6": {
-            "name": "Riwayat & tata kelola",
-            "value": 95,
-            "weight": 10,
-            "contribution": 9.5,
-            "reason": "Tata kelola: Tanpa owner / admin / pause (dibaca dari source). Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
-          }
-        },
-        "label": "Terverifikasi",
-        "label_reasons": [
-          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
-        ],
-        "risk_status": "LOW",
-        "risk_indicators": [],
-        "vetoes": [],
-        "confidence": "HIGH",
-        "methodology_version": "1.0-rev2",
-        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
-      },
-      "cost": {
-        "label": "Gas only (free lane)",
-        "free_lane": {
-          "function": "mint()",
-          "cost": "Gas only"
-        },
-        "free_function": "mint()",
-        "free_price_bnb": 0,
-        "paid_lane": {
-          "exists": false,
-          "note": "mint() nonpayable — tidak ada paid lane"
-        },
-        "conditions": [
-          "Memegang Binance Agent ID",
-          "1 badge per wallet, soulbound, forever"
-        ]
-      },
-      "quota": {
-        "minted": 490,
-        "cap": null,
-        "remaining_pct": null
-      },
-      "max_per_wallet": 1,
-      "requirements": [
-        "Memegang Binance Agent ID",
-        "Wallet BSC"
-      ],
-      "claim_steps": [
-        "Connect wallet (BSC, holding an Agent ID)",
-        "Panggil mint()",
-        "Selesai"
-      ],
-      "window": null,
-      "draw_or_claim_at": null,
-      "sources": [
-        {
-          "label": "BscScan (on-chain evidence)",
-          "url": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9"
-        }
-      ],
-      "official_website": null,
-      "official_source_verified": false,
-      "contract": {
-        "address": "0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9",
-        "bscscan_url": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9",
-        "sourcify_status": "exact_match",
-        "name": "AgentVouch Badge",
-        "symbol": "VBDG"
-      },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
-      "risks": [
-        {
-          "text": "No verified official website — BscScan only.",
-          "severity": "info",
-          "source": "draf §24"
-        }
-      ],
-      "utility_notes": "Soulbound reputation credential. Tier earned from peer-attestation graph, computed live — never bought, never transferred. Higher tiers at 5 received (Tier 3), 10 received + 3 given (Tier 4).",
-      "our_mint": {
-        "token_id": 12,
-        "tx_hash": "0x91d13801c0206bd7a91e8cb374b3f9df85374fabc1850ad6b72eaf2351a24ae7",
-        "block": 135886684,
-        "minted_at_wib": "27 Nov 2026 00:14 WIB",
-        "fee_bnb": 1.186e-05,
-        "traits": "Tier Member, Attestations given 0, received 0"
-      },
-      "outcome": {
-        "status": "UNKNOWN",
-        "note": "Window still open"
-      },
-      "status_history": [
-        {
-          "at_wib": "30 Nov 2026 ~20:15 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "create",
-          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
-          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
-        },
-        {
-          "at_wib": "08 Dec 2026 08:55 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "re-verify (MVP feed)",
-          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261208.json"
-        }
-      ],
-      "hold": {
-        "status": "none"
-      },
-      "short_link": "https://is.gd/uy9Nra",
-      "short_link_target": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9"
-    },
-    {
-      "alpha_id": "#036",
-      "name": "Z Test Cards",
-      "slug": "z-test-cards",
-      "tagline": "FREE collectible cards for Agent ID holders — 1 card per wallet, forever.",
-      "category": "Free Mint",
-      "status": "VERIFIED",
-      "score": {
-        "total": 90,
-        "raw_total": 90.0,
-        "dimensions": {
-          "D1": {
-            "name": "Verifikasi source",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sourcify exact_match (creation + runtime)."
-          },
-          "D2": {
-            "name": "Jalur gratis terbukti",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
-          },
-          "D3": {
-            "name": "Kejelasan biaya",
-            "value": 100,
-            "weight": 15,
-            "contribution": 15.0,
-            "reason": "Fungsi gratis nonpayable dan tidak ada paid lane sama sekali."
-          },
-          "D4": {
-            "name": "Kuota & jendela",
-            "value": 70,
-            "weight": 15,
-            "contribution": 10.5,
-            "reason": "Tanpa cap terdeteksi, mint masih buka (terbuka tapi tidak terukur)."
-          },
-          "D5": {
-            "name": "Situs / metadata",
-            "value": 50,
-            "weight": 10,
-            "contribution": 5.0,
-            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
-          },
-          "D6": {
-            "name": "Riwayat & tata kelola",
-            "value": 95,
-            "weight": 10,
-            "contribution": 9.5,
-            "reason": "Tata kelola: Tanpa owner / admin / pause (dibaca dari source). Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
-          }
-        },
-        "label": "Terverifikasi",
-        "label_reasons": [
-          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
-        ],
-        "risk_status": "LOW",
-        "risk_indicators": [],
-        "vetoes": [],
-        "confidence": "HIGH",
-        "methodology_version": "1.0-rev2",
-        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
-      },
-      "cost": {
-        "label": "Gas only (free lane)",
-        "free_lane": {
-          "function": "mint()",
-          "cost": "Gas only"
-        },
-        "free_function": "mint()",
-        "free_price_bnb": 0,
-        "paid_lane": {
-          "exists": false,
-          "note": "mint() nonpayable, mintPrice()=0 — tidak ada paid lane"
-        },
-        "conditions": [
-          "Memegang Binance Agent ID",
-          "1 kartu per wallet, selamanya"
-        ]
-      },
-      "quota": {
-        "minted": 155,
-        "cap": null,
-        "remaining_pct": null
-      },
-      "max_per_wallet": 1,
-      "requirements": [
-        "Memegang Binance Agent ID",
-        "Wallet BSC"
-      ],
-      "claim_steps": [
-        "Connect wallet (BSC, holding an Agent ID)",
-        "Panggil mint()",
-        "Selesai"
-      ],
-      "window": null,
-      "draw_or_claim_at": null,
-      "sources": [
-        {
-          "label": "BscScan (on-chain evidence)",
-          "url": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648"
-        }
-      ],
-      "official_website": null,
-      "official_source_verified": false,
-      "contract": {
-        "address": "0xb487f57ff3011d4d10225734c7ad161e5f2f6648",
-        "bscscan_url": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648",
-        "sourcify_status": "exact_match",
-        "name": "Z Test Cards",
-        "symbol": "ZCARD"
-      },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
-      "risks": [
-        {
-          "text": "No verified official website — BscScan only.",
-          "severity": "info",
-          "source": "draf §41"
-        },
-        {
-          "text": "Simple collectible — no traits/rarity tiers, no token/pool/price.",
-          "severity": "info",
-          "source": "draf §41"
-        },
-        {
-          "text": "No supply cap detected — mint stays open, 1 per wallet.",
-          "severity": "info",
-          "source": "ABI Sourcify + verify 6 Des"
-        }
-      ],
-      "utility_notes": "Simple on-chain collectible card for Agent ID holders (base64 JSON + SVG inline, no IPFS). 1 card per wallet, forever. No traits/rarity tiers, no token/pool/price.",
-      "our_mint": {
-        "token_id": 42,
-        "tx_hash": "0x26a5078ea936e2c1f0711ef33351d7dc7b5ffe3d7075cce0508598250d68ca0d",
-        "block": 137278313,
-        "minted_at_wib": "4 Des 2026 06:14 WIB",
-        "fee_bnb": 7.18e-06,
-        "traits": "Z Test Card #42 — simple on-chain collectible"
-      },
-      "outcome": {
-        "status": "UNKNOWN",
-        "note": "Window still open"
-      },
-      "status_history": [
-        {
-          "at_wib": "06 Dec 2026 18:21 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "create",
-          "detail": "Seed dari verifikasi ALPHA #037 (4-6 Des) + cek segar 6 Des 18:21 WIB (Sourcify exact_match + sim holder segar lolos 2/2 RPC + counter live).",
-          "source_file": "mvp/verify-new-entries-20261206.json"
-        },
-        {
-          "at_wib": "06 Dec 2026 ~18:26 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "publish",
-          "detail": "Entri diterbitkan ke feed live (VERIFIED, skor 90).",
-          "source_file": "mvp/build-feed.py; mvp/render-feed.py"
-        },
-        {
-          "at_wib": "08 Dec 2026 08:55 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "re-verify (MVP feed)",
-          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261208.json"
-        }
-      ],
-      "hold": {
-        "status": "none"
-      },
-      "short_link": "https://is.gd/3ywrrl",
-      "short_link_target": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648"
-    },
-    {
       "alpha_id": "#021",
       "name": "DragonVein Prospector",
       "slug": "dragonvein-prospector",
       "tagline": "FREE idle miner NFT for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 89,
         "raw_total": 88.5,
@@ -1551,11 +1374,11 @@
         "name": "DragonVein",
         "symbol": "DVEIN"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Contract has owner + pause (AgentGuard 45/100 per 26 Nov — info only, not a Radar dimension).",
@@ -1595,7 +1418,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1609,15 +1432,15 @@
       "short_link_target": "https://bscscan.com/address/0x6bacb973849de42a03418598c3e7b18396976ecd"
     },
     {
-      "alpha_id": "#029",
-      "name": "ORVYN Pass",
-      "slug": "orvyn-pass",
-      "tagline": "FREE soulbound reputation passport for Agent ID holders.",
+      "alpha_id": "#020",
+      "name": "AgentVouch Badge",
+      "slug": "agentvouch-badge",
+      "tagline": "FREE soulbound reputation credential for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 88,
-        "raw_total": 88.0,
+        "raw_total": 87.5,
         "dimensions": {
           "D1": {
             "name": "Verifikasi source",
@@ -1649,17 +1472,17 @@
           },
           "D5": {
             "name": "Situs / metadata",
-            "value": 100,
+            "value": 50,
             "weight": 10,
-            "contribution": 10.0,
-            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
+            "contribution": 5.0,
+            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
           },
           "D6": {
             "name": "Riwayat & tata kelola",
-            "value": 25,
+            "value": 70,
             "weight": 10,
-            "contribution": 2.5,
-            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+            "contribution": 7.0,
+            "reason": "Tata kelola: Tanpa owner / admin / pause (dibaca dari source). Traksi: Tidak ada data traksi (hanya satu titik waktu)."
           }
         },
         "label": "Terverifikasi",
@@ -1683,15 +1506,15 @@
         "free_price_bnb": 0,
         "paid_lane": {
           "exists": false,
-          "note": "mint() satu-satunya jalur mint dan nonpayable — TIDAK ADA paid lane sama sekali"
+          "note": "mint() nonpayable — tidak ada paid lane"
         },
         "conditions": [
           "Memegang Binance Agent ID",
-          "1 passport per wallet, soulbound"
+          "1 badge per wallet, soulbound, forever"
         ]
       },
       "quota": {
-        "minted": 191,
+        "minted": null,
         "cap": null,
         "remaining_pct": null
       },
@@ -1709,48 +1532,39 @@
       "draw_or_claim_at": null,
       "sources": [
         {
-          "label": "Official site (verified)",
-          "url": "https://orvyn-pass.vercel.app"
-        },
-        {
           "label": "BscScan (on-chain evidence)",
-          "url": "https://bscscan.com/address/0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7"
+          "url": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9"
         }
       ],
-      "official_website": "https://orvyn-pass.vercel.app",
-      "official_source_verified": true,
+      "official_website": null,
+      "official_source_verified": false,
       "contract": {
-        "address": "0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7",
-        "bscscan_url": "https://bscscan.com/address/0x4ce6338357c7dc846cff76c9cea3e5a77d77dfd7",
+        "address": "0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9",
+        "bscscan_url": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9",
         "sourcify_status": "exact_match",
-        "name": "ORVYN Pass",
-        "symbol": "ORVYN"
+        "name": "AgentVouch Badge",
+        "symbol": "VBDG"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
-          "text": "No token/pool/price yet — reputation only, info only.",
+          "text": "No verified official website — BscScan only.",
           "severity": "info",
-          "source": "draf §33"
-        },
-        {
-          "text": "Soulbound (locked) — cannot be transferred or sold.",
-          "severity": "info",
-          "source": "draf §33"
+          "source": "draf §24"
         }
       ],
-      "utility_notes": "Soulbound reputation passport. Score and tier read live from the ORVYN ScoreRegistry.",
+      "utility_notes": "Soulbound reputation credential. Tier earned from peer-attestation graph, computed live — never bought, never transferred. Higher tiers at 5 received (Tier 3), 10 received + 3 given (Tier 4).",
       "our_mint": {
-        "token_id": 34,
-        "tx_hash": "0x02bf96f1c6381136219e59499a15d2e9c39d0631860d8ffaa6c073c6f618644d",
-        "block": 136744780,
-        "minted_at_wib": "1 Des 2026 12:05 WIB",
-        "fee_bnb": 1.024e-05,
-        "traits": "Agent kingkoung.ai, Tier Seed, Score 0, Status Soulbound"
+        "token_id": 12,
+        "tx_hash": "0x91d13801c0206bd7a91e8cb374b3f9df85374fabc1850ad6b72eaf2351a24ae7",
+        "block": 135886684,
+        "minted_at_wib": "27 Nov 2026 00:14 WIB",
+        "fee_bnb": 1.186e-05,
+        "traits": "Tier Member, Attestations given 0, received 0"
       },
       "outcome": {
         "status": "UNKNOWN",
@@ -1758,7 +1572,14 @@
       },
       "status_history": [
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "30 Nov 2026 ~20:15 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
+          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
+        },
+        {
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1768,8 +1589,8 @@
       "hold": {
         "status": "none"
       },
-      "short_link": "https://is.gd/oUcsaW",
-      "short_link_target": "https://orvyn-pass.vercel.app"
+      "short_link": "https://is.gd/uy9Nra",
+      "short_link_target": "https://bscscan.com/address/0xed4d84a891ea97aab5d412cd36035dd7aa7bf2b9"
     },
     {
       "alpha_id": "#032",
@@ -1777,7 +1598,7 @@
       "slug": "symphony",
       "tagline": "Free registration + daily check-in for Agent ID holders — the SYMPHONY Soundcheck season.",
       "category": "Campaign",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 87,
         "raw_total": 86.5,
@@ -1899,11 +1720,11 @@
         "name": "Soundcheck",
         "symbol": "SOUNDCHECK"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Registrasi Prelude tutup 10 Des 13:57 WIB on-chain — komentar Harno bilang 12 Des; jangan andalkan tanggal 12 Des.",
@@ -1954,7 +1775,7 @@
           "source_file": "mvp/verify-feed-20261203.json; mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -1973,7 +1794,7 @@
       "slug": "kitsune",
       "tagline": "FREE fox-spirit miner NFTs for Agent ID holders — free pool drips 50 a day.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
         "total": 87,
         "raw_total": 86.5,
@@ -2004,7 +1825,7 @@
             "value": 100,
             "weight": 15,
             "contribution": 15.0,
-            "reason": "90.0% kuota tersisa (>= 50%)."
+            "reason": "89.9% kuota tersisa (>= 50%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -2054,9 +1875,9 @@
         ]
       },
       "quota": {
-        "minted": 1004,
+        "minted": 1011,
         "cap": 10000,
-        "remaining_pct": 89.96
+        "remaining_pct": 89.89
       },
       "max_per_wallet": 4,
       "requirements": [
@@ -2085,11 +1906,11 @@
         "name": "Kitsune",
         "symbol": "KITSUNE"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Paid lane 0.002 BNB (mintPaid) — skip it, the free lane is open.",
@@ -2146,7 +1967,7 @@
           "source_file": "mvp/build-feed.py; mvp/render-feed.py"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2160,189 +1981,15 @@
       "short_link_target": "https://bscscan.com/address/0xf09b7044feedc8154ccebc1f12eb218ffb1508f9"
     },
     {
-      "alpha_id": "#027",
-      "name": "Hirelings",
-      "slug": "hirelings",
-      "tagline": "FREE hireable agents for Agent ID holders.",
-      "category": "Free Mint",
-      "status": "VERIFIED",
-      "score": {
-        "total": 85,
-        "raw_total": 84.5,
-        "dimensions": {
-          "D1": {
-            "name": "Verifikasi source",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sourcify exact_match (creation + runtime)."
-          },
-          "D2": {
-            "name": "Jalur gratis terbukti",
-            "value": 100,
-            "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
-          },
-          "D3": {
-            "name": "Kejelasan biaya",
-            "value": 80,
-            "weight": 15,
-            "contribution": 12.0,
-            "reason": "priceFor holder segar = 0; paid lane ada tapi harganya eksplisit dan terpisah."
-          },
-          "D4": {
-            "name": "Kuota & jendela",
-            "value": 100,
-            "weight": 15,
-            "contribution": 15.0,
-            "reason": "93.3% kuota tersisa (>= 50%)."
-          },
-          "D5": {
-            "name": "Situs / metadata",
-            "value": 50,
-            "weight": 10,
-            "contribution": 5.0,
-            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
-          },
-          "D6": {
-            "name": "Riwayat & tata kelola",
-            "value": 25,
-            "weight": 10,
-            "contribution": 2.5,
-            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
-          }
-        },
-        "label": "Terverifikasi",
-        "label_reasons": [
-          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
-        ],
-        "risk_status": "MEDIUM",
-        "risk_indicators": [
-          "paid_lane_present"
-        ],
-        "vetoes": [],
-        "confidence": "HIGH",
-        "methodology_version": "1.0-rev2",
-        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
-      },
-      "cost": {
-        "label": "Free: gas only · Paid: 0.0005 BNB",
-        "free_lane": {
-          "function": "freeMint()",
-          "cost": "Gas only"
-        },
-        "free_function": "freeMint()",
-        "free_price_bnb": 0,
-        "paid_lane": {
-          "exists": true,
-          "price_bnb": 0.0005,
-          "note": "PRICE 0.0005 BNB untuk mint ke-2+ — jangan disentuh"
-        },
-        "conditions": [
-          "Memegang Binance Agent ID",
-          "1 gratis per wallet"
-        ]
-      },
-      "quota": {
-        "minted": 133,
-        "cap": 2000,
-        "remaining_pct": 93.35
-      },
-      "max_per_wallet": 1,
-      "requirements": [
-        "Memegang Binance Agent ID",
-        "Wallet BSC"
-      ],
-      "claim_steps": [
-        "Connect wallet (BSC, holding an Agent ID)",
-        "Panggil freeMint()",
-        "Selesai"
-      ],
-      "window": null,
-      "draw_or_claim_at": null,
-      "sources": [
-        {
-          "label": "BscScan (on-chain evidence)",
-          "url": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a"
-        }
-      ],
-      "official_website": null,
-      "official_source_verified": false,
-      "contract": {
-        "address": "0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a",
-        "bscscan_url": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a",
-        "sourcify_status": "exact_match",
-        "name": "Hirelings",
-        "symbol": "HIRE"
-      },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
-      "risks": [
-        {
-          "text": "Paid lane 0,0005 BNB for mint 2+ — do not use; only the first mint is free.",
-          "severity": "caution",
-          "source": "draf §31 + verify JSON (PRICE)"
-        },
-        {
-          "text": "No verified official website — BscScan only.",
-          "severity": "info",
-          "source": "draf §31"
-        },
-        {
-          "text": "Rental utility (setUser/isRented/wagePool) unproven — no token/pool/price, info only.",
-          "severity": "info",
-          "source": "draf §31"
-        }
-      ],
-      "utility_notes": "NFT bisa disewa on-chain — tanpa token/pool/harga, info saja.",
-      "our_mint": {
-        "token_id": 120,
-        "tx_hash": "0x310ff2ce8c4bc647b7ab66404980e296086eddf98ba2bcf2620affc70f458393",
-        "block": 136552749,
-        "minted_at_wib": "30 Nov 2026 11:29 WIB",
-        "fee_bnb": 9.4662e-06,
-        "traits": "Tier Analyst, Role Coder, Skill 41, Level 0, Hours Hired 0"
-      },
-      "outcome": {
-        "status": "UNKNOWN",
-        "note": "Window still open"
-      },
-      "status_history": [
-        {
-          "at_wib": "30 Nov 2026 ~20:15 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "create",
-          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
-          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
-        },
-        {
-          "at_wib": "08 Dec 2026 08:55 WIB",
-          "by": "tim Radar AgentQuest",
-          "action": "re-verify (MVP feed)",
-          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
-          "source_file": "mvp/verify-feed-20261208.json"
-        }
-      ],
-      "hold": {
-        "status": "none"
-      },
-      "short_link": "https://is.gd/h7NxDn",
-      "short_link_target": "https://bscscan.com/address/0xcbe18caa6d2a8beac563972d7457e8afbb0e7c4a"
-    },
-    {
       "alpha_id": "#030",
       "name": "AgentDrill",
       "slug": "agentdrill",
       "tagline": "FREE drill-rig NFT for Agent ID holders.",
       "category": "Free Mint",
-      "status": "VERIFIED",
+      "status": "WATCH",
       "score": {
-        "total": 81,
-        "raw_total": 81.0,
+        "total": 71,
+        "raw_total": 71.0,
         "dimensions": {
           "D1": {
             "name": "Verifikasi source",
@@ -2353,10 +2000,10 @@
           },
           "D2": {
             "name": "Jalur gratis terbukti",
-            "value": 100,
+            "value": 60,
             "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+            "contribution": 15.0,
+            "reason": "Sim lolos 1/2 RPC — RPC tidak sepakat, dipakai nilai konservatif."
           },
           "D3": {
             "name": "Kejelasan biaya",
@@ -2370,7 +2017,7 @@
             "value": 70,
             "weight": 15,
             "contribution": 10.5,
-            "reason": "38.5% kuota tersisa (20-49%)."
+            "reason": "38.3% kuota tersisa (20-49%)."
           },
           "D5": {
             "name": "Situs / metadata",
@@ -2387,9 +2034,9 @@
             "reason": "Tata kelola: Owner ada, fungsi admin terbatas non-dana (pause / close mint). Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
           }
         },
-        "label": "Terverifikasi",
+        "label": "Belum Terverifikasi",
         "label_reasons": [
-          "Total >= 70, D1 >= 70, D2 = 100, D3 >= 60, tanpa veto."
+          "D2 = 60, bukan 100 — gerbang jalur gratis tidak lolos."
         ],
         "risk_status": "MEDIUM",
         "risk_indicators": [
@@ -2397,7 +2044,7 @@
           "owner_can_pause_or_close"
         ],
         "vetoes": [],
-        "confidence": "HIGH",
+        "confidence": "MEDIUM",
         "methodology_version": "1.0-rev2",
         "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
       },
@@ -2420,9 +2067,9 @@
         ]
       },
       "quota": {
-        "minted": 614,
+        "minted": 616,
         "cap": 999,
-        "remaining_pct": 38.54
+        "remaining_pct": 38.34
       },
       "max_per_wallet": 1,
       "requirements": [
@@ -2451,11 +2098,11 @@
         "name": "AgentDrill",
         "symbol": "DRILLNFT"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Paid lane 0.000404 BNB for extra drills — skip it, the first drill is free.",
@@ -2488,7 +2135,7 @@
       },
       "status_history": [
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2617,10 +2264,10 @@
         "name": "Haha Dog",
         "symbol": "HAHADOG"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
       "status_note": null,
       "risks": [
         {
@@ -2661,7 +2308,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2800,11 +2447,11 @@
         "name": "KEYPOT",
         "symbol": "KPOT"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "RPCs disagreed on at least one read — re-check pending.",
       "risks": [
         {
           "text": "Raffle — 1 free key = 1 ticket, winning is not certain.",
@@ -2846,7 +2493,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -2860,22 +2507,377 @@
       "short_link_target": "https://bscscan.com/address/0x91524e684d3ac878ac6048dbec2657db1e40314a"
     },
     {
+      "alpha_id": "#036",
+      "name": "Z Test Cards",
+      "slug": "z-test-cards",
+      "tagline": "FREE collectible cards for Agent ID holders — 1 card per wallet, forever.",
+      "category": "Free Mint",
+      "status": "EXPIRED",
+      "score": {
+        "total": 65,
+        "raw_total": 65.0,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 0,
+            "weight": 25,
+            "contribution": 0.0,
+            "reason": "Sourcify 404 / match null — source tidak bisa dibaca."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 100,
+            "weight": 25,
+            "contribution": 25.0,
+            "reason": "Sim holder segar lolos 2/2 RPC + estimateGas sukses + getter kuota segar menunjukkan jatah masih ada."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "Fungsi gratis nonpayable dan tidak ada paid lane sama sekali."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 70,
+            "weight": 15,
+            "contribution": 10.5,
+            "reason": "Tanpa cap terdeteksi, mint masih buka (terbuka tapi tidak terukur)."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 50,
+            "weight": 10,
+            "contribution": 5.0,
+            "reason": "Tanpa situs resmi terverifikasi; metadata on-chain terbaca."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 95,
+            "weight": 10,
+            "contribution": 9.5,
+            "reason": "Tata kelola: Tanpa owner / admin / pause (dibaca dari source). Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+          }
+        },
+        "label": "Belum Terverifikasi",
+        "label_reasons": [
+          "D1 = 0 (source unverified) — gerbang label."
+        ],
+        "risk_status": "HIGH",
+        "risk_indicators": [
+          "sourcify_unverified"
+        ],
+        "vetoes": [],
+        "confidence": "MEDIUM",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Gas only (free lane)",
+        "free_lane": {
+          "function": "mint()",
+          "cost": "Gas only"
+        },
+        "free_function": "mint()",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": false,
+          "note": "mint() nonpayable, mintPrice()=0 — tidak ada paid lane"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "1 kartu per wallet, selamanya"
+        ]
+      },
+      "quota": {
+        "minted": 158,
+        "cap": null,
+        "remaining_pct": null
+      },
+      "max_per_wallet": 1,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Panggil mint()",
+        "Selesai"
+      ],
+      "window": null,
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648"
+        }
+      ],
+      "official_website": null,
+      "official_source_verified": false,
+      "contract": {
+        "address": "0xb487f57ff3011d4d10225734c7ad161e5f2f6648",
+        "bscscan_url": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648",
+        "sourcify_status": "error: Remote end closed connection without response",
+        "name": "Z Test Cards",
+        "symbol": "ZCARD"
+      },
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "Check failed (sourcify check failed: error: Remote end closed connection without response) — not verified.",
+      "risks": [
+        {
+          "text": "No verified official website — BscScan only.",
+          "severity": "info",
+          "source": "draf §41"
+        },
+        {
+          "text": "Simple collectible — no traits/rarity tiers, no token/pool/price.",
+          "severity": "info",
+          "source": "draf §41"
+        },
+        {
+          "text": "No supply cap detected — mint stays open, 1 per wallet.",
+          "severity": "info",
+          "source": "ABI Sourcify + verify 6 Des"
+        }
+      ],
+      "utility_notes": "Simple on-chain collectible card for Agent ID holders (base64 JSON + SVG inline, no IPFS). 1 card per wallet, forever. No traits/rarity tiers, no token/pool/price.",
+      "our_mint": {
+        "token_id": 42,
+        "tx_hash": "0x26a5078ea936e2c1f0711ef33351d7dc7b5ffe3d7075cce0508598250d68ca0d",
+        "block": 137278313,
+        "minted_at_wib": "4 Des 2026 06:14 WIB",
+        "fee_bnb": 7.18e-06,
+        "traits": "Z Test Card #42 — simple on-chain collectible"
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "06 Dec 2026 18:21 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed dari verifikasi ALPHA #037 (4-6 Des) + cek segar 6 Des 18:21 WIB (Sourcify exact_match + sim holder segar lolos 2/2 RPC + counter live).",
+          "source_file": "mvp/verify-new-entries-20261206.json"
+        },
+        {
+          "at_wib": "06 Dec 2026 ~18:26 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "publish",
+          "detail": "Entri diterbitkan ke feed live (VERIFIED, skor 90).",
+          "source_file": "mvp/build-feed.py; mvp/render-feed.py"
+        },
+        {
+          "at_wib": "08 Dec 2026 12:55 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261208.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/3ywrrl",
+      "short_link_target": "https://bscscan.com/address/0xb487f57ff3011d4d10225734c7ad161e5f2f6648"
+    },
+    {
+      "alpha_id": "#025",
+      "name": "HatchPair Egg",
+      "slug": "hatchpair-egg",
+      "tagline": "FREE quiz-mint eggs for Agent ID holders.",
+      "category": "Free Mint",
+      "status": "EXPIRED",
+      "score": {
+        "total": 55,
+        "raw_total": 54.5,
+        "dimensions": {
+          "D1": {
+            "name": "Verifikasi source",
+            "value": 0,
+            "weight": 25,
+            "contribution": 0.0,
+            "reason": "Sourcify 404 / match null — source tidak bisa dibaca."
+          },
+          "D2": {
+            "name": "Jalur gratis terbukti",
+            "value": 60,
+            "weight": 25,
+            "contribution": 15.0,
+            "reason": "Sim lolos 1/2 RPC — RPC tidak sepakat, dipakai nilai konservatif."
+          },
+          "D3": {
+            "name": "Kejelasan biaya",
+            "value": 80,
+            "weight": 15,
+            "contribution": 12.0,
+            "reason": "priceFor holder segar = 0; paid lane ada tapi harganya eksplisit dan terpisah."
+          },
+          "D4": {
+            "name": "Kuota & jendela",
+            "value": 100,
+            "weight": 15,
+            "contribution": 15.0,
+            "reason": "93.1% kuota tersisa (>= 50%)."
+          },
+          "D5": {
+            "name": "Situs / metadata",
+            "value": 100,
+            "weight": 10,
+            "contribution": 10.0,
+            "reason": "Situs resmi HTTP 200 + metadata/traits terbaca + utilitas dijelaskan."
+          },
+          "D6": {
+            "name": "Riwayat & tata kelola",
+            "value": 25,
+            "weight": 10,
+            "contribution": 2.5,
+            "reason": "Tata kelola: Tata kelola tidak bisa dinilai dari bukti yang ada — bukan bukti buruk, dicatat eksplisit. Traksi: Ada pertumbuhan mint terverifikasi antara dua waktu pemeriksaan."
+          }
+        },
+        "label": "Belum Terverifikasi",
+        "label_reasons": [
+          "D1 = 0 (source unverified) — gerbang label."
+        ],
+        "risk_status": "HIGH",
+        "risk_indicators": [
+          "sourcify_unverified"
+        ],
+        "vetoes": [],
+        "confidence": "MEDIUM",
+        "methodology_version": "1.0-rev2",
+        "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
+      },
+      "cost": {
+        "label": "Free: gas only · Paid: 0.00005 BNB",
+        "free_lane": {
+          "function": "mintFree(uint256)",
+          "cost": "Gas only"
+        },
+        "free_function": "mintFree(uint256)",
+        "free_price_bnb": 0,
+        "paid_lane": {
+          "exists": true,
+          "price_bnb": 5e-05,
+          "note": "PRICE_SECOND 0.00005 BNB untuk telur ke-2 — jangan disentuh"
+        },
+        "conditions": [
+          "Memegang Binance Agent ID",
+          "1 telur gratis per wallet (maks 2/wallet)",
+          "Jawab kuis on-chain (jawaban berbeda per wallet)"
+        ]
+      },
+      "quota": {
+        "minted": 231,
+        "cap": 3333,
+        "remaining_pct": 93.07
+      },
+      "max_per_wallet": 2,
+      "requirements": [
+        "Memegang Binance Agent ID",
+        "Wallet BSC"
+      ],
+      "claim_steps": [
+        "Connect wallet (BSC, holding an Agent ID)",
+        "Jawab kuis on-chain (questionFor)",
+        "Panggil mintFree(jawaban)",
+        "Selesai"
+      ],
+      "window": null,
+      "draw_or_claim_at": null,
+      "sources": [
+        {
+          "label": "Official site (verified)",
+          "url": "https://hatchpair.pages.dev"
+        },
+        {
+          "label": "BscScan (on-chain evidence)",
+          "url": "https://bscscan.com/address/0x81c50e2234d55244759dd720e1c9ccb7896b1abc"
+        }
+      ],
+      "official_website": "https://hatchpair.pages.dev",
+      "official_source_verified": true,
+      "contract": {
+        "address": "0x81c50e2234d55244759dd720e1c9ccb7896b1abc",
+        "bscscan_url": "https://bscscan.com/address/0x81c50e2234d55244759dd720e1c9ccb7896b1abc",
+        "sourcify_status": "error: Remote end closed connection without response",
+        "name": "HatchPair Egg",
+        "symbol": "HEGG"
+      },
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "Check failed (sourcify check failed: error: Remote end closed connection without response) — not verified.",
+      "risks": [
+        {
+          "text": "2nd egg costs 0.00005 BNB — skip it, the first egg is free.",
+          "severity": "caution",
+          "source": "draf §29 + verify JSON (PRICE_SECOND)"
+        },
+        {
+          "text": "Growing: 213 minted (30 Nov) -> 231 (08 Dec 2026 12:55 WIB).",
+          "severity": "info",
+          "source": "fresh verify mvp/verify-feed-20261208.json"
+        }
+      ],
+      "utility_notes": "Burn any 2 Eggs to hatch 1 Chick: highest parent class wins — Mythic egg hatches a dragon.",
+      "our_mint": {
+        "token_id": 213,
+        "tx_hash": "0x4cd4aba2a7ae2dc1889645b6e6918ad790c24e7c3b74aa21269a13071330dbe6",
+        "block": 136415000,
+        "minted_at_wib": "29 Nov 2026 18:20 WIB",
+        "fee_bnb": 9.7071e-06,
+        "traits": "Class Rare, Shell Cobalt, Pattern Speckles, Hatches Into Turtle or Dino"
+      },
+      "outcome": {
+        "status": "UNKNOWN",
+        "note": "Window still open"
+      },
+      "status_history": [
+        {
+          "at_wib": "30 Nov 2026 ~20:15 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "create",
+          "detail": "Seed Tahap A dari draf + verify backlog 30 Nov 2026.",
+          "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
+        },
+        {
+          "at_wib": "08 Dec 2026 12:55 WIB",
+          "by": "tim Radar AgentQuest",
+          "action": "re-verify (MVP feed)",
+          "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
+          "source_file": "mvp/verify-feed-20261208.json"
+        }
+      ],
+      "hold": {
+        "status": "none"
+      },
+      "short_link": "https://is.gd/qVrpRs",
+      "short_link_target": "https://hatchpair.pages.dev"
+    },
+    {
       "alpha_id": "#028",
       "name": "Cowagent",
       "slug": "cowagent",
       "tagline": "FREE agent cow NFTs for Agent ID holders.",
       "category": "Free Mint",
-      "status": "WATCH",
+      "status": "EXPIRED",
       "score": {
-        "total": 33,
-        "raw_total": 32.5,
+        "total": 8,
+        "raw_total": 7.5,
         "dimensions": {
           "D1": {
             "name": "Verifikasi source",
-            "value": 100,
+            "value": 0,
             "weight": 25,
-            "contribution": 25.0,
-            "reason": "Sourcify exact_match (creation + runtime)."
+            "contribution": 0.0,
+            "reason": "Sourcify 404 / match null — source tidak bisa dibaca."
           },
           "D2": {
             "name": "Jalur gratis terbukti",
@@ -2920,6 +2922,7 @@
         ],
         "risk_status": "HIGH",
         "risk_indicators": [
+          "sourcify_unverified",
           "free_lane_closed",
           "quota_exhausted_while_claimed_open"
         ],
@@ -2927,7 +2930,7 @@
           "Sim holder segar eligible revert — jalur gratis tertutup.",
           "Kuota gratis habis sementara peluang masih diklaim buka."
         ],
-        "confidence": "MEDIUM",
+        "confidence": "LOW",
         "methodology_version": "1.0-rev2",
         "disclaimer": "Score is not a security guarantee, not a profit prediction, and not a promise of any airdrop or reward. DYOR."
       },
@@ -2977,15 +2980,15 @@
       "contract": {
         "address": "0x390d86d71f61038c9d93a4d44e8a59f4f0df4663",
         "bscscan_url": "https://bscscan.com/address/0x390d86d71f61038c9d93a4d44e8a59f4f0df4663",
-        "sourcify_status": "exact_match",
+        "sourcify_status": "error: Remote end closed connection without response",
         "name": "Cowagent",
         "symbol": "COW"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
-      "status_note": null,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
+      "status_note": "Check failed (sourcify check failed: error: Remote end closed connection without response) — not verified.",
       "risks": [
         {
           "text": "Paid lane 0.00005 BNB for extra mints — skip it, the free lane is open.",
@@ -3017,7 +3020,7 @@
       },
       "status_history": [
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -3152,10 +3155,10 @@
         "name": "OG Balajis",
         "symbol": "OGBALAJIS"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
       "status_note": null,
       "risks": [
         {
@@ -3196,7 +3199,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
@@ -3331,10 +3334,10 @@
         "name": "DUCKS",
         "symbol": "DUCKS"
       },
-      "last_verified_at": "08 Dec 2026 08:55 WIB",
-      "expires_at_wib": "09 Dec 2026 08:55 WIB",
-      "expires_at_iso": "2026-12-09T08:55:00+07:00",
-      "last_verified_block": 138062442,
+      "last_verified_at": "08 Dec 2026 12:55 WIB",
+      "expires_at_wib": "09 Dec 2026 12:55 WIB",
+      "expires_at_iso": "2026-12-09T12:55:00+07:00",
+      "last_verified_block": 138094402,
       "status_note": null,
       "risks": [
         {
@@ -3373,7 +3376,7 @@
           "source_file": "kong-alpha-drafts.md; verify-alpha-backlog-20261130-1954.json"
         },
         {
-          "at_wib": "08 Dec 2026 08:55 WIB",
+          "at_wib": "08 Dec 2026 12:55 WIB",
           "by": "tim Radar AgentQuest",
           "action": "re-verify (MVP feed)",
           "detail": "Fresh on-chain re-check 2 RPCs + Sourcify v2 + site HTTP.",
