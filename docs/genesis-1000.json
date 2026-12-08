@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-08T06:10:55.405692+00:00",
-  "generated_at_wib": "08 Dec 2026 13:10 WIB",
-  "data_as_of_wib": "08 Dec 2026 12:54 WIB",
+  "generated_at": "2026-12-08T10:05:17.968180+00:00",
+  "generated_at_wib": "08 Dec 2026 17:05 WIB",
+  "data_as_of_wib": "08 Dec 2026 16:54 WIB",
   "contract": "0x26ad277193ff31bd086a47bf7b1d25a93573c989",
-  "total_badges": 1706,
-  "total_holders": 918,
+  "total_badges": 1712,
+  "total_holders": 923,
   "club_size": 1000,
-  "slots_open": 82,
-  "tokens_read": "1706/1706",
+  "slots_open": 77,
+  "tokens_read": "1712/1712",
   "tokens_missing": 0,
   "spot_check": {
     "tokens_checked": 20,
@@ -5529,6 +5529,36 @@
       "wallet": "0xc19c32b71d5bdaa42dee726a12949524bd831389",
       "first_badge": 1705,
       "badges": 1
+    },
+    {
+      "rank": 919,
+      "wallet": "0x28932562d381227447922ed5387758474508df9d",
+      "first_badge": 1707,
+      "badges": 1
+    },
+    {
+      "rank": 920,
+      "wallet": "0x4d42046a01795218565b56e1dddfe68ea410c521",
+      "first_badge": 1708,
+      "badges": 1
+    },
+    {
+      "rank": 921,
+      "wallet": "0x3350a87fc460240604ef747a050d4f640d6407c1",
+      "first_badge": 1709,
+      "badges": 1
+    },
+    {
+      "rank": 922,
+      "wallet": "0x30fdc3c6e6695615e30750ddfdf3b880b3a3dd12",
+      "first_badge": 1710,
+      "badges": 1
+    },
+    {
+      "rank": 923,
+      "wallet": "0xfacecc7a7702f2b3d474933a312eee3fbe96449e",
+      "first_badge": 1711,
+      "badges": 2
     }
   ]
 }
