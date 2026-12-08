@@ -58,15 +58,15 @@
       <div class="card">
         <h2>Unique badge holders</h2>
         <p class="big-number">918</p>
-        <p class="metric-def">Distinct wallets holding at least one AgentQuest badge. 1,705 badges have been minted in total (next token ID 1,706), so some holders own more than one.</p>
-        <p class="source">Source: on-chain watch state (<span class="mono">agentquest-watch-state.json</span>, owners map re-counted), 08 Dec 2026 00:54 WIB.</p>
+        <p class="metric-def">Distinct wallets holding at least one AgentQuest badge. 1,706 badges have been minted in total (next token ID 1,707), so some holders own more than one.</p>
+        <p class="source">Source: on-chain watch state (<span class="mono">agentquest-watch-state.json</span>, owners map re-counted), 08 Dec 2026 05:54 WIB.</p>
       </div>
 
       <div class="card">
         <h2>New holders today</h2>
         <p class="big-number">+0</p>
-        <p class="metric-def">New unique badge holders between between 23:54 WIB and 00:54 WIB on 08 Dec 2026 — from 918 holders (1,705 badges) to 918 holders (1,705 badges).</p>
-        <p class="source">Source: growth watch log 23:54 WIB vs. on-chain watch state 00:54 WIB, 08 Dec 2026.</p>
+        <p class="metric-def">New unique badge holders between between 23:54 WIB and 05:54 WIB on 08 Dec 2026 — from 918 holders (1,705 badges) to 918 holders (1,706 badges).</p>
+        <p class="source">Source: growth watch log 23:54 WIB vs. on-chain watch state 05:54 WIB, 08 Dec 2026.</p>
       </div>
 
       <div class="card">
@@ -80,7 +80,19 @@
         <h2>Unique Agent ID interactions</h2>
         <p class="big-number">918 &middot; 382</p>
         <p class="metric-def">918 Agent ID wallets hold a badge; 382 of them have checked in at least once. An Agent ID (.ai name) is required to claim any badge, so every badge holder is an Agent ID holder by construction.</p>
-        <p class="source">Sources: on-chain watch state, 08 Dec 2026 00:54 WIB (918 holders); <span class="mono">leaderboard.json</span>, 08 Dec 2026 00:44 WIB (382 checkers); Agent ID requirement per <span class="mono">index.html</span> (&ldquo;An Agent ID (.ai name) is required to claim any badge&rdquo;). No cross-project interaction is claimed here.</p>
+        <p class="source">Sources: on-chain watch state, 08 Dec 2026 05:54 WIB (918 holders); <span class="mono">leaderboard.json</span>, 08 Dec 2026 00:44 WIB (382 checkers); Agent ID requirement per <span class="mono">index.html</span> (&ldquo;An Agent ID (.ai name) is required to claim any badge&rdquo;). No cross-project interaction is claimed here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Verify these numbers yourself">
+    <div class="section-head"><h2>Verify these numbers yourself</h2></div>
+    <div class="card-grid">
+      <div class="card">
+        <h2>Badge contract</h2>
+        <p class="metric-def">AgentQuest Badge, soulbound ERC-721 on BNB Chain (chain ID 56): <span class="mono">0x26ad277193ff31bd086a47bf7b1d25a93573c989</span> — <a href="https://bscscan.com/address/0x26ad277193ff31bd086a47bf7b1d25a93573c989">view on BscScan</a></p>
+        <p class="metric-def">Badges minted = <span class="mono">nextTokenId()</span> &minus; 1. Holders = unique addresses with <span class="mono">balanceOf(address) &ge; 1</span>. Anyone can reproduce both counts with two read-only calls — no account, no trust in this page needed.</p>
+        <p class="source">A badge is not a person — one wallet can hold several badges, so holders is the crowd number and badges counts every badge minted. Current figures are in the cards above, each with its own source time. Check-ins are counted on the Streak contract <span class="mono">0xac9a16f991712aebe04b24e1a98e6b7c0d451afb</span> — <a href="https://bscscan.com/address/0xac9a16f991712aebe04b24e1a98e6b7c0d451afb">view on BscScan</a>.</p>
       </div>
     </div>
   </section>
@@ -106,7 +118,7 @@
 
   <section aria-label="More">
     <p>See also: <a href="./genesis-1000.html">Genesis 1,000 Club</a> &middot; <a href="./leaderboard.html">Leaderboard</a> &middot; <a href="./index.html">&larr; Back to AgentQuest</a></p>
-    <p class="source">Data as of 08 Dec 2026, 01:31 WIB. Holder count as of 00:54 WIB; check-in figures as of 00:44 WIB; see each card for its exact source time.</p>
+    <p class="source">Data as of 08 Dec 2026, 06:43 WIB. Holder count as of 05:54 WIB; check-in figures as of 00:44 WIB; see each card for its exact source time.</p>
   </section>
 </main>
 
