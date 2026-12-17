@@ -1,8 +1,8 @@
 {
   "wallet": "0x0a90f878e4cf3ef3bc0ee4a67e2ff0166986ad5f",
-  "generatedAt": "2026-12-08 08:26 WIB",
-  "total": 367,
-  "liveScore": 367,
+  "generatedAt": "2026-12-17 08:26 WIB",
+  "total": 397,
+  "liveScore": 397,
   "entries": [
     {
       "date": null,
@@ -65,10 +65,10 @@
       "verified": true
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-17",
       "eventId": "streak-live",
-      "activity": "Current streak (live): 19 days",
-      "points": 57,
+      "activity": "Current streak (live): 29 days",
+      "points": 87,
       "source": "Live read \u2014 streak contract (updates daily)",
       "txHash": null,
       "bscscanUrl": "https://bscscan.com/address/0xac9a16f991712aebe04b24e1a98e6b7c0d451afb",
